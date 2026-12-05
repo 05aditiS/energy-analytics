@@ -29,6 +29,21 @@ function skillText(estimate) {
   return `${sign}${oneDecimal.format(estimate.value * 100)}%`;
 }
 
+function SkillValue({ estimate }) {
+  return (
+    <div>
+      <div className="font-mono font-semibold text-slate-900 dark:text-white">
+        {skillText(estimate)}
+      </div>
+      {estimate && (
+        <div className="mt-1 text-[10px] text-slate-500 dark:text-dark-muted">
+          95% CI {skillText({ value: estimate.lower95 })}–{skillText({ value: estimate.upper95 })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function MetricValue({ estimate, suffix = ' MW' }) {
   return (
     <div>
@@ -77,8 +92,8 @@ export default function EvaluationPanel() {
             Rolling-origin evaluation
           </h2>
           <p className="mt-1 max-w-3xl text-xs leading-relaxed text-slate-500 dark:text-dark-muted">
-            Compares archived Elexon forecasts with linear and LightGBM models on later delivery days.
-            Run on demand because each request fits the rolling folds.
+            Compares archived WINDFOR with rolling bias correction, linear recalibration, weather-only,
+            and weather-plus-WINDFOR models. Runs on demand because each request fits the rolling folds.
           </p>
         </div>
         <button
@@ -154,18 +169,19 @@ export default function EvaluationPanel() {
                   Point forecast scores
                 </h3>
                 <p className="mt-1 text-[10px] text-slate-500 dark:text-dark-muted">
-                  MAE skill = 1 − model MAE / Elexon WINDFOR MAE; positive means lower error than the baseline.
+                  MAE skill = 1 − model MAE / reference MAE. Compare with both raw WINDFOR and training-fold linear recalibration.
                 </p>
               </div>
               <div className="overflow-x-auto">
-                <table className="min-w-[760px] w-full text-left text-xs">
+                <table className="min-w-[980px] w-full text-left text-xs">
                   <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500 dark:bg-dark-bg dark:text-dark-muted">
                     <tr>
                       <th className="px-4 py-3 font-semibold">Model</th>
                       <th className="px-4 py-3 font-semibold">MAE</th>
                       <th className="px-4 py-3 font-semibold">RMSE</th>
                       <th className="px-4 py-3 font-semibold">Mean error</th>
-                      <th className="px-4 py-3 font-semibold">MAE skill</th>
+                      <th className="px-4 py-3 font-semibold">MAE skill vs. WINDFOR</th>
+                      <th className="px-4 py-3 font-semibold">MAE skill vs. recalibrated</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
@@ -185,14 +201,10 @@ export default function EvaluationPanel() {
                           </div>
                         </td>
                         <td className="px-4 py-3">
-                          <div className="font-mono font-semibold text-slate-900 dark:text-white">
-                            {skillText(model.skillScoreMAE)}
-                          </div>
-                          {model.skillScoreMAE && (
-                            <div className="mt-1 text-[10px] text-slate-500 dark:text-dark-muted">
-                              95% CI {skillText({ value: model.skillScoreMAE.lower95 })}–{skillText({ value: model.skillScoreMAE.upper95 })}
-                            </div>
-                          )}
+                          <SkillValue estimate={model.skillScoreMAE} />
+                        </td>
+                        <td className="px-4 py-3">
+                          <SkillValue estimate={model.skillScoreMAEVsRecalibrated} />
                         </td>
                       </tr>
                     ))}

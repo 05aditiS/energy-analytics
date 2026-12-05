@@ -41,6 +41,7 @@ def test_get_day_ahead_valid_date():
         assert p["settlementPeriod"] == idx
         assert "startTime" in p
         assert "actualMW" in p
+        assert "actualPublishTime" in p
         assert "forecastMW" in p
         assert "differenceMW" in p
         assert "forecastPublishTime" in p

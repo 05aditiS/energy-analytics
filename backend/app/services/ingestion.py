@@ -146,7 +146,8 @@ class IngestionService:
     def parse_actual_file(self, file_path: Path) -> Tuple[List[Dict[str, Any]], int]:
         """Parse an actual FUELHH JSON file.
         
-        Filters for fuelType == 'WIND', normalizes timestamps and generation values.
+        Filters for fuelType == 'WIND' and preserves publication times for
+        cutoff-checked use of historical actuals.
         Returns parsed records and malformed record count.
         """
         records: List[Dict[str, Any]] = []
@@ -164,11 +165,14 @@ class IngestionService:
 
             try:
                 raw_start = item.get("startTime")
-                if not raw_start:
+                raw_pub = item.get("publishTime")
+                if not raw_start or not raw_pub:
                     malformed_count += 1
                     continue
                 dt_start = parse_and_normalize_utc(raw_start)
+                dt_pub = parse_and_normalize_utc(raw_pub)
                 start_iso = format_utc_iso(dt_start)
+                pub_iso = format_utc_iso(dt_pub)
 
                 gen = normalize_generation(item.get("generation"))
                 if gen is None:
@@ -177,7 +181,9 @@ class IngestionService:
 
                 records.append({
                     "start_time": start_iso,
+                    "actual_publish_time": pub_iso,
                     "dt_start": dt_start,
+                    "dt_pub": dt_pub,
                     "generation_mw": gen,
                     "source_file": file_path.name
                 })
@@ -293,11 +299,18 @@ class IngestionService:
             cursor.execute("DELETE FROM wind_forecasts")
 
             actual_rows = [
-                (r["start_time"], r["generation_mw"], r["source_file"])
+                (
+                    r["start_time"],
+                    r["generation_mw"],
+                    r["actual_publish_time"],
+                    r["source_file"],
+                )
                 for r in dedup_actuals.values()
             ]
             cursor.executemany(
-                "INSERT INTO actual_wind (start_time, generation_mw, source_file) VALUES (?, ?, ?)",
+                "INSERT INTO actual_wind "
+                "(start_time, generation_mw, actual_publish_time, source_file) "
+                "VALUES (?, ?, ?, ?)",
                 actual_rows
             )
             stats.actual_records_stored = len(actual_rows)

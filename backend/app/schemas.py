@@ -9,6 +9,7 @@ class SettlementPeriodRecord(BaseModel):
     settlementPeriod: int = Field(..., ge=1, le=48, description="Settlement period number (1-48)")
     startTime: str = Field(..., description="Target 30-minute delivery period start time in ISO 8601 UTC")
     actualMW: Optional[float] = Field(None, description="Actual wind generation in MW")
+    actualPublishTime: Optional[str] = Field(None, description="Publication timestamp of the actual generation")
     forecastMW: Optional[float] = Field(None, description="Day-ahead forecast wind generation in MW")
     differenceMW: Optional[float] = Field(None, description="Actual minus forecast wind generation (MW)")
     forecastPublishTime: Optional[str] = Field(None, description="Publication timestamp of the selected day-ahead forecast")
@@ -25,6 +26,7 @@ class HourlyAlignedRecord(BaseModel):
     hourUTC: int = Field(..., ge=0, le=23, description="UTC delivery hour (0-23)")
     startTime: str = Field(..., description="UTC start time of the delivery hour")
     actualMW: Optional[float] = Field(None, description="Mean of both FUELHH half-hours in the hour")
+    actualPublishTime: Optional[str] = Field(None, description="Latest publication timestamp of the two FUELHH actuals")
     forecastMW: Optional[float] = Field(None, description="Eligible hourly WINDFOR forecast in MW")
     differenceMW: Optional[float] = Field(None, description="Hourly actual minus forecast in MW")
     forecastPublishTime: Optional[str] = Field(None, description="Publication timestamp of the selected forecast")
@@ -93,6 +95,18 @@ class BenchmarkModelResult(BaseModel):
     )
     skillScoreRMSE: Optional[BenchmarkEstimate] = Field(
         None, description="RMSE skill score: 1 - model RMSE / Elexon WINDFOR RMSE"
+    )
+    skillScoreMAEVsRecalibrated: Optional[BenchmarkEstimate] = Field(
+        None,
+        description=(
+            "MAE skill score: 1 - model MAE / WINDFOR linear recalibration MAE"
+        ),
+    )
+    skillScoreRMSEVsRecalibrated: Optional[BenchmarkEstimate] = Field(
+        None,
+        description=(
+            "RMSE skill score: 1 - model RMSE / WINDFOR linear recalibration RMSE"
+        ),
     )
 
 

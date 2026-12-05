@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS actual_wind (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     start_time TEXT NOT NULL UNIQUE,
     generation_mw REAL NOT NULL,
+    actual_publish_time TEXT,
     source_file TEXT
 );
 
@@ -43,4 +44,9 @@ def init_db(db_path: Optional[Path | str] = None) -> None:
     """Initialize database tables and indexes if they do not exist."""
     with get_db_connection(db_path) as conn:
         conn.executescript(SCHEMA_SQL)
+        actual_columns = {
+            row["name"] for row in conn.execute("PRAGMA table_info(actual_wind)")
+        }
+        if "actual_publish_time" not in actual_columns:
+            conn.execute("ALTER TABLE actual_wind ADD COLUMN actual_publish_time TEXT")
         conn.commit()

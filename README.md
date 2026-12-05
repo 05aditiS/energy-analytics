@@ -12,10 +12,12 @@ portfolio project; it is not a dispatch, procurement, or cash-out decision tool.
 - For delivery day **D**, selects only Elexon forecast publications at or before
   **D-1 11:00 UTC**.
 - Uses archived ECMWF IFS single-run weather forecasts, not reanalysis, to train
-  a linear sanity-check model and LightGBM.
+  weather-only and weather-plus-WINDFOR LightGBM models.
 - Evaluates the models with expanding-window rolling-origin splits by delivery
   day, fixed seeds, day-cluster bootstrap confidence intervals, and skill scores
-  against the Elexon forecast.
+  against both raw WINDFOR and a training-fold linear recalibration.
+- Compares raw WINDFOR with a trailing seven-day bias correction using only
+  delivery days D-8 through D-2.
 - Fits LightGBM P10/P50/P90 forecasts and reports pinball loss and P10–P90
   interval coverage. Measured under-coverage is shown rather than calibrated
   away.
@@ -37,18 +39,22 @@ the D-1 11:00 UTC cutoff. This leaves five hours of estimated margin, but is not
 proof of the exact publication time for every historical run. See the [full
 evaluation report](docs/report.md) and the [NWP manifest](backend/data/validated_nwp_2025/manifest_nwp_2025-01-01_2025-12-31.json).
 
-## Measured benchmark
+## Does weather add value over the official forecast?
 
-On the 2025 archive, 60 days are reserved as initial training history; the
-reported out-of-fold interval is 2025-03-02 through 2025-12-31 (22 folds,
-7,320 hours). MAE is 1,645.5 MW for Elexon WINDFOR, 1,437.8 MW for linear
-regression, and 1,284.4 MW for LightGBM. LightGBM's observed MAE skill score
-against WINDFOR is 21.9%.
+Measured on the 2025 archive with 60 initial training days, the weather-plus-
+WINDFOR LightGBM achieved **994.27 MW MAE** (95% day-bootstrap CI:
+936.30–1,054.06 MW) over 7,320 out-of-fold hours from 2025-03-02 through
+2025-12-31. Its MAE skill was **39.6% vs. raw WINDFOR** and **13.1% vs.
+WINDFOR linearly recalibrated within each training fold**. The second
+comparison is the added-value test beyond a simple correction of the official
+forecast.
 
-The nominal 80% P10–P90 LightGBM interval covered **60.5%** of out-of-fold
-hours (95% day-bootstrap CI 57.9%–63.0%), so these intervals are
-under-calibrated. Additional metrics, confidence intervals, definitions, and
-limitations are in [docs/report.md](docs/report.md).
+The weather-only LightGBM MAE was 1,295.77 MW; the recalibrated WINDFOR MAE
+was 1,143.83 MW. Weather-only features alone therefore did not beat the
+recalibrated official forecast on this test period. The nominal 80% P10–P90
+weather-only interval covered 60.2% of out-of-fold hours (95% day-bootstrap
+CI 57.7%–62.7%), indicating under-coverage. See [the full evaluation
+report](docs/report.md) for all baselines, intervals, and caveats.
 
 ## Run locally (Windows PowerShell)
 
