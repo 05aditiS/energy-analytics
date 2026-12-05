@@ -1,31 +1,30 @@
 import React from 'react';
-import { Sliders, Zap, Shield, Info, ArrowUpRight, ArrowDownRight, Wind } from 'lucide-react';
+import { Sliders, Zap, Shield, Info, ArrowUpRight } from 'lucide-react';
 
 export default function BentoRow1Metrics({ dayData, metrics, selectedDate }) {
-  // Compute day-specific statistics from 48 settlement periods
+  // Compute day-specific statistics from the hourly-aligned evaluation records.
   const dayStats = React.useMemo(() => {
-    if (!dayData || !dayData.settlementPeriods) {
+    if (!dayData || !dayData.hourlyPeriods) {
       return {
-        avgActual: 13861,
-        avgForecast: 14465,
-        peakDeficitMW: 1308,
-        peakDeficitTime: '18:00 UTC',
-        totalDeficitMWh: 14521,
-        cashoutAvoided: 675203,
-        dayMAE: 606,
-        dayRMSE: 703,
-        dayBias: 604,
-        confidenceScore: 96,
+        avgActual: null,
+        avgForecast: null,
+        peakDeficitMW: null,
+        peakDeficitTime: null,
+        totalDeficitMWh: null,
+        dayMAE: null,
+        dayRMSE: null,
+        dayBias: null,
+        matchedHours: 0,
       };
     }
 
-    const periods = dayData.settlementPeriods;
+    const periods = dayData.hourlyPeriods;
     let actualSum = 0;
     let actualCount = 0;
     let forecastSum = 0;
     let forecastCount = 0;
     let maxDeficit = 0;
-    let maxDeficitTime = '18:00 UTC';
+    let maxDeficitTime = null;
     let totalDeficitMWh = 0;
     const errors = [];
 
@@ -45,56 +44,44 @@ export default function BentoRow1Metrics({ dayData, metrics, selectedDate }) {
         const deficit = Math.max(p.forecastMW - p.actualMW, 0);
         if (deficit > maxDeficit) {
           maxDeficit = deficit;
-          maxDeficitTime = p.startTime ? `${p.startTime.slice(11, 16)} UTC` : `SP${p.settlementPeriod}`;
+          maxDeficitTime = p.startTime ? `${p.startTime.slice(11, 16)} UTC` : `${p.hourUTC}:00 UTC`;
         }
-        totalDeficitMWh += (deficit * 0.5); // 30-min period = 0.5 h
+        totalDeficitMWh += deficit;
       }
     });
 
-    const avgActual = actualCount ? Math.round(actualSum / actualCount) : 13861;
-    const avgForecast = forecastCount ? Math.round(forecastSum / forecastCount) : 14465;
-
-    // Day MAE, RMSE, Bias
-    let dayMAE = 606;
-    let dayRMSE = 703;
-    let dayBias = 604;
-    let confidence = 96;
-
-    if (errors.length > 0) {
-      dayMAE = Math.round(errors.reduce((sum, e) => sum + Math.abs(e), 0) / errors.length);
-      const mse = errors.reduce((sum, e) => sum + (e * e), 0) / errors.length;
-      dayRMSE = Math.round(Math.sqrt(mse));
-      dayBias = Math.round(errors.reduce((sum, e) => sum + e, 0) / errors.length);
-      const nmae = (dayMAE / (avgActual || 1)) * 100;
-      confidence = Math.max(70, Math.min(99, Math.round(100 - nmae)));
-    }
-
-    // Cashout risk avoided based on average £120/MWh System Buy Price
-    const cashoutAvoided = Math.round(totalDeficitMWh * 125);
+    const avgActual = actualCount ? Math.round(actualSum / actualCount) : null;
+    const avgForecast = forecastCount ? Math.round(forecastSum / forecastCount) : null;
+    const dayMAE = errors.length
+      ? Math.round(errors.reduce((sum, e) => sum + Math.abs(e), 0) / errors.length)
+      : null;
+    const dayRMSE = errors.length
+      ? Math.round(Math.sqrt(errors.reduce((sum, e) => sum + (e * e), 0) / errors.length))
+      : null;
+    const dayBias = errors.length
+      ? Math.round(errors.reduce((sum, e) => sum + e, 0) / errors.length)
+      : null;
 
     return {
       avgActual,
       avgForecast,
-      peakDeficitMW: Math.round(maxDeficit) || 1308,
-      peakDeficitTime: maxDeficitTime || '18:00 UTC',
-      totalDeficitMWh: Math.round(totalDeficitMWh) || 14521,
-      cashoutAvoided: cashoutAvoided || 675203,
+      peakDeficitMW: errors.length ? Math.round(maxDeficit) : null,
+      peakDeficitTime: maxDeficit > 0 ? maxDeficitTime : null,
+      totalDeficitMWh: errors.length ? Math.round(totalDeficitMWh) : null,
       dayMAE,
       dayRMSE,
       dayBias,
-      confidenceScore: confidence,
+      matchedHours: errors.length,
     };
   }, [dayData]);
 
-  // Semi-circle SVG speedometer gauge calculations
-  const confidenceArc = React.useMemo(() => {
-    const score = dayStats.confidenceScore; // 0 to 100
-    // Total circumference of half-circle with radius 54 is pi * r ≈ 169.6
+  const coverageArc = React.useMemo(() => {
+    const score = (dayStats.matchedHours / 24) * 100;
     const radius = 54;
     const halfCircumference = Math.PI * radius;
     const strokeDashoffset = halfCircumference - (halfCircumference * (score / 100));
     return { halfCircumference, strokeDashoffset, score };
-  }, [dayStats.confidenceScore]);
+  }, [dayStats.matchedHours]);
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -118,14 +105,14 @@ export default function BentoRow1Metrics({ dayData, metrics, selectedDate }) {
 
           <div className="flex items-baseline gap-2 mt-1">
             <span className="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight text-slate-900 dark:text-white">
-              {dayStats.avgActual.toLocaleString()}
+              {dayStats.avgActual === null ? '—' : dayStats.avgActual.toLocaleString()}
             </span>
             <span className="text-xs font-semibold text-slate-400 font-mono">MW</span>
           </div>
 
           <div className="flex items-center gap-1.5 mt-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
             <ArrowUpRight className="w-3.5 h-3.5" />
-            <span>Day-Ahead Lock: <strong className="font-mono">{dayStats.avgForecast.toLocaleString()} MW</strong></span>
+            <span>Day-Ahead Lock: <strong className="font-mono">{dayStats.avgForecast === null ? '—' : `${dayStats.avgForecast.toLocaleString()} MW`}</strong></span>
           </div>
         </div>
 
@@ -133,7 +120,7 @@ export default function BentoRow1Metrics({ dayData, metrics, selectedDate }) {
           <span className="text-slate-400">Gate: D-1 11:00 UTC</span>
           <span className="text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            Active Delivery
+            Configured Date
           </span>
         </div>
       </div>
@@ -147,7 +134,7 @@ export default function BentoRow1Metrics({ dayData, metrics, selectedDate }) {
                 <Zap className="w-4 h-4 fill-amber-500/20" />
               </span>
               <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-                Thermal Procurement Need
+                Observed Maximum Shortfall
               </span>
             </div>
             <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
@@ -157,20 +144,24 @@ export default function BentoRow1Metrics({ dayData, metrics, selectedDate }) {
 
           <div className="flex items-baseline gap-2 mt-1">
             <span className="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight text-amber-500 dark:text-amber-400">
-              +{dayStats.peakDeficitMW.toLocaleString()}
+              {dayStats.peakDeficitMW === null ? '—' : `+${dayStats.peakDeficitMW.toLocaleString()}`}
             </span>
             <span className="text-xs font-semibold text-slate-400 font-mono">MW</span>
           </div>
 
           <p className="text-xs text-slate-500 dark:text-dark-muted mt-1.5 leading-snug">
-            Required to hedge peak deficit at <strong className="text-slate-800 dark:text-slate-200 font-mono">{dayStats.peakDeficitTime}</strong>
+            {dayStats.peakDeficitTime
+              ? `Forecast exceeded actual at ${dayStats.peakDeficitTime}`
+              : dayStats.matchedHours > 0
+                ? 'No positive forecast shortfall observed'
+                : 'No comparable hourly observations'}
           </p>
         </div>
 
         <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between text-[11px] font-mono">
-          <span className="text-slate-400">Cashout Risk:</span>
+          <span className="text-slate-400">Observed shortfall energy:</span>
           <span className="text-amber-600 dark:text-amber-400 font-semibold">
-            £{dayStats.cashoutAvoided.toLocaleString()} avoided
+            {dayStats.totalDeficitMWh === null ? '—' : `${dayStats.totalDeficitMWh.toLocaleString()} MWh`}
           </span>
         </div>
       </div>
@@ -183,7 +174,7 @@ export default function BentoRow1Metrics({ dayData, metrics, selectedDate }) {
               <Shield className="w-4 h-4" />
             </span>
             <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-              Forecast Reliability
+              Matched Forecast Coverage
             </span>
           </div>
           <button type="button" className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -216,8 +207,8 @@ export default function BentoRow1Metrics({ dayData, metrics, selectedDate }) {
               stroke="url(#gaugeGradient)"
               strokeWidth="11"
               strokeLinecap="round"
-              strokeDasharray={confidenceArc.halfCircumference}
-              strokeDashoffset={confidenceArc.strokeDashoffset}
+              strokeDasharray={coverageArc.halfCircumference}
+              strokeDashoffset={coverageArc.strokeDashoffset}
               className="transition-all duration-1000 ease-out"
             />
           </svg>
@@ -225,17 +216,17 @@ export default function BentoRow1Metrics({ dayData, metrics, selectedDate }) {
           {/* Value in Center */}
           <div className="absolute bottom-1 text-center">
             <span className="text-2xl font-extrabold font-mono text-slate-900 dark:text-white">
-              {confidenceArc.score}%
+              {dayStats.matchedHours}/24
             </span>
             <span className="block text-[10px] font-medium text-slate-400 uppercase tracking-wider">
-              Confidence Index
+              Matched Hours
             </span>
           </div>
         </div>
 
         <div className="pt-2 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between text-[11px] font-mono">
-          <span className="text-slate-500">Bias: <strong className="text-slate-700 dark:text-slate-300">+{dayStats.dayBias} MW</strong></span>
-          <span className="text-blue-600 dark:text-sky-400 font-semibold">MAE: {dayStats.dayMAE} MW</span>
+          <span className="text-slate-500">Bias: <strong className="text-slate-700 dark:text-slate-300">{dayStats.dayBias === null ? '—' : `${dayStats.dayBias > 0 ? '+' : ''}${dayStats.dayBias} MW`}</strong></span>
+          <span className="text-blue-600 dark:text-sky-400 font-semibold">MAE: {dayStats.dayMAE === null ? '—' : `${dayStats.dayMAE.toLocaleString()} MW`}</span>
         </div>
       </div>
 
@@ -247,7 +238,7 @@ export default function BentoRow1Metrics({ dayData, metrics, selectedDate }) {
               Error Quantification
             </span>
             <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 dark:bg-dark-bg text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/[0.08]">
-              UK Grid
+              {metrics ? `Range n=${metrics.comparablePeriods.toLocaleString()}` : 'Hourly'}
             </span>
           </div>
 
@@ -255,32 +246,32 @@ export default function BentoRow1Metrics({ dayData, metrics, selectedDate }) {
             <div className="flex items-center justify-between">
               <span className="text-slate-500 dark:text-dark-muted">Mean Absolute Error:</span>
               <span className="font-mono font-bold text-slate-900 dark:text-white">
-                {dayStats.dayMAE.toLocaleString()} MW
+                {dayStats.dayMAE === null ? '—' : `${dayStats.dayMAE.toLocaleString()} MW`}
               </span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-slate-500 dark:text-dark-muted">Root Mean Square Error:</span>
               <span className="font-mono font-bold text-sky-600 dark:text-sky-400">
-                {dayStats.dayRMSE.toLocaleString()} MW
+                {dayStats.dayRMSE === null ? '—' : `${dayStats.dayRMSE.toLocaleString()} MW`}
               </span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-slate-500 dark:text-dark-muted">Directional Bias:</span>
               <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                +{dayStats.dayBias} MW
+                {dayStats.dayBias === null ? '—' : `${dayStats.dayBias > 0 ? '+' : ''}${dayStats.dayBias} MW`}
               </span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-slate-500 dark:text-dark-muted">Total Deficit Volume:</span>
               <span className="font-mono font-bold text-rose-500 dark:text-rose-400">
-                {dayStats.totalDeficitMWh.toLocaleString()} MWh
+                {dayStats.totalDeficitMWh === null ? '—' : `${dayStats.totalDeficitMWh.toLocaleString()} MWh`}
               </span>
             </div>
           </div>
         </div>
 
         <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-white/[0.06] text-[10px] text-slate-400 font-mono">
-          48 half-hour settlement periods evaluated
+          {selectedDate || 'Selected date'} • {dayStats.matchedHours} of 24 hourly periods matched
         </div>
       </div>
 

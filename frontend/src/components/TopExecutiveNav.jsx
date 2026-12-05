@@ -1,10 +1,10 @@
 import React from 'react';
-import { Calendar, Moon, Sun, Wind, Sliders, Shield, Clock } from 'lucide-react';
+import { Calendar, Moon, Sun, Sliders } from 'lucide-react';
 
 export default function TopExecutiveNav({ selectedDate, theme, toggleTheme }) {
   // Format selected date (e.g., "15 Jan 2026")
   const formatDatePill = (dStr) => {
-    if (!dStr) return '15 Jan 2026';
+    if (!dStr) return '—';
     const parts = dStr.split('-');
     if (parts.length === 3) {
       const day = parts[2];
@@ -20,7 +20,7 @@ export default function TopExecutiveNav({ selectedDate, theme, toggleTheme }) {
     <header className="w-full border-b transition-colors duration-200 bg-white/80 dark:bg-dark-card/90 backdrop-blur-md border-slate-200 dark:border-white/[0.08] sticky top-0 z-40">
       <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
         
-        {/* Left: Brand & Gate Closure */}
+        {/* Left: Brand & Forecast Cutoff */}
         <div className="flex flex-wrap items-center gap-4 sm:gap-6">
           {/* Logo & Subtitle */}
           <div className="flex items-center gap-3">
@@ -34,19 +34,19 @@ export default function TopExecutiveNav({ selectedDate, theme, toggleTheme }) {
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  ELEXON BMRS LIVE
+                  ELEXON ARCHIVE
                 </span>
               </div>
               <p className="text-[11px] text-slate-500 dark:text-dark-muted font-medium">
-                Day-Ahead Renewable Procurement Cockpit
+                GB wind day-ahead forecast evaluation
               </p>
             </div>
           </div>
 
-          {/* Auction Cutoff Zero-Leakage Badge */}
+          {/* Day-ahead forecast cutoff */}
           <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/5 dark:bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 font-mono text-[11px] font-medium">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-            <span>AUCTION CUTOFF: <strong className="font-bold text-emerald-600 dark:text-emerald-300">D-1 11:00 UTC (ZERO-LEAKAGE)</strong></span>
+            <span>FORECAST CUTOFF: <strong className="font-bold text-emerald-600 dark:text-emerald-300">D-1 11:00 UTC</strong></span>
           </div>
         </div>
 
@@ -73,14 +73,14 @@ export default function TopExecutiveNav({ selectedDate, theme, toggleTheme }) {
           {/* User Profile Pill */}
           <div className="flex items-center gap-2.5 pl-2 border-l border-slate-200 dark:border-white/[0.08]">
             <div className="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center font-mono shadow-sm">
-              AS
+              EA
             </div>
             <div className="hidden sm:block text-left">
               <span className="block text-xs font-bold leading-tight text-slate-800 dark:text-slate-200">
-                Power Desk
+                Energy Analytics
               </span>
               <span className="block text-[10px] text-slate-500 dark:text-dark-muted leading-tight">
-                UK Day-Ahead Trader
+                Evaluation Prototype
               </span>
             </div>
           </div>

@@ -3,7 +3,7 @@
 import logging
 import os
 import re
-from datetime import date
+from datetime import date, timedelta
 from typing import List, Optional
 from pydantic import BaseModel
 
@@ -12,13 +12,14 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from contextlib import asynccontextmanager
 
-from app.config import ANALYSIS_MONTH, ANALYSIS_YEAR
+from app.config import ANALYSIS_END, ANALYSIS_MONTH, ANALYSIS_START, ANALYSIS_YEAR
 from app.database import get_db_connection, init_db
 from app.schemas import (
     DataQualityReport,
     DayAheadResponse,
+    HourlyDayAheadResponse,
+    HourlyMetric,
     MetricsSummaryResponse,
-    SettlementPeriodMetric,
 )
 from app.services.alignment import AlignmentService
 from app.services.metrics import MetricsService
@@ -48,7 +49,7 @@ async def lifespan(app_instance: FastAPI):
 
 app = FastAPI(
     title="UK Wind Energy Analytics API",
-    description="Day-ahead wind generation forecast and actuals analysis API for January 2026.",
+    description="Day-ahead wind generation forecast and actuals analysis API for the configured date range.",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -86,7 +87,9 @@ def root_endpoint():
         "status": "healthy",
         "service": "UK Wind Energy Analytics API",
         "version": "1.0.0",
-        "analysis_period": f"{ANALYSIS_YEAR}-{ANALYSIS_MONTH:02d}",
+        "analysis_period": f"{ANALYSIS_YEAR:04d}-{ANALYSIS_MONTH:02d}",
+        "analysis_start": ANALYSIS_START,
+        "analysis_end": ANALYSIS_END,
     }
 
 
@@ -106,11 +109,35 @@ def health_check():
     "/api/dates",
     response_model=List[str],
     tags=["Analysis"],
-    summary="List available January 2026 delivery dates",
+    summary="List configured delivery dates",
 )
 def get_available_dates():
-    """Return all January 2026 delivery dates in ascending order (YYYY-MM-DD)."""
+    """Return configured delivery dates in ascending order (YYYY-MM-DD)."""
     return aligner.get_available_dates()
+
+
+def parse_analysis_date(date_str: str) -> date:
+    """Validate a request date and ensure it is within the configured analysis range."""
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_str):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Invalid date format: '{date_str}'. Expected YYYY-MM-DD.",
+        )
+
+    try:
+        delivery_date = date.fromisoformat(date_str)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Invalid calendar date: {exc}",
+        ) from exc
+
+    if not date.fromisoformat(ANALYSIS_START) <= delivery_date <= date.fromisoformat(ANALYSIS_END):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Date '{date_str}' is outside the analysis period ({ANALYSIS_START} to {ANALYSIS_END}).",
+        )
+    return delivery_date
 
 
 @app.get(
@@ -122,45 +149,39 @@ def get_available_dates():
 def get_day_ahead(
     date_str: str = Query(..., alias="date", description="Delivery date (YYYY-MM-DD)")
 ):
-    """Return exactly 48 chronological settlement periods for the specified January 2026 date.
-    
+    """Return exactly 48 chronological settlement periods for the specified delivery date.
+
     Each period contains actual generation, day-ahead forecast (published <= D-1 11:00 UTC),
     the generation difference (actual - forecast), and the forecast publication timestamp.
     """
-    # 1. Format validation
-    if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_str):
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Invalid date format: '{date_str}'. Expected YYYY-MM-DD.",
-        )
-
-    # 2. Scope validation (January 2026 only)
-    try:
-        d = date.fromisoformat(date_str)
-    except ValueError as e:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Invalid calendar date: {e}",
-        )
-
-    if d.year != ANALYSIS_YEAR or d.month != ANALYSIS_MONTH:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=f"Date '{date_str}' is outside the analysis period ({ANALYSIS_YEAR}-{ANALYSIS_MONTH:02d}).",
-        )
-
+    d = parse_analysis_date(date_str)
     periods = aligner.get_day_ahead_periods(d)
     return DayAheadResponse(date=date_str, settlementPeriods=periods)
+
+
+@app.get(
+    "/api/day-ahead/hourly",
+    response_model=HourlyDayAheadResponse,
+    tags=["Analysis"],
+    summary="Get 24 hourly-aligned records for a delivery date",
+)
+def get_hourly_day_ahead(
+    date_str: str = Query(..., alias="date", description="Delivery date (YYYY-MM-DD)")
+):
+    """Return hourly means of FUELHH actuals aligned to eligible hourly WINDFOR forecasts."""
+    delivery_date = parse_analysis_date(date_str)
+    periods = aligner.get_day_ahead_hourly_periods(delivery_date)
+    return HourlyDayAheadResponse(date=date_str, hourlyPeriods=periods)
 
 
 @app.get(
     "/api/metrics/summary",
     response_model=MetricsSummaryResponse,
     tags=["Metrics"],
-    summary="Overall January 2026 day-ahead forecast accuracy metrics",
+    summary="Overall configured-range hourly day-ahead forecast accuracy metrics",
 )
 def get_metrics_summary():
-    """Calculate aggregate forecast accuracy metrics across January 2026:
+    """Calculate metrics on hourly means of the half-hourly actual generation:
     
     - MAE: Mean Absolute Error (MW)
     - RMSE: Root Mean Squared Error (MW)
@@ -168,27 +189,27 @@ def get_metrics_summary():
     - nMAE: Normalized MAE (% of mean actual generation)
     - Sample counts for comparable and missing periods
     """
-    records = aligner.get_all_aligned_periods(ANALYSIS_YEAR, ANALYSIS_MONTH)
+    records = aligner.get_all_hourly_aligned_periods()
     return MetricsService.calculate_summary_metrics(records)
 
 
 @app.get(
     "/api/metrics/hourly",
-    response_model=List[SettlementPeriodMetric],
+    response_model=List[HourlyMetric],
     tags=["Metrics"],
-    summary="Settlement period (1-48) error distribution",
+    summary="UTC hour (0-23) forecast error distribution",
 )
 def get_hourly_metrics():
-    """Calculate error metrics grouped by settlement period (1 to 48, half-hourly intervals)."""
-    records = aligner.get_all_aligned_periods(ANALYSIS_YEAR, ANALYSIS_MONTH)
-    return MetricsService.calculate_hourly_distribution(records)
+    """Calculate forecast error metrics grouped by UTC delivery hour."""
+    records = aligner.get_all_hourly_aligned_periods()
+    return MetricsService.calculate_utc_hour_distribution(records)
 
 
 @app.get(
     "/api/data-quality",
     response_model=DataQualityReport,
     tags=["Quality"],
-    summary="January 2026 data quality and alignment report",
+    summary="Configured-range data quality and alignment report",
 )
 def get_data_quality():
     """Return pipeline data quality statistics: record counts, missing periods, duplicates."""
@@ -197,51 +218,43 @@ def get_data_quality():
 
 class CopilotChatRequest(BaseModel):
     question: str
-    date: str = "2026-01-15"
+    date: str = ANALYSIS_START
 
 
 @app.post(
     "/api/copilot/chat",
-    tags=["Copilot"],
-    summary="AI Dispatch Copilot for procurement decision support",
+    tags=["Evaluation"],
+    summary="Explain the forecast cutoff and measured evaluation metrics",
 )
 def copilot_chat(req: CopilotChatRequest):
-    """Provide executive natural language decision support for UK day-ahead wind procurement."""
+    """Explain evaluation metrics and the forecast cutoff without operational advice."""
     q = req.question.lower()
-    selected_date = req.date
-
-    # Determine date specifics if valid date
-    peak_deficit_time = "18:00 UTC"
-    peak_deficit_mw = 1211.0
+    delivery_date = parse_analysis_date(req.date)
+    selected_date = delivery_date.isoformat()
 
     if "cutoff" in q or "d-1" in q or "11:00" in q or "gate" in q or "zero-leakage" in q:
+        cutoff_date = delivery_date - timedelta(days=1)
         answer = (
-            f"The Day-Ahead Auction Cutoff is strictly locked at D-1 11:00:00 UTC. "
-            f"For delivery on {selected_date}, power procurement bids must be submitted before gate closure. "
-            f"Zephyr enforces zero-leakage by filtering out all forecasts published after 11:00:00 UTC, "
-            f"ensuring your procurement models only trade on information that was genuinely available to traders."
+            f"For delivery on {selected_date}, the evaluation cutoff is "
+            f"{cutoff_date.isoformat()} 11:00 UTC. The hourly alignment selects a WINDFOR "
+            "forecast published at or before that cutoff; later publications are not eligible."
         )
-    elif "cashout" in q or "imbalance" in q or "risk" in q or "penalty" in q:
-        answer = (
-            f"Imbalance cashout exposure occurs when actual delivered wind falls short of contractual day-ahead commitments. "
-            f"In the UK BSC market, net system shortfalls are penalized via the System Buy Price (SBP), which averaged ~£110–£145/MWh in January 2026. "
-            f"By hedging the forecasted peak deficit via prompt thermal options, the desk avoids severe cashout price spikes."
+    elif any(term in q for term in ("accuracy", "bias", "mae", "rmse")):
+        metrics = MetricsService.calculate_summary_metrics(
+            aligner.get_day_ahead_hourly_periods(delivery_date)
         )
-    elif "thermal" in q or "hedge" in q or "buffer" in q:
-        answer = (
-            f"For delivery date {selected_date}, the system detects an intraday wind deficit peaking during the evening ramp ({peak_deficit_time}). "
-            f"A proactive thermal backup order of ~{int(peak_deficit_mw)} MW is recommended during the day-ahead auction to hedge against Elexon imbalance penalties."
-        )
-    elif "accuracy" in q or "bias" in q or "mae" in q:
-        answer = (
-            f"Across January 2026, UK wind forecasts exhibited an MAE of ~2,107 MW and a systematic negative directional bias (-1,839 MW), "
-            f"meaning day-ahead models regularly over-predicted actual wind output. "
-            f"Consequently, wind traders must systematically discount unhedged long positions during high-pressure weather regimes."
-        )
+        if metrics.comparablePeriods == 0:
+            answer = f"No comparable hourly forecast and actual observations are available for {selected_date}."
+        else:
+            answer = (
+                f"For {selected_date}, {metrics.comparablePeriods} hourly observations are comparable. "
+                f"MAE: {metrics.maeMW:.1f} MW; RMSE: {metrics.rmseMW:.1f} MW; "
+                f"mean error (actual minus forecast): {metrics.meanErrorMW:.1f} MW."
+            )
     else:
         answer = (
-            f"Executive Briefing for {selected_date}: Day-ahead procurement models indicate wind deficit exposure during peak demand windows. "
-            f"We advise locking prompt CCGT/thermal flexible capacity to offset negative imbalance cashout exposure while maintaining compliance with D-1 11:00 UTC gate closure."
+            "This prototype evaluates archived forecasts; it does not estimate cashout prices "
+            "or recommend dispatch or procurement actions. Ask about the cutoff or evaluation metrics."
         )
 
     return {

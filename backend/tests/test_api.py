@@ -46,6 +46,14 @@ def test_get_day_ahead_valid_date():
         assert "forecastPublishTime" in p
 
 
+def test_get_hourly_day_ahead_returns_24_utc_hours():
+    response = client.get("/api/day-ahead/hourly?date=2026-01-15")
+    assert response.status_code == 200
+    data = response.json()
+    assert len(data["hourlyPeriods"]) == 24
+    assert [period["hourUTC"] for period in data["hourlyPeriods"]] == list(range(24))
+
+
 def test_get_day_ahead_invalid_date_format():
     """Verify /api/day-ahead rejects malformed date format with 400."""
     response = client.get("/api/day-ahead?date=15-01-2026")
@@ -75,16 +83,16 @@ def test_get_metrics_summary():
 
 
 def test_get_hourly_metrics():
-    """Verify /api/metrics/hourly returns exactly 48 settlement period profiles."""
+    """Verify /api/metrics/hourly returns exactly 24 UTC-hour profiles."""
     response = client.get("/api/metrics/hourly")
     assert response.status_code == 200
     data = response.json()
-    assert len(data) == 48
-    for idx, sp in enumerate(data, start=1):
-        assert sp["settlementPeriod"] == idx
-        assert "sampleCount" in sp
-        assert "averageErrorMW" in sp
-        assert "maeMW" in sp
+    assert len(data) == 24
+    for hour, metric in enumerate(data):
+        assert metric["hourUTC"] == hour
+        assert "sampleCount" in metric
+        assert "averageErrorMW" in metric
+        assert "maeMW" in metric
 
 
 def test_get_data_quality():
@@ -96,3 +104,34 @@ def test_get_data_quality():
     assert "actualRecords" in data
     assert "forecastRecordsLoaded" in data
     assert "alignedPeriods" in data
+
+
+def test_copilot_explains_delivery_date_cutoff():
+    response = client.post(
+        "/api/copilot/chat",
+        json={"question": "Explain the D-1 cutoff", "date": "2026-01-15"},
+    )
+    assert response.status_code == 200
+    answer = response.json()["answer"]
+    assert "2026-01-14 11:00 UTC" in answer
+    assert "at or before that cutoff" in answer
+
+
+def test_copilot_does_not_make_unsupported_dispatch_claims():
+    response = client.post(
+        "/api/copilot/chat",
+        json={"question": "How should I hedge cashout risk?", "date": "2026-01-15"},
+    )
+    assert response.status_code == 200
+    answer = response.json()["answer"]
+    assert "does not estimate cashout prices" in answer
+    assert "recommend dispatch" in answer
+    assert "£" not in answer
+
+
+def test_copilot_rejects_dates_outside_analysis_range():
+    response = client.post(
+        "/api/copilot/chat",
+        json={"question": "Explain the cutoff", "date": "2025-12-31"},
+    )
+    assert response.status_code == 400

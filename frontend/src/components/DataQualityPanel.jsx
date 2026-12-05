@@ -1,19 +1,27 @@
 import React, { useState } from 'react';
-import { CheckCircle2, ChevronDown, ChevronUp, Database, FileSpreadsheet, Info, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ChevronUp, Database, Info } from 'lucide-react';
 
 export default function DataQualityPanel({ qualityReport, loading }) {
   const [isExpanded, setIsExpanded] = useState(false);
 
+  if (!qualityReport) {
+    return (
+      <div className="bg-desk-900 border border-desk-border rounded-xl p-4 text-xs text-slate-400">
+        {loading ? 'Loading configured-range data quality report…' : 'Data quality report is unavailable.'}
+      </div>
+    );
+  }
+
   const {
-    expectedDeliveryPeriods = 1488,
-    actualRecords = 1488,
-    forecastRecordsLoaded = 17688,
-    alignedPeriods = 1488,
-    missingActuals = 0,
-    missingEligibleForecasts = 744,
-    duplicateActualsRemoved = 0,
-    duplicateForecastsRemoved = 368,
-  } = qualityReport || {};
+    expectedDeliveryPeriods,
+    actualRecords,
+    forecastRecordsLoaded,
+    alignedPeriods,
+    missingActuals,
+    missingEligibleForecasts,
+    duplicateActualsRemoved,
+    duplicateForecastsRemoved,
+  } = qualityReport;
 
   const comparablePeriods = expectedDeliveryPeriods - missingEligibleForecasts;
   const actualCoveragePct = ((actualRecords / (expectedDeliveryPeriods || 1)) * 100).toFixed(1);
@@ -37,13 +45,13 @@ export default function DataQualityPanel({ qualityReport, loading }) {
               <h3 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
                 Pipeline Data Quality & Ingestion Audit
               </h3>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">
                 <CheckCircle2 className="w-3 h-3" />
-                Audit Passed
+                Counts Reported
               </span>
             </div>
             <p className="text-[11px] text-slate-400">
-              January 2026 Elexon FUELHH & WINDFOR validation: 100% actuals, 50% half-hourly forecast coverage
+              Configured-range FUELHH & WINDFOR record counts and 48-period alignment
             </p>
           </div>
         </div>
@@ -70,7 +78,7 @@ export default function DataQualityPanel({ qualityReport, loading }) {
               <span className="text-lg font-bold font-mono text-white mt-1 block">
                 {expectedDeliveryPeriods.toLocaleString()}
               </span>
-              <span className="text-[10px] text-slate-400">31 days × 48 SPs</span>
+              <span className="text-[10px] text-slate-400">{alignedPeriods.toLocaleString()} aligned half-hour slots</span>
             </div>
 
             {/* Actual Records */}
@@ -79,7 +87,9 @@ export default function DataQualityPanel({ qualityReport, loading }) {
               <span className="text-lg font-bold font-mono text-emerald-400 mt-1 block">
                 {actualRecords.toLocaleString()}
               </span>
-              <span className="text-[10px] text-emerald-400/80 font-mono">{actualCoveragePct}% coverage (0 missing)</span>
+              <span className="text-[10px] text-emerald-400/80 font-mono">
+                {actualCoveragePct}% coverage; {missingActuals.toLocaleString()} missing; {duplicateActualsRemoved.toLocaleString()} duplicates removed
+              </span>
             </div>
 
             {/* Forecast Records Ingested */}
@@ -93,11 +103,13 @@ export default function DataQualityPanel({ qualityReport, loading }) {
 
             {/* Comparable Periods */}
             <div className="p-3 rounded-lg bg-desk-950 border border-desk-border">
-              <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Comparable Aligned SPs</span>
+              <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Hourly-forecast half-hours</span>
               <span className="text-lg font-bold font-mono text-amber-400 mt-1 block">
                 {comparablePeriods.toLocaleString()}
               </span>
-              <span className="text-[10px] text-amber-400/80 font-mono">{forecastCoveragePct}% (744 missing)</span>
+              <span className="text-[10px] text-amber-400/80 font-mono">
+                {forecastCoveragePct}% have eligible forecasts ({missingEligibleForecasts.toLocaleString()} missing)
+              </span>
             </div>
 
           </div>
@@ -110,10 +122,10 @@ export default function DataQualityPanel({ qualityReport, loading }) {
                 Transparent Data Governance: Zero Fabrication Policy
               </p>
               <p className="text-slate-400">
-                The downloaded Elexon WINDFOR dataset contains forecast horizons published on an hourly basis (24 periods per day), yielding exactly <strong className="text-white">744 comparable delivery periods</strong> and <strong className="text-white">744 half-hour periods</strong> with no forecast published prior to the D-1 11:00 UTC cutoff.
+                WINDFOR forecasts are hourly while FUELHH actuals are half-hourly. This panel reports raw half-hour alignment; evaluation aggregates complete pairs of actuals into hourly observations.
               </p>
               <p className="text-slate-400">
-                Per trading desk requirements, missing forecast values are strictly retained as <code className="text-sky-300 bg-desk-950 px-1 py-0.5 rounded">null</code> and are <strong>never converted to zero or artificially interpolated</strong>.
+                Missing values remain <code className="text-sky-300 bg-desk-950 px-1 py-0.5 rounded">null</code>; this report does not impute half-hour forecasts.
               </p>
             </div>
           </div>

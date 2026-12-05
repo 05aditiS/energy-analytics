@@ -10,10 +10,11 @@ import {
   CartesianGrid,
   Tooltip,
 } from 'recharts';
-import { Calendar as CalendarIcon, Sliders, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Calendar as CalendarIcon } from 'lucide-react';
 
 export default function BentoRow2TimeSeriesCalendar({
   dayData,
+  dates = [],
   selectedDate,
   onDateChange,
   theme,
@@ -21,25 +22,24 @@ export default function BentoRow2TimeSeriesCalendar({
   const [viewMode, setViewMode] = useState('spline'); // 'spline' or 'bars'
   const [hoveredPoint, setHoveredPoint] = useState(null);
 
-  // Format chart data for 48 settlement periods
+  // Format data for the hourly-aligned evaluation.
   const { chartData, peakDeficitMW } = useMemo(() => {
-    if (!dayData || !dayData.settlementPeriods) {
-      return { chartData: [], peakDeficitMW: -1211 };
+    if (!dayData || !dayData.hourlyPeriods) {
+      return { chartData: [], peakDeficitMW: null };
     }
 
-    let minDiff = 0;
+    let maxDeficit = 0;
 
-    const data = dayData.settlementPeriods.map((p) => {
-      const timeStr = p.startTime ? p.startTime.slice(11, 16) : `SP${p.settlementPeriod}`;
+    const data = dayData.hourlyPeriods.map((p) => {
+      const timeStr = p.startTime ? p.startTime.slice(11, 16) : `${String(p.hourUTC).padStart(2, '0')}:00`;
       const hasBoth = p.actualMW !== null && p.forecastMW !== null;
       const diff = hasBoth ? (p.actualMW - p.forecastMW) : null;
-      
-      if (diff !== null && diff < minDiff) {
-        minDiff = diff;
+      const deficit = diff !== null ? Math.max(-diff, 0) : null;
+
+      if (deficit !== null && deficit > maxDeficit) {
+        maxDeficit = deficit;
       }
 
-      // Calculate deficit exposure area between Forecast and Actual
-      // Deficit occurs when Forecast > Actual
       const deficitExposure = hasBoth && p.forecastMW > p.actualMW ? p.forecastMW : null;
       const deficitBase = hasBoth && p.forecastMW > p.actualMW ? p.actualMW : null;
 
@@ -49,28 +49,35 @@ export default function BentoRow2TimeSeriesCalendar({
         deficitExposure,
         deficitBase,
         diff,
-        // For capsule bars view
         surplusBar: diff !== null && diff > 0 ? diff : 0,
         deficitBar: diff !== null && diff < 0 ? Math.abs(diff) : 0,
       };
     });
 
-    return { chartData: data, peakDeficitMW: minDiff };
+    return { chartData: data, peakDeficitMW: data.some((p) => p.diff !== null) ? Math.round(maxDeficit) : null };
   }, [dayData]);
 
-  // Selected date number (1-31)
-  const currentDayNum = parseInt(selectedDate.split('-')[2], 10) || 15;
-
-  // High deficit days in January 2026 (days where peak shortfall > 2,000 MW)
-  const highDeficitDays = useMemo(() => {
-    // Days with known high wind drops in Jan 2026
-    return new Set([1, 6, 8, 11, 14, 15, 18, 22, 27, 29, 31]);
-  }, []);
+  const [yearText, monthText, dayText] = (selectedDate || '').split('-');
+  const year = Number(yearText);
+  const month = Number(monthText);
+  const currentDayNum = Number(dayText);
+  const daysInMonth = year && month ? new Date(Date.UTC(year, month, 0)).getUTCDate() : 0;
+  const firstWeekdayOffset = year && month
+    ? (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7
+    : 0;
+  const monthLabel = year && month
+    ? new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+      .format(new Date(Date.UTC(year, month - 1, 1)))
+    : 'No date selected';
+  const calendarCells = [
+    ...Array.from({ length: firstWeekdayOffset }, () => null),
+    ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
+  ];
 
   // Format inspecting HUD status text
   const inspectingText = hoveredPoint
-    ? `Inspecting: SP ${hoveredPoint.settlementPeriod} (${hoveredPoint.timeStr} UTC)`
-    : 'Inspecting: SP 36 (17:30 UTC)';
+    ? `Inspecting: ${hoveredPoint.timeStr} UTC`
+    : 'Select an hour to inspect';
 
   const isDark = theme === 'dark';
 
@@ -88,7 +95,7 @@ export default function BentoRow2TimeSeriesCalendar({
                 Day-Ahead Dispatch Curve & Imbalance Gap
               </h2>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-blue-500/10 text-blue-600 dark:text-sky-400 border border-blue-500/20">
-                48 Settlement Periods
+                24 UTC Hours
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-dark-muted mt-0.5">
@@ -199,12 +206,14 @@ export default function BentoRow2TimeSeriesCalendar({
                   return (
                     <div className="p-3 rounded-xl bg-slate-900/95 dark:bg-dark-bg/95 backdrop-blur-md text-white border border-slate-700 dark:border-white/[0.1] shadow-2xl text-xs space-y-1.5 font-mono">
                       <div className="flex items-center justify-between border-b border-slate-700/60 pb-1 font-bold text-sky-400">
-                        <span>SP{String(d.settlementPeriod).padStart(2, '0')}</span>
+                        <span>{d.timeStr} UTC</span>
                         <span>{d.timeStr} UTC</span>
                       </div>
                       <div className="flex items-center justify-between text-slate-300">
                         <span>Delivered Actual:</span>
-                        <span className="font-bold text-emerald-400">{d.actualMW?.toLocaleString()} MW</span>
+                        <span className="font-bold text-emerald-400">
+                          {d.actualMW !== null ? `${d.actualMW.toLocaleString()} MW` : 'No actual data'}
+                        </span>
                       </div>
                       <div className="flex items-center justify-between text-slate-300">
                         <span>Day-Ahead Lock:</span>
@@ -271,7 +280,7 @@ export default function BentoRow2TimeSeriesCalendar({
 
       </div>
 
-      {/* RIGHT: Interactive Mini-Calendar for January 2026 (4 cols) */}
+      {/* RIGHT: Interactive Mini-Calendar (4 cols) */}
       <div className="lg:col-span-4 p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-dark-card border border-slate-200 dark:border-white/[0.08] shadow-bento-light dark:shadow-bento-dark flex flex-col justify-between transition-all">
         
         <div>
@@ -280,11 +289,11 @@ export default function BentoRow2TimeSeriesCalendar({
             <div className="flex items-center gap-2">
               <CalendarIcon className="w-4 h-4 text-blue-600 dark:text-sky-400" />
               <h3 className="text-sm font-bold text-slate-900 dark:text-white font-sans">
-                January, 2026
+                {monthLabel}
               </h3>
             </div>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-slate-100 dark:bg-dark-bg text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/[0.08]">
-              31 Days
+              {daysInMonth} Days
             </span>
           </div>
 
@@ -299,36 +308,27 @@ export default function BentoRow2TimeSeriesCalendar({
             <span>S</span>
           </div>
 
-          {/* 31 Calendar Days Grid with Thursday Offset (3 empty slots: M, T, W) */}
+          {/* Calendar dates available from the configured analysis range */}
           <div className="grid grid-cols-7 gap-1 text-center text-xs font-mono">
-            {/* Empty slots for Monday, Tuesday, Wednesday */}
-            <div className="h-8"></div>
-            <div className="h-8"></div>
-            <div className="h-8"></div>
-
-            {/* Days 1 to 31 */}
-            {Array.from({ length: 31 }, (_, i) => {
-              const day = i + 1;
-              const dateStr = `2026-01-${String(day).padStart(2, '0')}`;
+            {calendarCells.map((day, i) => {
+              if (day === null) return <div key={`empty-${i}`} className="h-8" />;
+              const dateStr = `${yearText}-${monthText}-${String(day).padStart(2, '0')}`;
               const isSelected = day === currentDayNum;
-              const hasDeficit = highDeficitDays.has(day);
+              const isAvailable = dates.includes(dateStr);
 
               return (
                 <button
-                  key={day}
+                  key={dateStr}
                   type="button"
+                  disabled={!isAvailable}
                   onClick={() => onDateChange(dateStr)}
-                  className={`h-8 w-8 mx-auto rounded-full flex flex-col items-center justify-center relative transition-all focus:outline-none ${
+                  className={`h-8 w-8 mx-auto rounded-full flex flex-col items-center justify-center relative transition-all focus:outline-none disabled:opacity-30 disabled:cursor-not-allowed ${
                     isSelected
                       ? 'bg-blue-600 text-white font-bold shadow-md shadow-blue-500/30 scale-105'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-dark-cardHover'
+                      : 'text-slate-700 dark:text-slate-300 enabled:hover:bg-slate-100 dark:enabled:hover:bg-dark-cardHover'
                   }`}
                 >
                   <span className="text-xs">{day}</span>
-                  {/* Red dot indicator for high deficit (>2,000 MW) */}
-                  {hasDeficit && !isSelected && (
-                    <span className="w-1 h-1 rounded-full bg-rose-500 absolute bottom-1"></span>
-                  )}
                 </button>
               );
             })}
@@ -340,13 +340,13 @@ export default function BentoRow2TimeSeriesCalendar({
           <div>
             <span className="text-slate-400 block text-[10px]">Selected Date:</span>
             <span className="font-bold text-slate-800 dark:text-slate-200">
-              {currentDayNum} Jan 2026
+              {currentDayNum || '—'} {monthLabel}
             </span>
           </div>
           <div className="text-right">
             <span className="text-slate-400 block text-[10px]">Peak Deficit:</span>
             <span className="font-bold text-rose-500 dark:text-rose-400">
-              {peakDeficitMW.toLocaleString()} MW
+              {peakDeficitMW === null ? '—' : `${peakDeficitMW.toLocaleString()} MW`}
             </span>
           </div>
         </div>

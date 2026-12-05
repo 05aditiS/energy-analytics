@@ -9,7 +9,15 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
 
-from app.config import ANALYSIS_MONTH, ANALYSIS_YEAR, DB_PATH, RAW_DATA_DIR
+from app.config import (
+    ANALYSIS_END,
+    ANALYSIS_MONTH,
+    ANALYSIS_START,
+    ANALYSIS_YEAR,
+    DB_PATH,
+    RAW_DATA_DIR,
+    WINDFOR_DATA_DIR,
+)
 from app.database import get_db_connection, init_db
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -23,14 +31,14 @@ class IngestionStats:
     actual_files_processed: int = 0
     forecast_files_processed: int = 0
     actual_records_raw: int = 0
-    actual_records_january: int = 0
-    actual_records_outside_january: int = 0
+    actual_records_in_range: int = 0
+    actual_records_outside_range: int = 0
     actual_duplicates_removed: int = 0
     actual_records_stored: int = 0
     actual_malformed_skipped: int = 0
     forecast_records_raw: int = 0
-    forecast_records_january: int = 0
-    forecast_records_outside_january: int = 0
+    forecast_records_in_range: int = 0
+    forecast_records_outside_range: int = 0
     forecast_duplicates_removed: int = 0
     forecast_records_stored: int = 0
     forecast_malformed_skipped: int = 0
@@ -77,38 +85,61 @@ def normalize_generation(val: Any) -> Optional[float]:
         return None
 
 
-def is_in_january_2026(dt: datetime, year: int = ANALYSIS_YEAR, month: int = ANALYSIS_MONTH) -> bool:
-    """Check if delivery start time falls within the January 2026 analysis period."""
-    return dt.year == year and dt.month == month
+def is_in_analysis_range(
+    dt: datetime,
+    start: str = ANALYSIS_START,
+    end: Optional[str] = ANALYSIS_END,
+) -> bool:
+    """Check if a delivery timestamp falls within the configured analysis range."""
+    if end is None:
+        end = start
+    start_dt = parse_and_normalize_utc(start)
+    end_dt = parse_and_normalize_utc(end + "T23:59:59Z")
+    return start_dt <= dt <= end_dt
 
 
 class IngestionService:
     """Service to ingest raw Elexon FUELHH and WINDFOR files into SQLite."""
 
-    def __init__(self, raw_data_dir: Optional[Path | str] = None, db_path: Optional[Path | str] = None):
+    def __init__(
+        self,
+        raw_data_dir: Optional[Path | str] = None,
+        db_path: Optional[Path | str] = None,
+        forecast_data_dir: Optional[Path | str] = None,
+    ):
         self.raw_data_dir = Path(raw_data_dir) if raw_data_dir else RAW_DATA_DIR
+        if forecast_data_dir is not None:
+            self.forecast_data_dir = Path(forecast_data_dir)
+        elif raw_data_dir is not None:
+            self.forecast_data_dir = self.raw_data_dir
+        else:
+            self.forecast_data_dir = WINDFOR_DATA_DIR
         self.db_path = Path(db_path) if db_path else DB_PATH
 
     def discover_files(self) -> Tuple[List[Path], List[Path]]:
         """Discover and classify JSON files in the raw data directory.
         
-        Files are sorted alphabetically to ensure strictly deterministic ingestion order.
+        Actuals and forecasts can be read from separate directories. Files are
+        sorted alphabetically to ensure deterministic ingestion order.
         """
         if not self.raw_data_dir.exists():
             raise FileNotFoundError(f"Raw data directory does not exist: {self.raw_data_dir}")
+        if not self.forecast_data_dir.exists():
+            raise FileNotFoundError(f"WINDFOR data directory does not exist: {self.forecast_data_dir}")
 
-        json_files = sorted(self.raw_data_dir.glob("*.json"))
-        actual_files: List[Path] = []
-        forecast_files: List[Path] = []
+        def is_data_file(path: Path) -> bool:
+            return not path.name.startswith(("manifest_", "_"))
 
-        for f in json_files:
-            # Inspection revealed forecast files contain 'wind' in name,
-            # or contain WINDFOR dataset directly in the file.
-            name_lower = f.name.lower()
-            if "wind" in name_lower:
-                forecast_files.append(f)
-            else:
-                actual_files.append(f)
+        actual_files = [
+            path
+            for path in sorted(self.raw_data_dir.glob("*.json"))
+            if is_data_file(path) and "wind" not in path.name.lower()
+        ]
+        forecast_files = [
+            path
+            for path in sorted(self.forecast_data_dir.glob("*.json"))
+            if is_data_file(path) and "wind" in path.name.lower()
+        ]
 
         return actual_files, forecast_files
 
@@ -227,15 +258,15 @@ class IngestionService:
             stats.actual_malformed_skipped += malformed
             for r in recs:
                 stats.actual_records_raw += 1
-                if is_in_january_2026(r["dt_start"]):
-                    stats.actual_records_january += 1
+                if is_in_analysis_range(r["dt_start"]):
+                    stats.actual_records_in_range += 1
                     key = r["start_time"]
                     if key in dedup_actuals:
                         stats.actual_duplicates_removed += 1
                     else:
                         dedup_actuals[key] = r
                 else:
-                    stats.actual_records_outside_january += 1
+                    stats.actual_records_outside_range += 1
 
         # 2. Process Forecasts
         dedup_forecasts: Dict[Tuple[str, str], Dict[str, Any]] = {}
@@ -244,15 +275,15 @@ class IngestionService:
             stats.forecast_malformed_skipped += malformed
             for r in recs:
                 stats.forecast_records_raw += 1
-                if is_in_january_2026(r["dt_start"]):
-                    stats.forecast_records_january += 1
+                if is_in_analysis_range(r["dt_start"]):
+                    stats.forecast_records_in_range += 1
                     key = (r["start_time"], r["publish_time"])
                     if key in dedup_forecasts:
                         stats.forecast_duplicates_removed += 1
                     else:
                         dedup_forecasts[key] = r
                 else:
-                    stats.forecast_records_outside_january += 1
+                    stats.forecast_records_outside_range += 1
 
         # 3. Store into SQLite atomically
         with get_db_connection(self.db_path) as conn:
@@ -290,14 +321,14 @@ class IngestionService:
 
 
 def print_data_quality_report(stats: IngestionStats, db_path: Optional[Path | str] = None) -> None:
-    """Print comprehensive January 2026 Data Quality Report with sample aligned records."""
+    """Print the configured-range data quality report with sample aligned records."""
     from app.services.alignment import AlignmentService
 
     aligner = AlignmentService(db_path=db_path)
     report = aligner.get_data_quality_report(stats)
 
     print("\n" + "=" * 55)
-    print("January 2026 Data Quality Report")
+    print(f"Data Quality Report ({ANALYSIS_START} to {ANALYSIS_END})")
     print("=" * 55)
     print(f"Expected delivery periods:        {report.expectedDeliveryPeriods}")
     print(f"Actual wind records:              {report.actualRecords}")
@@ -309,9 +340,9 @@ def print_data_quality_report(stats: IngestionStats, db_path: Optional[Path | st
     print(f"Duplicate forecast removed:       {report.duplicateForecastsRemoved}")
     print("=" * 55)
 
-    print("\nSample Aligned Records (January 15, 2026):")
+    print(f"\nSample Aligned Records ({ANALYSIS_START}):")
     print("-" * 85)
-    sample_day = aligner.get_day_ahead_periods("2026-01-15")
+    sample_day = aligner.get_day_ahead_periods(ANALYSIS_START)
     for record in sample_day[:6]:
         act = f"{record.actualMW:8.1f} MW" if record.actualMW is not None else "     None"
         fc = f"{record.forecastMW:8.1f} MW" if record.forecastMW is not None else "     None"

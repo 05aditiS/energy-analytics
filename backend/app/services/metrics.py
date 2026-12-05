@@ -15,9 +15,15 @@ Settlement-Period Distribution:
 """
 
 import math
-from typing import List, Optional, Tuple, Union
+from typing import List, Optional, Union
 
-from app.schemas import MetricsSummaryResponse, SettlementPeriodMetric, SettlementPeriodRecord
+from app.schemas import (
+    HourlyAlignedRecord,
+    HourlyMetric,
+    MetricsSummaryResponse,
+    SettlementPeriodMetric,
+    SettlementPeriodRecord,
+)
 
 
 def calculate_mae(errors: List[float]) -> Optional[float]:
@@ -56,7 +62,9 @@ class MetricsService:
     """Service to compute overall and settlement-period level metrics."""
 
     @staticmethod
-    def calculate_summary_metrics(records: List[SettlementPeriodRecord]) -> MetricsSummaryResponse:
+    def calculate_summary_metrics(
+        records: List[Union[SettlementPeriodRecord, HourlyAlignedRecord]],
+    ) -> MetricsSummaryResponse:
         """Calculate overall summary metrics across the provided aligned records."""
         comparable_records = [
             r for r in records if r.actualMW is not None and r.forecastMW is not None
@@ -123,4 +131,25 @@ class MetricsService:
                 )
             )
 
+        return distribution
+
+    @staticmethod
+    def calculate_utc_hour_distribution(records: List[HourlyAlignedRecord]) -> List[HourlyMetric]:
+        """Group hourly errors by UTC delivery hour (0-23)."""
+        hour_errors: dict[int, List[float]] = {hour: [] for hour in range(24)}
+        for record in records:
+            if record.actualMW is not None and record.forecastMW is not None:
+                hour_errors[record.hourUTC].append(record.actualMW - record.forecastMW)
+
+        distribution: List[HourlyMetric] = []
+        for hour in range(24):
+            errors = hour_errors[hour]
+            distribution.append(
+                HourlyMetric(
+                    hourUTC=hour,
+                    averageErrorMW=round(calculate_bias(errors), 2) if errors else None,
+                    maeMW=round(calculate_mae(errors), 2) if errors else None,
+                    sampleCount=len(errors),
+                )
+            )
         return distribution

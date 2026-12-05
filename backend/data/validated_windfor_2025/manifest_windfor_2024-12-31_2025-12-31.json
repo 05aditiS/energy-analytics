@@ -1,0 +1,547 @@
+{
+  "source": "Elexon Insights Solution API",
+  "endpoint": "https://data.elexon.co.uk/bmrs/api/v1/datasets/WINDFOR/stream",
+  "dataset": "WINDFOR",
+  "query_parameters": [
+    "publishDateTimeFrom",
+    "publishDateTimeTo",
+    "format=json"
+  ],
+  "publish_date_start": "2024-12-31",
+  "publish_date_end": "2025-12-31",
+  "includes_prior_day_for_delivery_2025_01_01": true,
+  "chunk_days": 7,
+  "files": [
+    {
+      "filename": "windfor_2024-12-31_2025-01-06.json",
+      "from": "2024-12-31",
+      "to": "2025-01-06",
+      "rows": 4088,
+      "publish_time_min": "2024-12-31T02:30:00Z",
+      "publish_time_max": "2025-01-06T22:30:00Z",
+      "sha256": "2cff880c93b45982be516aba16d99c9e3115f3c4484afa82b2bd1c7dd7a3a53f",
+      "bytes": 460719
+    },
+    {
+      "filename": "windfor_2025-01-07_2025-01-13.json",
+      "from": "2025-01-07",
+      "to": "2025-01-13",
+      "rows": 4088,
+      "publish_time_min": "2025-01-07T02:30:00Z",
+      "publish_time_max": "2025-01-13T22:30:00Z",
+      "sha256": "0db3d9dd4fdae79631448843d91e21293914b0ebeaa6d30cb9c75d1c276bd435",
+      "bytes": 459617
+    },
+    {
+      "filename": "windfor_2025-01-14_2025-01-20.json",
+      "from": "2025-01-14",
+      "to": "2025-01-20",
+      "rows": 4088,
+      "publish_time_min": "2025-01-14T02:30:00Z",
+      "publish_time_max": "2025-01-20T22:30:00Z",
+      "sha256": "560f3fb33b08bd39d4f70cb7d0b61ff94458be23dd705b46e244f2159b5b0f38",
+      "bytes": 458457
+    },
+    {
+      "filename": "windfor_2025-01-21_2025-01-27.json",
+      "from": "2025-01-21",
+      "to": "2025-01-27",
+      "rows": 4088,
+      "publish_time_min": "2025-01-21T02:30:00Z",
+      "publish_time_max": "2025-01-27T22:30:00Z",
+      "sha256": "6eae4b940667f53db6c99b616274155ea98a4dea17c25a73144c394cd5e1310a",
+      "bytes": 460604
+    },
+    {
+      "filename": "windfor_2025-01-28_2025-02-03.json",
+      "from": "2025-01-28",
+      "to": "2025-02-03",
+      "rows": 4088,
+      "publish_time_min": "2025-01-28T02:30:00Z",
+      "publish_time_max": "2025-02-03T22:30:00Z",
+      "sha256": "8a7fab04275b59b20118b6642d8329b489db883f142dfb035c62cfe245801f1b",
+      "bytes": 460164
+    },
+    {
+      "filename": "windfor_2025-02-04_2025-02-10.json",
+      "from": "2025-02-04",
+      "to": "2025-02-10",
+      "rows": 4088,
+      "publish_time_min": "2025-02-04T02:30:00Z",
+      "publish_time_max": "2025-02-10T22:30:00Z",
+      "sha256": "c89605abf29e3f57ccfddcdbebfe16e922afd87b0640ef934f0e2abbf74645b8",
+      "bytes": 460118
+    },
+    {
+      "filename": "windfor_2025-02-11_2025-02-17.json",
+      "from": "2025-02-11",
+      "to": "2025-02-17",
+      "rows": 4088,
+      "publish_time_min": "2025-02-11T02:30:00Z",
+      "publish_time_max": "2025-02-17T22:30:00Z",
+      "sha256": "ea86dbd2f7af34aa85df404fbd654d7e9d8487c4d68ddd3adfe9e0137700c677",
+      "bytes": 459436
+    },
+    {
+      "filename": "windfor_2025-02-18_2025-02-24.json",
+      "from": "2025-02-18",
+      "to": "2025-02-24",
+      "rows": 4088,
+      "publish_time_min": "2025-02-18T02:30:00Z",
+      "publish_time_max": "2025-02-24T22:30:00Z",
+      "sha256": "9d9ec25d4a9f4f66ff55b7a364015b5b348038ad039c5b513f2c8de17062a50e",
+      "bytes": 461509
+    },
+    {
+      "filename": "windfor_2025-02-25_2025-03-03.json",
+      "from": "2025-02-25",
+      "to": "2025-03-03",
+      "rows": 4088,
+      "publish_time_min": "2025-02-25T02:30:00Z",
+      "publish_time_max": "2025-03-03T22:30:00Z",
+      "sha256": "937c65d02956408c7a267e096c511776f248b17fe44431354c5e6144b744ceba",
+      "bytes": 458916
+    },
+    {
+      "filename": "windfor_2025-03-04_2025-03-10.json",
+      "from": "2025-03-04",
+      "to": "2025-03-10",
+      "rows": 4088,
+      "publish_time_min": "2025-03-04T02:30:00Z",
+      "publish_time_max": "2025-03-10T22:30:00Z",
+      "sha256": "3540b3039053ed91055c8a91c0cb7022dba2efd82fd7d230455e37363c05d3e4",
+      "bytes": 459858
+    },
+    {
+      "filename": "windfor_2025-03-11_2025-03-17.json",
+      "from": "2025-03-11",
+      "to": "2025-03-17",
+      "rows": 4088,
+      "publish_time_min": "2025-03-11T02:30:00Z",
+      "publish_time_max": "2025-03-17T22:30:00Z",
+      "sha256": "e76ec5bad3a65d27df7b12fc31e6ca0566b770fa1e52c359399312f1772ffcb1",
+      "bytes": 458347
+    },
+    {
+      "filename": "windfor_2025-03-18_2025-03-24.json",
+      "from": "2025-03-18",
+      "to": "2025-03-24",
+      "rows": 4088,
+      "publish_time_min": "2025-03-18T02:30:00Z",
+      "publish_time_max": "2025-03-24T22:30:00Z",
+      "sha256": "ea5702c0f349f31ffa648f1f41ec93686234934a633f7062189037151a84e5e9",
+      "bytes": 459026
+    },
+    {
+      "filename": "windfor_2025-03-25_2025-03-31.json",
+      "from": "2025-03-25",
+      "to": "2025-03-31",
+      "rows": 4064,
+      "publish_time_min": "2025-03-25T02:30:00Z",
+      "publish_time_max": "2025-03-31T23:30:00Z",
+      "sha256": "3d2cead7c84ca96f533019e4428307f0436c893acaadb5572679df7c12d6df39",
+      "bytes": 457293
+    },
+    {
+      "filename": "windfor_2025-04-01_2025-04-07.json",
+      "from": "2025-04-01",
+      "to": "2025-04-07",
+      "rows": 4088,
+      "publish_time_min": "2025-04-01T03:30:00Z",
+      "publish_time_max": "2025-04-07T23:30:00Z",
+      "sha256": "63a5768ffd4e4ef6d381f5440743fbf08ff1a281263e307feb283f5fc990f052",
+      "bytes": 459321
+    },
+    {
+      "filename": "windfor_2025-04-08_2025-04-14.json",
+      "from": "2025-04-08",
+      "to": "2025-04-14",
+      "rows": 4088,
+      "publish_time_min": "2025-04-08T03:30:00Z",
+      "publish_time_max": "2025-04-14T23:30:00Z",
+      "sha256": "4b05e82e984f468fd69926a47877714466c240ecbbb9a2bb15633487012442ec",
+      "bytes": 457993
+    },
+    {
+      "filename": "windfor_2025-04-15_2025-04-21.json",
+      "from": "2025-04-15",
+      "to": "2025-04-21",
+      "rows": 4088,
+      "publish_time_min": "2025-04-15T03:30:00Z",
+      "publish_time_max": "2025-04-21T23:30:00Z",
+      "sha256": "75045e4d1fe92271c19e34c762cd5ac12a4bb7142561a02cc43c7f6ccac25619",
+      "bytes": 458567
+    },
+    {
+      "filename": "windfor_2025-04-22_2025-04-28.json",
+      "from": "2025-04-22",
+      "to": "2025-04-28",
+      "rows": 4088,
+      "publish_time_min": "2025-04-22T03:30:00Z",
+      "publish_time_max": "2025-04-28T23:30:00Z",
+      "sha256": "e09767b86d39f200e0e608aa6226a97ac1fa3ee99df732c24594f4f081ea75d7",
+      "bytes": 457986
+    },
+    {
+      "filename": "windfor_2025-04-29_2025-05-05.json",
+      "from": "2025-04-29",
+      "to": "2025-05-05",
+      "rows": 4088,
+      "publish_time_min": "2025-04-29T03:30:00Z",
+      "publish_time_max": "2025-05-05T23:30:00Z",
+      "sha256": "a2d6d98d260594fb6b16bf7d1eb44a61c9679298d1d0d7f706694429001f5a74",
+      "bytes": 458010
+    },
+    {
+      "filename": "windfor_2025-05-06_2025-05-12.json",
+      "from": "2025-05-06",
+      "to": "2025-05-12",
+      "rows": 4088,
+      "publish_time_min": "2025-05-06T03:30:00Z",
+      "publish_time_max": "2025-05-12T23:30:00Z",
+      "sha256": "f8a035846be99b97c7bcda35f1498ddb7be5ac1e95b1dddcfc0cfc7e29a9c028",
+      "bytes": 457893
+    },
+    {
+      "filename": "windfor_2025-05-13_2025-05-19.json",
+      "from": "2025-05-13",
+      "to": "2025-05-19",
+      "rows": 4088,
+      "publish_time_min": "2025-05-13T03:30:00Z",
+      "publish_time_max": "2025-05-19T23:30:00Z",
+      "sha256": "e6acae6458a9712c7fea8e3b05b5f26a567abbbaae04c4875423e96b224baf9f",
+      "bytes": 457857
+    },
+    {
+      "filename": "windfor_2025-05-20_2025-05-26.json",
+      "from": "2025-05-20",
+      "to": "2025-05-26",
+      "rows": 4088,
+      "publish_time_min": "2025-05-20T03:30:00Z",
+      "publish_time_max": "2025-05-26T23:30:00Z",
+      "sha256": "3fddd54673592e91fd605ec4dcd1bbd2e5f05fa4b11c537cd7486dcd2d5e020a",
+      "bytes": 459624
+    },
+    {
+      "filename": "windfor_2025-05-27_2025-06-02.json",
+      "from": "2025-05-27",
+      "to": "2025-06-02",
+      "rows": 4088,
+      "publish_time_min": "2025-05-27T03:30:00Z",
+      "publish_time_max": "2025-06-02T23:30:00Z",
+      "sha256": "08edb654001fd48c0fcc9d4ba40a42df58045c2e886f2317932f2902e7ca42cf",
+      "bytes": 460290
+    },
+    {
+      "filename": "windfor_2025-06-03_2025-06-09.json",
+      "from": "2025-06-03",
+      "to": "2025-06-09",
+      "rows": 4088,
+      "publish_time_min": "2025-06-03T03:30:00Z",
+      "publish_time_max": "2025-06-09T23:30:00Z",
+      "sha256": "492db504134e8bf96ceb4734fa9fce1d469f5654a0193eda8ab8cc968137a20a",
+      "bytes": 458906
+    },
+    {
+      "filename": "windfor_2025-06-10_2025-06-16.json",
+      "from": "2025-06-10",
+      "to": "2025-06-16",
+      "rows": 4088,
+      "publish_time_min": "2025-06-10T03:30:00Z",
+      "publish_time_max": "2025-06-16T23:30:00Z",
+      "sha256": "ee16e12559f4fd3a1a9c30aa54eca20653e5dae37a9d597578b59ca62e1d8cb1",
+      "bytes": 458935
+    },
+    {
+      "filename": "windfor_2025-06-17_2025-06-23.json",
+      "from": "2025-06-17",
+      "to": "2025-06-23",
+      "rows": 4088,
+      "publish_time_min": "2025-06-17T03:30:00Z",
+      "publish_time_max": "2025-06-23T23:30:00Z",
+      "sha256": "c59f97643bb98945fa3d2c0d4aa74c8c993c46fa472d37aa781e61afa46216ef",
+      "bytes": 459563
+    },
+    {
+      "filename": "windfor_2025-06-24_2025-06-30.json",
+      "from": "2025-06-24",
+      "to": "2025-06-30",
+      "rows": 4088,
+      "publish_time_min": "2025-06-24T03:30:00Z",
+      "publish_time_max": "2025-06-30T23:30:00Z",
+      "sha256": "244906415f1eb66f95a8ea3cb475e80fbba7d96fc9b6fb4427a6de99124c4bf0",
+      "bytes": 459491
+    },
+    {
+      "filename": "windfor_2025-07-01_2025-07-07.json",
+      "from": "2025-07-01",
+      "to": "2025-07-07",
+      "rows": 4088,
+      "publish_time_min": "2025-07-01T03:30:00Z",
+      "publish_time_max": "2025-07-07T23:30:00Z",
+      "sha256": "97e2de9dd4aad9aed3db49278f0bcd3420d06eb152b13d5943b6561857d7427e",
+      "bytes": 459286
+    },
+    {
+      "filename": "windfor_2025-07-08_2025-07-14.json",
+      "from": "2025-07-08",
+      "to": "2025-07-14",
+      "rows": 4015,
+      "publish_time_min": "2025-07-08T03:30:00Z",
+      "publish_time_max": "2025-07-14T23:30:00Z",
+      "sha256": "af3dcf8fb23239950820c14b62940691b16858fe21da2ddfcbd85c3cb0411f50",
+      "bytes": 449887
+    },
+    {
+      "filename": "windfor_2025-07-15_2025-07-21.json",
+      "from": "2025-07-15",
+      "to": "2025-07-21",
+      "rows": 4088,
+      "publish_time_min": "2025-07-15T03:30:00Z",
+      "publish_time_max": "2025-07-21T23:30:00Z",
+      "sha256": "22585e53d30ecb1ab60d189d08283fa6faf6bb06e273266517c255f74a10e70a",
+      "bytes": 457806
+    },
+    {
+      "filename": "windfor_2025-07-22_2025-07-28.json",
+      "from": "2025-07-22",
+      "to": "2025-07-28",
+      "rows": 4088,
+      "publish_time_min": "2025-07-22T03:30:00Z",
+      "publish_time_max": "2025-07-28T23:30:00Z",
+      "sha256": "3f8ac70d321581c9f4db9ec613caf29e4a968fd9a900f60117aec01839acb75f",
+      "bytes": 457857
+    },
+    {
+      "filename": "windfor_2025-07-29_2025-08-04.json",
+      "from": "2025-07-29",
+      "to": "2025-08-04",
+      "rows": 4088,
+      "publish_time_min": "2025-07-29T03:30:00Z",
+      "publish_time_max": "2025-08-04T23:30:00Z",
+      "sha256": "d7b51946268268cb0cc739404c5866109b905fe80ce8fe50444f992313e59d21",
+      "bytes": 458808
+    },
+    {
+      "filename": "windfor_2025-08-05_2025-08-11.json",
+      "from": "2025-08-05",
+      "to": "2025-08-11",
+      "rows": 4015,
+      "publish_time_min": "2025-08-05T03:30:00Z",
+      "publish_time_max": "2025-08-11T23:30:00Z",
+      "sha256": "8c55b19f58c11cee2202475163368a929a4cac30ce22f20faca4ba05e152ce69",
+      "bytes": 451681
+    },
+    {
+      "filename": "windfor_2025-08-12_2025-08-18.json",
+      "from": "2025-08-12",
+      "to": "2025-08-18",
+      "rows": 4088,
+      "publish_time_min": "2025-08-12T03:30:00Z",
+      "publish_time_max": "2025-08-18T23:30:00Z",
+      "sha256": "d3d1e7c4f376634c665f97a206709bcec1409908e3e0ac9198559564bd3d6f93",
+      "bytes": 457857
+    },
+    {
+      "filename": "windfor_2025-08-19_2025-08-25.json",
+      "from": "2025-08-19",
+      "to": "2025-08-25",
+      "rows": 4088,
+      "publish_time_min": "2025-08-19T03:30:00Z",
+      "publish_time_max": "2025-08-25T23:30:00Z",
+      "sha256": "a1ca75f06f1109fa4d674b9fc3cac1d7668c0d9f5ad5f94d03bed3341a69ce8f",
+      "bytes": 458159
+    },
+    {
+      "filename": "windfor_2025-08-26_2025-09-01.json",
+      "from": "2025-08-26",
+      "to": "2025-09-01",
+      "rows": 4088,
+      "publish_time_min": "2025-08-26T03:30:00Z",
+      "publish_time_max": "2025-09-01T23:30:00Z",
+      "sha256": "bc6ed1699a685b9b6f4a9afedae18823f44558c046d81c161f670cd670aad799",
+      "bytes": 459890
+    },
+    {
+      "filename": "windfor_2025-09-02_2025-09-08.json",
+      "from": "2025-09-02",
+      "to": "2025-09-08",
+      "rows": 4088,
+      "publish_time_min": "2025-09-02T03:30:00Z",
+      "publish_time_max": "2025-09-08T23:30:00Z",
+      "sha256": "5fdc214d866f1fe686e63f4366096d66a54e30f09c47c27a24f6e6590a6222d9",
+      "bytes": 459376
+    },
+    {
+      "filename": "windfor_2025-09-09_2025-09-15.json",
+      "from": "2025-09-09",
+      "to": "2025-09-15",
+      "rows": 4088,
+      "publish_time_min": "2025-09-09T03:30:00Z",
+      "publish_time_max": "2025-09-15T23:30:00Z",
+      "sha256": "9aa9fd5678c962f1ceec651695913e668c2667159997e0719c699721e094c21d",
+      "bytes": 461145
+    },
+    {
+      "filename": "windfor_2025-09-16_2025-09-22.json",
+      "from": "2025-09-16",
+      "to": "2025-09-22",
+      "rows": 4088,
+      "publish_time_min": "2025-09-16T03:30:00Z",
+      "publish_time_max": "2025-09-22T23:30:00Z",
+      "sha256": "d9d2459a08bee111746b8840c4607089af56cbcb304583435283127f0cd75299",
+      "bytes": 460074
+    },
+    {
+      "filename": "windfor_2025-09-23_2025-09-29.json",
+      "from": "2025-09-23",
+      "to": "2025-09-29",
+      "rows": 4088,
+      "publish_time_min": "2025-09-23T03:30:00Z",
+      "publish_time_max": "2025-09-29T23:30:00Z",
+      "sha256": "3724853655199e0251eae09b5e65d4bf92f3a6b2413dfa68c5038edfa6c9ed25",
+      "bytes": 458226
+    },
+    {
+      "filename": "windfor_2025-09-30_2025-10-06.json",
+      "from": "2025-09-30",
+      "to": "2025-10-06",
+      "rows": 4088,
+      "publish_time_min": "2025-09-30T03:30:00Z",
+      "publish_time_max": "2025-10-06T23:30:00Z",
+      "sha256": "c2414e666a9b200058fb8adb6479a12224095a20f637f2355594f867d312d1b1",
+      "bytes": 461012
+    },
+    {
+      "filename": "windfor_2025-10-07_2025-10-13.json",
+      "from": "2025-10-07",
+      "to": "2025-10-13",
+      "rows": 4088,
+      "publish_time_min": "2025-10-07T03:30:00Z",
+      "publish_time_max": "2025-10-13T23:30:00Z",
+      "sha256": "7ba32a8aeff729152f192d24bccfaabf8d8b9a46d9f3b018a4cff4237a839491",
+      "bytes": 458530
+    },
+    {
+      "filename": "windfor_2025-10-14_2025-10-20.json",
+      "from": "2025-10-14",
+      "to": "2025-10-20",
+      "rows": 4088,
+      "publish_time_min": "2025-10-14T03:30:00Z",
+      "publish_time_max": "2025-10-20T23:30:00Z",
+      "sha256": "da89aadd12435387e60c9d376a8b6c0b26a0c3d3d0936e62047d96a4e48f1918",
+      "bytes": 458915
+    },
+    {
+      "filename": "windfor_2025-10-21_2025-10-27.json",
+      "from": "2025-10-21",
+      "to": "2025-10-27",
+      "rows": 4112,
+      "publish_time_min": "2025-10-21T03:30:00Z",
+      "publish_time_max": "2025-10-27T22:30:00Z",
+      "sha256": "6a4f2ab4d5ec334a49cf3118aa2cc6d64e053398a977c6f6490ffd3842b80897",
+      "bytes": 463953
+    },
+    {
+      "filename": "windfor_2025-10-28_2025-11-03.json",
+      "from": "2025-10-28",
+      "to": "2025-11-03",
+      "rows": 4088,
+      "publish_time_min": "2025-10-28T02:30:00Z",
+      "publish_time_max": "2025-11-03T22:30:00Z",
+      "sha256": "c7b3a2c7dbc1e3822a803a19074048c349cc7c113547446cc6fc4c5c9773df09",
+      "bytes": 461397
+    },
+    {
+      "filename": "windfor_2025-11-04_2025-11-10.json",
+      "from": "2025-11-04",
+      "to": "2025-11-10",
+      "rows": 4088,
+      "publish_time_min": "2025-11-04T02:30:00Z",
+      "publish_time_max": "2025-11-10T22:30:00Z",
+      "sha256": "93f554da2583d0606ec77619be5922fa6c8cea47967fabb3296c272ab2f7c061",
+      "bytes": 459363
+    },
+    {
+      "filename": "windfor_2025-11-11_2025-11-17.json",
+      "from": "2025-11-11",
+      "to": "2025-11-17",
+      "rows": 4088,
+      "publish_time_min": "2025-11-11T02:30:00Z",
+      "publish_time_max": "2025-11-17T22:30:00Z",
+      "sha256": "8aba8d86b3035a0f4b482ad3d8a1e1f08011f6d26329de93baadd41628bc93ec",
+      "bytes": 460603
+    },
+    {
+      "filename": "windfor_2025-11-18_2025-11-24.json",
+      "from": "2025-11-18",
+      "to": "2025-11-24",
+      "rows": 4088,
+      "publish_time_min": "2025-11-18T02:30:00Z",
+      "publish_time_max": "2025-11-24T22:30:00Z",
+      "sha256": "e3f4f98ef3c5a11dd5dc7c3416d6f72660554fba441295268681c47dc05c3325",
+      "bytes": 460626
+    },
+    {
+      "filename": "windfor_2025-11-25_2025-12-01.json",
+      "from": "2025-11-25",
+      "to": "2025-12-01",
+      "rows": 4088,
+      "publish_time_min": "2025-11-25T02:30:00Z",
+      "publish_time_max": "2025-12-01T22:30:00Z",
+      "sha256": "ce1adc6e45ecdc9944257265409575655a498388e1d9ab489c70d6ba0fd226f7",
+      "bytes": 461261
+    },
+    {
+      "filename": "windfor_2025-12-02_2025-12-08.json",
+      "from": "2025-12-02",
+      "to": "2025-12-08",
+      "rows": 4088,
+      "publish_time_min": "2025-12-02T02:30:00Z",
+      "publish_time_max": "2025-12-08T22:30:00Z",
+      "sha256": "5f66f5b0e6d35fc5bc3cb6ab86323a88cbca12f1f8574ecf55901801b898dddf",
+      "bytes": 461175
+    },
+    {
+      "filename": "windfor_2025-12-09_2025-12-15.json",
+      "from": "2025-12-09",
+      "to": "2025-12-15",
+      "rows": 4088,
+      "publish_time_min": "2025-12-09T02:30:00Z",
+      "publish_time_max": "2025-12-15T22:30:00Z",
+      "sha256": "aa576e6667f5642162dfa10de15d386a6d5063be7183cafcdc46ce32427977a8",
+      "bytes": 461087
+    },
+    {
+      "filename": "windfor_2025-12-16_2025-12-22.json",
+      "from": "2025-12-16",
+      "to": "2025-12-22",
+      "rows": 4088,
+      "publish_time_min": "2025-12-16T02:30:00Z",
+      "publish_time_max": "2025-12-22T22:30:00Z",
+      "sha256": "b069f9d196ee764107128befa447cd9966142e01dfbe59a2d3f9823f748e53e6",
+      "bytes": 460838
+    },
+    {
+      "filename": "windfor_2025-12-23_2025-12-29.json",
+      "from": "2025-12-23",
+      "to": "2025-12-29",
+      "rows": 4088,
+      "publish_time_min": "2025-12-23T02:30:00Z",
+      "publish_time_max": "2025-12-29T22:30:00Z",
+      "sha256": "33f0de1d7a2320ad05b4439b1563da335620479db40825492956141dbc0dfcde",
+      "bytes": 459235
+    },
+    {
+      "filename": "windfor_2025-12-30_2025-12-31.json",
+      "from": "2025-12-30",
+      "to": "2025-12-31",
+      "rows": 1168,
+      "publish_time_min": "2025-12-30T02:30:00Z",
+      "publish_time_max": "2025-12-31T22:30:00Z",
+      "sha256": "fdeeb584277afee32e2e364eef8cad29d4ace9f6913bb2444e2d800f130f170e",
+      "bytes": 131607
+    }
+  ],
+  "total_rows_raw": 213598
+}
