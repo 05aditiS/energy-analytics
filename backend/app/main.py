@@ -17,11 +17,13 @@ from app.database import get_db_connection, init_db
 from app.schemas import (
     DataQualityReport,
     DayAheadResponse,
+    EvaluationBenchmarkResponse,
     HourlyDayAheadResponse,
     HourlyMetric,
     MetricsSummaryResponse,
 )
 from app.services.alignment import AlignmentService
+from app.services.evaluation import EvaluationDataError, EvaluationService
 from app.services.metrics import MetricsService
 
 logger = logging.getLogger(__name__)
@@ -78,6 +80,7 @@ app.add_middleware(
 )
 
 aligner = AlignmentService()
+evaluation_service = EvaluationService(aligner=aligner)
 
 
 @app.get("/", tags=["Health"])
@@ -203,6 +206,20 @@ def get_hourly_metrics():
     """Calculate forecast error metrics grouped by UTC delivery hour."""
     records = aligner.get_all_hourly_aligned_periods()
     return MetricsService.calculate_utc_hour_distribution(records)
+
+
+@app.get(
+    "/api/evaluation/benchmark",
+    response_model=EvaluationBenchmarkResponse,
+    tags=["Evaluation"],
+    summary="Compare rolling-origin models with eligible WINDFOR forecasts",
+)
+def get_evaluation_benchmark():
+    """Evaluate the weather-driven models on chronologically held-out delivery days."""
+    try:
+        return evaluation_service.benchmark()
+    except EvaluationDataError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
 @app.get(

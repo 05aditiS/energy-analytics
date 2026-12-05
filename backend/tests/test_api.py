@@ -95,6 +95,51 @@ def test_get_hourly_metrics():
         assert "maeMW" in metric
 
 
+def test_evaluation_benchmark_endpoint_returns_service_result(monkeypatch):
+    from app import main
+
+    expected = {
+        "analysisStartDate": "2025-01-01",
+        "analysisEndDate": "2025-12-31",
+        "outOfFoldStartDate": "2025-03-02",
+        "outOfFoldEndDate": "2025-12-31",
+        "trainingScheme": "Expanding-window rolling origin, split by delivery day",
+        "featureSet": "Five unweighted regional NWP samples",
+        "cutoffRule": "D-1 11:00 UTC; selected WINDFOR publish time must be at or before cutoff",
+        "nwpAvailabilityNote": "Conservative NWP availability estimate",
+        "randomSeed": 42,
+        "bootstrapSamples": 1000,
+        "minimumTrainingDays": 60,
+        "trainingWarmupHours": 1440,
+        "testBlockDays": 14,
+        "foldCount": 1,
+        "evaluatedHours": 24,
+        "evaluatedDays": 1,
+        "excludedHours": 0,
+        "folds": [],
+        "models": [],
+        "quantileEvaluation": {
+            "p10PinballLossMW": {"value": 1.0, "lower95": 0.9, "upper95": 1.1},
+            "p50PinballLossMW": {"value": 2.0, "lower95": 1.9, "upper95": 2.1},
+            "p90PinballLossMW": {"value": 3.0, "lower95": 2.9, "upper95": 3.1},
+            "intervalCoverage80Percent": {"value": 80.0, "lower95": 75.0, "upper95": 85.0},
+            "meanIntervalWidthMW": {"value": 500.0, "lower95": 450.0, "upper95": 550.0},
+            "quantileCrossingHoursCorrected": 0,
+            "evaluatedHours": 24,
+            "correctionRule": "Sorted",
+        },
+    }
+
+    class StubEvaluationService:
+        def benchmark(self):
+            return expected
+
+    monkeypatch.setattr(main, "evaluation_service", StubEvaluationService())
+    response = client.get("/api/evaluation/benchmark")
+    assert response.status_code == 200
+    assert response.json() == expected
+
+
 def test_get_data_quality():
     """Verify /api/data-quality returns valid pipeline quality statistics."""
     response = client.get("/api/data-quality")

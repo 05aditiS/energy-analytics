@@ -1,0 +1,1028 @@
+{
+  "source": "Open-Meteo Single Runs API",
+  "endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+  "model": "ecmwf_ifs",
+  "delivery_date": "2025-04-12",
+  "run_init_utc": "2025-04-11T00:00:00Z",
+  "conservative_available_by_utc": "2025-04-11T06:00:00Z",
+  "availability_basis": "Open-Meteo documents 4-6 hours as typical distribution time for global models; run initialization plus 6 hours is used conservatively. Historical per-run API publication timestamps are not provided.",
+  "cutoff_utc": "2025-04-11T11:00:00Z",
+  "spatial_sampling": "Five fixed regional sample points; unweighted and not capacity-weighted.",
+  "units": {
+    "wind_speed_100m": "m/s",
+    "wind_direction_100m": "degrees",
+    "temperature_2m": "degrees_C"
+  },
+  "locations": [
+    {
+      "region": "south_west",
+      "requested_latitude": 50.5,
+      "requested_longitude": -4.0,
+      "grid_latitude": 50.509663,
+      "grid_longitude": -3.9752502,
+      "elevation_m": 276.0,
+      "records": [
+        {
+          "valid_time_utc": "2025-04-12T00:00:00Z",
+          "hour_utc": 0,
+          "lead_hours": 24,
+          "wind_speed_100m": 7.96,
+          "wind_direction_100m": 97,
+          "temperature_2m": 7.8
+        },
+        {
+          "valid_time_utc": "2025-04-12T01:00:00Z",
+          "hour_utc": 1,
+          "lead_hours": 25,
+          "wind_speed_100m": 7.91,
+          "wind_direction_100m": 103,
+          "temperature_2m": 7.7
+        },
+        {
+          "valid_time_utc": "2025-04-12T02:00:00Z",
+          "hour_utc": 2,
+          "lead_hours": 26,
+          "wind_speed_100m": 7.07,
+          "wind_direction_100m": 103,
+          "temperature_2m": 7.5
+        },
+        {
+          "valid_time_utc": "2025-04-12T03:00:00Z",
+          "hour_utc": 3,
+          "lead_hours": 27,
+          "wind_speed_100m": 6.49,
+          "wind_direction_100m": 100,
+          "temperature_2m": 7.2
+        },
+        {
+          "valid_time_utc": "2025-04-12T04:00:00Z",
+          "hour_utc": 4,
+          "lead_hours": 28,
+          "wind_speed_100m": 6.22,
+          "wind_direction_100m": 98,
+          "temperature_2m": 7.1
+        },
+        {
+          "valid_time_utc": "2025-04-12T05:00:00Z",
+          "hour_utc": 5,
+          "lead_hours": 29,
+          "wind_speed_100m": 6.41,
+          "wind_direction_100m": 98,
+          "temperature_2m": 7.6
+        },
+        {
+          "valid_time_utc": "2025-04-12T06:00:00Z",
+          "hour_utc": 6,
+          "lead_hours": 30,
+          "wind_speed_100m": 6.15,
+          "wind_direction_100m": 100,
+          "temperature_2m": 8.0
+        },
+        {
+          "valid_time_utc": "2025-04-12T07:00:00Z",
+          "hour_utc": 7,
+          "lead_hours": 31,
+          "wind_speed_100m": 6.58,
+          "wind_direction_100m": 96,
+          "temperature_2m": 9.2
+        },
+        {
+          "valid_time_utc": "2025-04-12T08:00:00Z",
+          "hour_utc": 8,
+          "lead_hours": 32,
+          "wind_speed_100m": 6.2,
+          "wind_direction_100m": 91,
+          "temperature_2m": 10.2
+        },
+        {
+          "valid_time_utc": "2025-04-12T09:00:00Z",
+          "hour_utc": 9,
+          "lead_hours": 33,
+          "wind_speed_100m": 6.17,
+          "wind_direction_100m": 85,
+          "temperature_2m": 9.5
+        },
+        {
+          "valid_time_utc": "2025-04-12T10:00:00Z",
+          "hour_utc": 10,
+          "lead_hours": 34,
+          "wind_speed_100m": 5.15,
+          "wind_direction_100m": 91,
+          "temperature_2m": 10.1
+        },
+        {
+          "valid_time_utc": "2025-04-12T11:00:00Z",
+          "hour_utc": 11,
+          "lead_hours": 35,
+          "wind_speed_100m": 4.25,
+          "wind_direction_100m": 90,
+          "temperature_2m": 9.9
+        },
+        {
+          "valid_time_utc": "2025-04-12T12:00:00Z",
+          "hour_utc": 12,
+          "lead_hours": 36,
+          "wind_speed_100m": 2.6,
+          "wind_direction_100m": 113,
+          "temperature_2m": 12.7
+        },
+        {
+          "valid_time_utc": "2025-04-12T13:00:00Z",
+          "hour_utc": 13,
+          "lead_hours": 37,
+          "wind_speed_100m": 1.88,
+          "wind_direction_100m": 132,
+          "temperature_2m": 13.0
+        },
+        {
+          "valid_time_utc": "2025-04-12T14:00:00Z",
+          "hour_utc": 14,
+          "lead_hours": 38,
+          "wind_speed_100m": 4.05,
+          "wind_direction_100m": 110,
+          "temperature_2m": 11.8
+        },
+        {
+          "valid_time_utc": "2025-04-12T15:00:00Z",
+          "hour_utc": 15,
+          "lead_hours": 39,
+          "wind_speed_100m": 2.41,
+          "wind_direction_100m": 140,
+          "temperature_2m": 12.6
+        },
+        {
+          "valid_time_utc": "2025-04-12T16:00:00Z",
+          "hour_utc": 16,
+          "lead_hours": 40,
+          "wind_speed_100m": 3.83,
+          "wind_direction_100m": 209,
+          "temperature_2m": 12.5
+        },
+        {
+          "valid_time_utc": "2025-04-12T17:00:00Z",
+          "hour_utc": 17,
+          "lead_hours": 41,
+          "wind_speed_100m": 3.87,
+          "wind_direction_100m": 216,
+          "temperature_2m": 11.9
+        },
+        {
+          "valid_time_utc": "2025-04-12T18:00:00Z",
+          "hour_utc": 18,
+          "lead_hours": 42,
+          "wind_speed_100m": 4.17,
+          "wind_direction_100m": 240,
+          "temperature_2m": 10.5
+        },
+        {
+          "valid_time_utc": "2025-04-12T19:00:00Z",
+          "hour_utc": 19,
+          "lead_hours": 43,
+          "wind_speed_100m": 3.15,
+          "wind_direction_100m": 260,
+          "temperature_2m": 8.9
+        },
+        {
+          "valid_time_utc": "2025-04-12T20:00:00Z",
+          "hour_utc": 20,
+          "lead_hours": 44,
+          "wind_speed_100m": 4.25,
+          "wind_direction_100m": 269,
+          "temperature_2m": 8.5
+        },
+        {
+          "valid_time_utc": "2025-04-12T21:00:00Z",
+          "hour_utc": 21,
+          "lead_hours": 45,
+          "wind_speed_100m": 6.38,
+          "wind_direction_100m": 285,
+          "temperature_2m": 9.4
+        },
+        {
+          "valid_time_utc": "2025-04-12T22:00:00Z",
+          "hour_utc": 22,
+          "lead_hours": 46,
+          "wind_speed_100m": 6.87,
+          "wind_direction_100m": 299,
+          "temperature_2m": 8.9
+        },
+        {
+          "valid_time_utc": "2025-04-12T23:00:00Z",
+          "hour_utc": 23,
+          "lead_hours": 47,
+          "wind_speed_100m": 7.99,
+          "wind_direction_100m": 295,
+          "temperature_2m": 8.0
+        }
+      ]
+    },
+    {
+      "region": "east_anglia",
+      "requested_latitude": 52.5,
+      "requested_longitude": 1.5,
+      "grid_latitude": 52.47803,
+      "grid_longitude": 1.5055763,
+      "elevation_m": 53.0,
+      "records": [
+        {
+          "valid_time_utc": "2025-04-12T00:00:00Z",
+          "hour_utc": 0,
+          "lead_hours": 24,
+          "wind_speed_100m": 3.78,
+          "wind_direction_100m": 165,
+          "temperature_2m": 4.4
+        },
+        {
+          "valid_time_utc": "2025-04-12T01:00:00Z",
+          "hour_utc": 1,
+          "lead_hours": 25,
+          "wind_speed_100m": 4.15,
+          "wind_direction_100m": 149,
+          "temperature_2m": 4.0
+        },
+        {
+          "valid_time_utc": "2025-04-12T02:00:00Z",
+          "hour_utc": 2,
+          "lead_hours": 26,
+          "wind_speed_100m": 4.83,
+          "wind_direction_100m": 144,
+          "temperature_2m": 4.0
+        },
+        {
+          "valid_time_utc": "2025-04-12T03:00:00Z",
+          "hour_utc": 3,
+          "lead_hours": 27,
+          "wind_speed_100m": 5.48,
+          "wind_direction_100m": 137,
+          "temperature_2m": 4.3
+        },
+        {
+          "valid_time_utc": "2025-04-12T04:00:00Z",
+          "hour_utc": 4,
+          "lead_hours": 28,
+          "wind_speed_100m": 5.69,
+          "wind_direction_100m": 144,
+          "temperature_2m": 4.3
+        },
+        {
+          "valid_time_utc": "2025-04-12T05:00:00Z",
+          "hour_utc": 5,
+          "lead_hours": 29,
+          "wind_speed_100m": 5.7,
+          "wind_direction_100m": 146,
+          "temperature_2m": 4.1
+        },
+        {
+          "valid_time_utc": "2025-04-12T06:00:00Z",
+          "hour_utc": 6,
+          "lead_hours": 30,
+          "wind_speed_100m": 6.05,
+          "wind_direction_100m": 147,
+          "temperature_2m": 5.9
+        },
+        {
+          "valid_time_utc": "2025-04-12T07:00:00Z",
+          "hour_utc": 7,
+          "lead_hours": 31,
+          "wind_speed_100m": 5.9,
+          "wind_direction_100m": 153,
+          "temperature_2m": 8.6
+        },
+        {
+          "valid_time_utc": "2025-04-12T08:00:00Z",
+          "hour_utc": 8,
+          "lead_hours": 32,
+          "wind_speed_100m": 4.89,
+          "wind_direction_100m": 143,
+          "temperature_2m": 11.4
+        },
+        {
+          "valid_time_utc": "2025-04-12T09:00:00Z",
+          "hour_utc": 9,
+          "lead_hours": 33,
+          "wind_speed_100m": 4.21,
+          "wind_direction_100m": 136,
+          "temperature_2m": 13.4
+        },
+        {
+          "valid_time_utc": "2025-04-12T10:00:00Z",
+          "hour_utc": 10,
+          "lead_hours": 34,
+          "wind_speed_100m": 4.94,
+          "wind_direction_100m": 141,
+          "temperature_2m": 14.3
+        },
+        {
+          "valid_time_utc": "2025-04-12T11:00:00Z",
+          "hour_utc": 11,
+          "lead_hours": 35,
+          "wind_speed_100m": 5.41,
+          "wind_direction_100m": 134,
+          "temperature_2m": 14.7
+        },
+        {
+          "valid_time_utc": "2025-04-12T12:00:00Z",
+          "hour_utc": 12,
+          "lead_hours": 36,
+          "wind_speed_100m": 5.4,
+          "wind_direction_100m": 144,
+          "temperature_2m": 15.0
+        },
+        {
+          "valid_time_utc": "2025-04-12T13:00:00Z",
+          "hour_utc": 13,
+          "lead_hours": 37,
+          "wind_speed_100m": 5.21,
+          "wind_direction_100m": 139,
+          "temperature_2m": 15.4
+        },
+        {
+          "valid_time_utc": "2025-04-12T14:00:00Z",
+          "hour_utc": 14,
+          "lead_hours": 38,
+          "wind_speed_100m": 5.1,
+          "wind_direction_100m": 133,
+          "temperature_2m": 15.7
+        },
+        {
+          "valid_time_utc": "2025-04-12T15:00:00Z",
+          "hour_utc": 15,
+          "lead_hours": 39,
+          "wind_speed_100m": 5.33,
+          "wind_direction_100m": 130,
+          "temperature_2m": 15.5
+        },
+        {
+          "valid_time_utc": "2025-04-12T16:00:00Z",
+          "hour_utc": 16,
+          "lead_hours": 40,
+          "wind_speed_100m": 5.8,
+          "wind_direction_100m": 136,
+          "temperature_2m": 14.9
+        },
+        {
+          "valid_time_utc": "2025-04-12T17:00:00Z",
+          "hour_utc": 17,
+          "lead_hours": 41,
+          "wind_speed_100m": 5.21,
+          "wind_direction_100m": 139,
+          "temperature_2m": 14.1
+        },
+        {
+          "valid_time_utc": "2025-04-12T18:00:00Z",
+          "hour_utc": 18,
+          "lead_hours": 42,
+          "wind_speed_100m": 5.33,
+          "wind_direction_100m": 146,
+          "temperature_2m": 12.8
+        },
+        {
+          "valid_time_utc": "2025-04-12T19:00:00Z",
+          "hour_utc": 19,
+          "lead_hours": 43,
+          "wind_speed_100m": 5.08,
+          "wind_direction_100m": 161,
+          "temperature_2m": 11.4
+        },
+        {
+          "valid_time_utc": "2025-04-12T20:00:00Z",
+          "hour_utc": 20,
+          "lead_hours": 44,
+          "wind_speed_100m": 6.1,
+          "wind_direction_100m": 180,
+          "temperature_2m": 11.6
+        },
+        {
+          "valid_time_utc": "2025-04-12T21:00:00Z",
+          "hour_utc": 21,
+          "lead_hours": 45,
+          "wind_speed_100m": 6.33,
+          "wind_direction_100m": 201,
+          "temperature_2m": 12.0
+        },
+        {
+          "valid_time_utc": "2025-04-12T22:00:00Z",
+          "hour_utc": 22,
+          "lead_hours": 46,
+          "wind_speed_100m": 6.19,
+          "wind_direction_100m": 207,
+          "temperature_2m": 12.0
+        },
+        {
+          "valid_time_utc": "2025-04-12T23:00:00Z",
+          "hour_utc": 23,
+          "lead_hours": 47,
+          "wind_speed_100m": 6.29,
+          "wind_direction_100m": 201,
+          "temperature_2m": 11.8
+        }
+      ]
+    },
+    {
+      "region": "irish_sea",
+      "requested_latitude": 54.0,
+      "requested_longitude": -4.5,
+      "grid_latitude": 54.094902,
+      "grid_longitude": -4.718445,
+      "elevation_m": 0.0,
+      "records": [
+        {
+          "valid_time_utc": "2025-04-12T00:00:00Z",
+          "hour_utc": 0,
+          "lead_hours": 24,
+          "wind_speed_100m": 4.99,
+          "wind_direction_100m": 136,
+          "temperature_2m": 8.6
+        },
+        {
+          "valid_time_utc": "2025-04-12T01:00:00Z",
+          "hour_utc": 1,
+          "lead_hours": 25,
+          "wind_speed_100m": 5.79,
+          "wind_direction_100m": 127,
+          "temperature_2m": 8.7
+        },
+        {
+          "valid_time_utc": "2025-04-12T02:00:00Z",
+          "hour_utc": 2,
+          "lead_hours": 26,
+          "wind_speed_100m": 6.73,
+          "wind_direction_100m": 124,
+          "temperature_2m": 8.8
+        },
+        {
+          "valid_time_utc": "2025-04-12T03:00:00Z",
+          "hour_utc": 3,
+          "lead_hours": 27,
+          "wind_speed_100m": 6.87,
+          "wind_direction_100m": 125,
+          "temperature_2m": 8.6
+        },
+        {
+          "valid_time_utc": "2025-04-12T04:00:00Z",
+          "hour_utc": 4,
+          "lead_hours": 28,
+          "wind_speed_100m": 5.83,
+          "wind_direction_100m": 129,
+          "temperature_2m": 8.5
+        },
+        {
+          "valid_time_utc": "2025-04-12T05:00:00Z",
+          "hour_utc": 5,
+          "lead_hours": 29,
+          "wind_speed_100m": 5.49,
+          "wind_direction_100m": 125,
+          "temperature_2m": 8.6
+        },
+        {
+          "valid_time_utc": "2025-04-12T06:00:00Z",
+          "hour_utc": 6,
+          "lead_hours": 30,
+          "wind_speed_100m": 5.26,
+          "wind_direction_100m": 126,
+          "temperature_2m": 8.8
+        },
+        {
+          "valid_time_utc": "2025-04-12T07:00:00Z",
+          "hour_utc": 7,
+          "lead_hours": 31,
+          "wind_speed_100m": 4.81,
+          "wind_direction_100m": 137,
+          "temperature_2m": 9.7
+        },
+        {
+          "valid_time_utc": "2025-04-12T08:00:00Z",
+          "hour_utc": 8,
+          "lead_hours": 32,
+          "wind_speed_100m": 4.27,
+          "wind_direction_100m": 145,
+          "temperature_2m": 10.3
+        },
+        {
+          "valid_time_utc": "2025-04-12T09:00:00Z",
+          "hour_utc": 9,
+          "lead_hours": 33,
+          "wind_speed_100m": 3.89,
+          "wind_direction_100m": 160,
+          "temperature_2m": 10.4
+        },
+        {
+          "valid_time_utc": "2025-04-12T10:00:00Z",
+          "hour_utc": 10,
+          "lead_hours": 34,
+          "wind_speed_100m": 3.4,
+          "wind_direction_100m": 166,
+          "temperature_2m": 10.4
+        },
+        {
+          "valid_time_utc": "2025-04-12T11:00:00Z",
+          "hour_utc": 11,
+          "lead_hours": 35,
+          "wind_speed_100m": 3.9,
+          "wind_direction_100m": 181,
+          "temperature_2m": 11.0
+        },
+        {
+          "valid_time_utc": "2025-04-12T12:00:00Z",
+          "hour_utc": 12,
+          "lead_hours": 36,
+          "wind_speed_100m": 4.96,
+          "wind_direction_100m": 177,
+          "temperature_2m": 10.6
+        },
+        {
+          "valid_time_utc": "2025-04-12T13:00:00Z",
+          "hour_utc": 13,
+          "lead_hours": 37,
+          "wind_speed_100m": 6.0,
+          "wind_direction_100m": 196,
+          "temperature_2m": 11.4
+        },
+        {
+          "valid_time_utc": "2025-04-12T14:00:00Z",
+          "hour_utc": 14,
+          "lead_hours": 38,
+          "wind_speed_100m": 5.75,
+          "wind_direction_100m": 181,
+          "temperature_2m": 10.6
+        },
+        {
+          "valid_time_utc": "2025-04-12T15:00:00Z",
+          "hour_utc": 15,
+          "lead_hours": 39,
+          "wind_speed_100m": 7.26,
+          "wind_direction_100m": 177,
+          "temperature_2m": 10.7
+        },
+        {
+          "valid_time_utc": "2025-04-12T16:00:00Z",
+          "hour_utc": 16,
+          "lead_hours": 40,
+          "wind_speed_100m": 7.66,
+          "wind_direction_100m": 187,
+          "temperature_2m": 10.3
+        },
+        {
+          "valid_time_utc": "2025-04-12T17:00:00Z",
+          "hour_utc": 17,
+          "lead_hours": 41,
+          "wind_speed_100m": 7.89,
+          "wind_direction_100m": 199,
+          "temperature_2m": 10.2
+        },
+        {
+          "valid_time_utc": "2025-04-12T18:00:00Z",
+          "hour_utc": 18,
+          "lead_hours": 42,
+          "wind_speed_100m": 7.78,
+          "wind_direction_100m": 200,
+          "temperature_2m": 9.8
+        },
+        {
+          "valid_time_utc": "2025-04-12T19:00:00Z",
+          "hour_utc": 19,
+          "lead_hours": 43,
+          "wind_speed_100m": 7.29,
+          "wind_direction_100m": 202,
+          "temperature_2m": 9.5
+        },
+        {
+          "valid_time_utc": "2025-04-12T20:00:00Z",
+          "hour_utc": 20,
+          "lead_hours": 44,
+          "wind_speed_100m": 7.18,
+          "wind_direction_100m": 199,
+          "temperature_2m": 9.3
+        },
+        {
+          "valid_time_utc": "2025-04-12T21:00:00Z",
+          "hour_utc": 21,
+          "lead_hours": 45,
+          "wind_speed_100m": 7.39,
+          "wind_direction_100m": 203,
+          "temperature_2m": 9.3
+        },
+        {
+          "valid_time_utc": "2025-04-12T22:00:00Z",
+          "hour_utc": 22,
+          "lead_hours": 46,
+          "wind_speed_100m": 7.53,
+          "wind_direction_100m": 215,
+          "temperature_2m": 9.2
+        },
+        {
+          "valid_time_utc": "2025-04-12T23:00:00Z",
+          "hour_utc": 23,
+          "lead_hours": 47,
+          "wind_speed_100m": 6.72,
+          "wind_direction_100m": 259,
+          "temperature_2m": 9.3
+        }
+      ]
+    },
+    {
+      "region": "north_east",
+      "requested_latitude": 55.5,
+      "requested_longitude": -1.5,
+      "grid_latitude": 55.500877,
+      "grid_longitude": -1.6363525,
+      "elevation_m": 0.0,
+      "records": [
+        {
+          "valid_time_utc": "2025-04-12T00:00:00Z",
+          "hour_utc": 0,
+          "lead_hours": 24,
+          "wind_speed_100m": 1.81,
+          "wind_direction_100m": 166,
+          "temperature_2m": 6.4
+        },
+        {
+          "valid_time_utc": "2025-04-12T01:00:00Z",
+          "hour_utc": 1,
+          "lead_hours": 25,
+          "wind_speed_100m": 2.77,
+          "wind_direction_100m": 146,
+          "temperature_2m": 6.3
+        },
+        {
+          "valid_time_utc": "2025-04-12T02:00:00Z",
+          "hour_utc": 2,
+          "lead_hours": 26,
+          "wind_speed_100m": 3.35,
+          "wind_direction_100m": 153,
+          "temperature_2m": 6.5
+        },
+        {
+          "valid_time_utc": "2025-04-12T03:00:00Z",
+          "hour_utc": 3,
+          "lead_hours": 27,
+          "wind_speed_100m": 4.15,
+          "wind_direction_100m": 179,
+          "temperature_2m": 5.7
+        },
+        {
+          "valid_time_utc": "2025-04-12T04:00:00Z",
+          "hour_utc": 4,
+          "lead_hours": 28,
+          "wind_speed_100m": 5.36,
+          "wind_direction_100m": 192,
+          "temperature_2m": 5.2
+        },
+        {
+          "valid_time_utc": "2025-04-12T05:00:00Z",
+          "hour_utc": 5,
+          "lead_hours": 29,
+          "wind_speed_100m": 6.15,
+          "wind_direction_100m": 187,
+          "temperature_2m": 5.6
+        },
+        {
+          "valid_time_utc": "2025-04-12T06:00:00Z",
+          "hour_utc": 6,
+          "lead_hours": 30,
+          "wind_speed_100m": 6.46,
+          "wind_direction_100m": 188,
+          "temperature_2m": 6.4
+        },
+        {
+          "valid_time_utc": "2025-04-12T07:00:00Z",
+          "hour_utc": 7,
+          "lead_hours": 31,
+          "wind_speed_100m": 6.77,
+          "wind_direction_100m": 195,
+          "temperature_2m": 9.1
+        },
+        {
+          "valid_time_utc": "2025-04-12T08:00:00Z",
+          "hour_utc": 8,
+          "lead_hours": 32,
+          "wind_speed_100m": 6.72,
+          "wind_direction_100m": 191,
+          "temperature_2m": 11.8
+        },
+        {
+          "valid_time_utc": "2025-04-12T09:00:00Z",
+          "hour_utc": 9,
+          "lead_hours": 33,
+          "wind_speed_100m": 6.35,
+          "wind_direction_100m": 178,
+          "temperature_2m": 13.7
+        },
+        {
+          "valid_time_utc": "2025-04-12T10:00:00Z",
+          "hour_utc": 10,
+          "lead_hours": 34,
+          "wind_speed_100m": 6.55,
+          "wind_direction_100m": 168,
+          "temperature_2m": 15.4
+        },
+        {
+          "valid_time_utc": "2025-04-12T11:00:00Z",
+          "hour_utc": 11,
+          "lead_hours": 35,
+          "wind_speed_100m": 7.29,
+          "wind_direction_100m": 158,
+          "temperature_2m": 15.7
+        },
+        {
+          "valid_time_utc": "2025-04-12T12:00:00Z",
+          "hour_utc": 12,
+          "lead_hours": 36,
+          "wind_speed_100m": 7.66,
+          "wind_direction_100m": 159,
+          "temperature_2m": 16.2
+        },
+        {
+          "valid_time_utc": "2025-04-12T13:00:00Z",
+          "hour_utc": 13,
+          "lead_hours": 37,
+          "wind_speed_100m": 8.06,
+          "wind_direction_100m": 157,
+          "temperature_2m": 16.7
+        },
+        {
+          "valid_time_utc": "2025-04-12T14:00:00Z",
+          "hour_utc": 14,
+          "lead_hours": 38,
+          "wind_speed_100m": 8.61,
+          "wind_direction_100m": 153,
+          "temperature_2m": 16.3
+        },
+        {
+          "valid_time_utc": "2025-04-12T15:00:00Z",
+          "hour_utc": 15,
+          "lead_hours": 39,
+          "wind_speed_100m": 8.97,
+          "wind_direction_100m": 155,
+          "temperature_2m": 14.9
+        },
+        {
+          "valid_time_utc": "2025-04-12T16:00:00Z",
+          "hour_utc": 16,
+          "lead_hours": 40,
+          "wind_speed_100m": 7.8,
+          "wind_direction_100m": 161,
+          "temperature_2m": 14.4
+        },
+        {
+          "valid_time_utc": "2025-04-12T17:00:00Z",
+          "hour_utc": 17,
+          "lead_hours": 41,
+          "wind_speed_100m": 5.51,
+          "wind_direction_100m": 176,
+          "temperature_2m": 14.1
+        },
+        {
+          "valid_time_utc": "2025-04-12T18:00:00Z",
+          "hour_utc": 18,
+          "lead_hours": 42,
+          "wind_speed_100m": 4.33,
+          "wind_direction_100m": 202,
+          "temperature_2m": 13.6
+        },
+        {
+          "valid_time_utc": "2025-04-12T19:00:00Z",
+          "hour_utc": 19,
+          "lead_hours": 43,
+          "wind_speed_100m": 3.82,
+          "wind_direction_100m": 248,
+          "temperature_2m": 13.5
+        },
+        {
+          "valid_time_utc": "2025-04-12T20:00:00Z",
+          "hour_utc": 20,
+          "lead_hours": 44,
+          "wind_speed_100m": 2.76,
+          "wind_direction_100m": 248,
+          "temperature_2m": 12.9
+        },
+        {
+          "valid_time_utc": "2025-04-12T21:00:00Z",
+          "hour_utc": 21,
+          "lead_hours": 45,
+          "wind_speed_100m": 3.76,
+          "wind_direction_100m": 243,
+          "temperature_2m": 12.1
+        },
+        {
+          "valid_time_utc": "2025-04-12T22:00:00Z",
+          "hour_utc": 22,
+          "lead_hours": 46,
+          "wind_speed_100m": 4.03,
+          "wind_direction_100m": 245,
+          "temperature_2m": 11.3
+        },
+        {
+          "valid_time_utc": "2025-04-12T23:00:00Z",
+          "hour_utc": 23,
+          "lead_hours": 47,
+          "wind_speed_100m": 5.54,
+          "wind_direction_100m": 253,
+          "temperature_2m": 10.6
+        }
+      ]
+    },
+    {
+      "region": "scotland",
+      "requested_latitude": 56.5,
+      "requested_longitude": -4.0,
+      "grid_latitude": 56.48506,
+      "grid_longitude": -3.9293213,
+      "elevation_m": 777.0,
+      "records": [
+        {
+          "valid_time_utc": "2025-04-12T00:00:00Z",
+          "hour_utc": 0,
+          "lead_hours": 24,
+          "wind_speed_100m": 3.29,
+          "wind_direction_100m": 206,
+          "temperature_2m": 4.1
+        },
+        {
+          "valid_time_utc": "2025-04-12T01:00:00Z",
+          "hour_utc": 1,
+          "lead_hours": 25,
+          "wind_speed_100m": 3.53,
+          "wind_direction_100m": 198,
+          "temperature_2m": 3.9
+        },
+        {
+          "valid_time_utc": "2025-04-12T02:00:00Z",
+          "hour_utc": 2,
+          "lead_hours": 26,
+          "wind_speed_100m": 3.73,
+          "wind_direction_100m": 200,
+          "temperature_2m": 3.7
+        },
+        {
+          "valid_time_utc": "2025-04-12T03:00:00Z",
+          "hour_utc": 3,
+          "lead_hours": 27,
+          "wind_speed_100m": 4.27,
+          "wind_direction_100m": 207,
+          "temperature_2m": 3.5
+        },
+        {
+          "valid_time_utc": "2025-04-12T04:00:00Z",
+          "hour_utc": 4,
+          "lead_hours": 28,
+          "wind_speed_100m": 3.56,
+          "wind_direction_100m": 197,
+          "temperature_2m": 3.5
+        },
+        {
+          "valid_time_utc": "2025-04-12T05:00:00Z",
+          "hour_utc": 5,
+          "lead_hours": 29,
+          "wind_speed_100m": 3.21,
+          "wind_direction_100m": 195,
+          "temperature_2m": 3.1
+        },
+        {
+          "valid_time_utc": "2025-04-12T06:00:00Z",
+          "hour_utc": 6,
+          "lead_hours": 30,
+          "wind_speed_100m": 2.84,
+          "wind_direction_100m": 194,
+          "temperature_2m": 3.2
+        },
+        {
+          "valid_time_utc": "2025-04-12T07:00:00Z",
+          "hour_utc": 7,
+          "lead_hours": 31,
+          "wind_speed_100m": 2.99,
+          "wind_direction_100m": 198,
+          "temperature_2m": 5.5
+        },
+        {
+          "valid_time_utc": "2025-04-12T08:00:00Z",
+          "hour_utc": 8,
+          "lead_hours": 32,
+          "wind_speed_100m": 2.36,
+          "wind_direction_100m": 186,
+          "temperature_2m": 7.2
+        },
+        {
+          "valid_time_utc": "2025-04-12T09:00:00Z",
+          "hour_utc": 9,
+          "lead_hours": 33,
+          "wind_speed_100m": 3.11,
+          "wind_direction_100m": 175,
+          "temperature_2m": 8.2
+        },
+        {
+          "valid_time_utc": "2025-04-12T10:00:00Z",
+          "hour_utc": 10,
+          "lead_hours": 34,
+          "wind_speed_100m": 4.05,
+          "wind_direction_100m": 183,
+          "temperature_2m": 8.6
+        },
+        {
+          "valid_time_utc": "2025-04-12T11:00:00Z",
+          "hour_utc": 11,
+          "lead_hours": 35,
+          "wind_speed_100m": 5.04,
+          "wind_direction_100m": 187,
+          "temperature_2m": 9.2
+        },
+        {
+          "valid_time_utc": "2025-04-12T12:00:00Z",
+          "hour_utc": 12,
+          "lead_hours": 36,
+          "wind_speed_100m": 5.24,
+          "wind_direction_100m": 190,
+          "temperature_2m": 9.9
+        },
+        {
+          "valid_time_utc": "2025-04-12T13:00:00Z",
+          "hour_utc": 13,
+          "lead_hours": 37,
+          "wind_speed_100m": 7.56,
+          "wind_direction_100m": 197,
+          "temperature_2m": 10.5
+        },
+        {
+          "valid_time_utc": "2025-04-12T14:00:00Z",
+          "hour_utc": 14,
+          "lead_hours": 38,
+          "wind_speed_100m": 7.15,
+          "wind_direction_100m": 203,
+          "temperature_2m": 10.3
+        },
+        {
+          "valid_time_utc": "2025-04-12T15:00:00Z",
+          "hour_utc": 15,
+          "lead_hours": 39,
+          "wind_speed_100m": 7.83,
+          "wind_direction_100m": 200,
+          "temperature_2m": 9.2
+        },
+        {
+          "valid_time_utc": "2025-04-12T16:00:00Z",
+          "hour_utc": 16,
+          "lead_hours": 40,
+          "wind_speed_100m": 6.57,
+          "wind_direction_100m": 203,
+          "temperature_2m": 8.2
+        },
+        {
+          "valid_time_utc": "2025-04-12T17:00:00Z",
+          "hour_utc": 17,
+          "lead_hours": 41,
+          "wind_speed_100m": 7.95,
+          "wind_direction_100m": 204,
+          "temperature_2m": 6.4
+        },
+        {
+          "valid_time_utc": "2025-04-12T18:00:00Z",
+          "hour_utc": 18,
+          "lead_hours": 42,
+          "wind_speed_100m": 7.21,
+          "wind_direction_100m": 198,
+          "temperature_2m": 6.0
+        },
+        {
+          "valid_time_utc": "2025-04-12T19:00:00Z",
+          "hour_utc": 19,
+          "lead_hours": 43,
+          "wind_speed_100m": 6.84,
+          "wind_direction_100m": 202,
+          "temperature_2m": 5.4
+        },
+        {
+          "valid_time_utc": "2025-04-12T20:00:00Z",
+          "hour_utc": 20,
+          "lead_hours": 44,
+          "wind_speed_100m": 7.02,
+          "wind_direction_100m": 214,
+          "temperature_2m": 4.7
+        },
+        {
+          "valid_time_utc": "2025-04-12T21:00:00Z",
+          "hour_utc": 21,
+          "lead_hours": 45,
+          "wind_speed_100m": 6.87,
+          "wind_direction_100m": 221,
+          "temperature_2m": 4.2
+        },
+        {
+          "valid_time_utc": "2025-04-12T22:00:00Z",
+          "hour_utc": 22,
+          "lead_hours": 46,
+          "wind_speed_100m": 6.19,
+          "wind_direction_100m": 227,
+          "temperature_2m": 3.8
+        },
+        {
+          "valid_time_utc": "2025-04-12T23:00:00Z",
+          "hour_utc": 23,
+          "lead_hours": 47,
+          "wind_speed_100m": 4.72,
+          "wind_direction_100m": 238,
+          "temperature_2m": 3.6
+        }
+      ]
+    }
+  ]
+}
