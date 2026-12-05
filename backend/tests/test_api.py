@@ -118,6 +118,16 @@ def test_evaluation_benchmark_endpoint_returns_service_result(monkeypatch):
         "excludedHours": 0,
         "folds": [],
         "models": [],
+        "quantileEvaluation": {
+            "p10PinballLossMW": {"value": 1.0, "lower95": 0.9, "upper95": 1.1},
+            "p50PinballLossMW": {"value": 2.0, "lower95": 1.9, "upper95": 2.1},
+            "p90PinballLossMW": {"value": 3.0, "lower95": 2.9, "upper95": 3.1},
+            "intervalCoverage80Percent": {"value": 80.0, "lower95": 75.0, "upper95": 85.0},
+            "meanIntervalWidthMW": {"value": 500.0, "lower95": 450.0, "upper95": 550.0},
+            "quantileCrossingHoursCorrected": 0,
+            "evaluatedHours": 24,
+            "correctionRule": "Sorted",
+        },
     }
 
     class StubEvaluationService:

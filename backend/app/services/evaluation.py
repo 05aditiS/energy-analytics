@@ -156,6 +156,12 @@ class EvaluationService:
         prediction_dates: List[date] = []
         linear_predictions: List[float] = []
         lightgbm_predictions: List[float] = []
+        quantile_predictions: Dict[str, List[float]] = {
+            "P10": [],
+            "P50": [],
+            "P90": [],
+        }
+        quantile_crossing_hours = 0
         folds: List[Dict[str, Any]] = []
 
         origin = minimum_training_days
@@ -188,14 +194,43 @@ class EvaluationService:
             lightgbm_model.fit(x_train, y_train)
             lightgbm_fold_predictions = lightgbm_model.predict(x_test)
 
-            for item, linear_prediction, lightgbm_prediction in zip(
-                testing, linear_fold_predictions, lightgbm_fold_predictions
+            quantile_fold_predictions = []
+            for alpha in (0.1, 0.5, 0.9):
+                quantile_model = LGBMRegressor(
+                    objective="quantile",
+                    alpha=alpha,
+                    n_estimators=150,
+                    learning_rate=0.05,
+                    max_depth=5,
+                    num_leaves=15,
+                    min_child_samples=20,
+                    random_state=random_seed,
+                    n_jobs=1,
+                    verbosity=-1,
+                    deterministic=True,
+                    force_col_wise=True,
+                )
+                quantile_model.fit(x_train, y_train)
+                quantile_fold_predictions.append(quantile_model.predict(x_test))
+
+            raw_quantiles = np.column_stack(quantile_fold_predictions)
+            quantile_crossing_hours += int(
+                np.any(raw_quantiles[:, :-1] > raw_quantiles[:, 1:], axis=1).sum()
+            )
+            ordered_quantiles = np.sort(raw_quantiles, axis=1)
+
+            for index, (item, linear_prediction, lightgbm_prediction) in enumerate(
+                zip(testing, linear_fold_predictions, lightgbm_fold_predictions)
             ):
                 actuals.append(item.actual_mw)
                 elexon_predictions.append(item.elexon_forecast_mw)
                 prediction_dates.append(item.delivery_date)
                 linear_predictions.append(float(linear_prediction))
                 lightgbm_predictions.append(float(lightgbm_prediction))
+                for quantile_index, quantile_name in enumerate(("P10", "P50", "P90")):
+                    quantile_predictions[quantile_name].append(
+                        float(ordered_quantiles[index, quantile_index])
+                    )
 
             folds.append(
                 {
@@ -220,6 +255,17 @@ class EvaluationService:
             prediction_dates,
             bootstrap_samples,
             random_seed,
+        )
+        quantile_metrics = self._bootstrap_quantile_metrics(
+            np.asarray(actuals, dtype=float),
+            {
+                name: np.asarray(values, dtype=float)
+                for name, values in quantile_predictions.items()
+            },
+            prediction_dates,
+            bootstrap_samples,
+            random_seed,
+            quantile_crossing_hours,
         )
 
         return {
@@ -249,6 +295,7 @@ class EvaluationService:
             "excludedHours": excluded_hours,
             "folds": folds,
             "models": model_metrics,
+            "quantileEvaluation": quantile_metrics,
         }
 
     def _load_daily_features(self, delivery_date: date) -> Dict[int, List[float]]:
@@ -477,6 +524,86 @@ class EvaluationService:
                 estimates["skillScoreRMSE"] = None
             output.append({"modelName": name, **estimates})
         return output
+
+    @staticmethod
+    def _bootstrap_quantile_metrics(
+        actuals: np.ndarray,
+        predictions: Dict[str, np.ndarray],
+        prediction_dates: Sequence[date],
+        bootstrap_samples: int,
+        random_seed: int,
+        quantile_crossing_hours: int,
+    ) -> Dict[str, Any]:
+        quantile_levels = {"P10": 0.1, "P50": 0.5, "P90": 0.9}
+        dates = sorted(set(prediction_dates))
+        indices_by_day = [
+            np.asarray(
+                [index for index, value in enumerate(prediction_dates) if value == day],
+                dtype=int,
+            )
+            for day in dates
+        ]
+        rng = np.random.default_rng(random_seed)
+        bootstrap_values: Dict[str, List[float]] = {
+            "P10": [],
+            "P50": [],
+            "P90": [],
+            "coverage": [],
+            "width": [],
+        }
+
+        def measure(indices: np.ndarray) -> Dict[str, float]:
+            sample_actuals = actuals[indices]
+            sample_predictions = {
+                name: predictions[name][indices] for name in quantile_levels
+            }
+            results = {}
+            for name, level in quantile_levels.items():
+                errors = sample_actuals - sample_predictions[name]
+                results[name] = float(
+                    np.mean(np.maximum(level * errors, (level - 1) * errors))
+                )
+            lower = sample_predictions["P10"]
+            upper = sample_predictions["P90"]
+            results["coverage"] = float(
+                np.mean((sample_actuals >= lower) & (sample_actuals <= upper)) * 100
+            )
+            results["width"] = float(np.mean(upper - lower))
+            return results
+
+        point_values = measure(np.arange(actuals.size))
+        for _ in range(bootstrap_samples):
+            selected_days = rng.integers(0, len(dates), size=len(dates))
+            indices = np.concatenate(
+                [indices_by_day[index] for index in selected_days]
+            )
+            sample_values = measure(indices)
+            for name in bootstrap_values:
+                bootstrap_values[name].append(sample_values[name])
+
+        return {
+            "p10PinballLossMW": _estimate(
+                point_values["P10"], bootstrap_values["P10"]
+            ),
+            "p50PinballLossMW": _estimate(
+                point_values["P50"], bootstrap_values["P50"]
+            ),
+            "p90PinballLossMW": _estimate(
+                point_values["P90"], bootstrap_values["P90"]
+            ),
+            "intervalCoverage80Percent": _estimate(
+                point_values["coverage"], bootstrap_values["coverage"]
+            ),
+            "meanIntervalWidthMW": _estimate(
+                point_values["width"], bootstrap_values["width"]
+            ),
+            "quantileCrossingHoursCorrected": quantile_crossing_hours,
+            "evaluatedHours": int(actuals.size),
+            "correctionRule": (
+                "P10, P50, and P90 predictions are sorted into ascending order per hour "
+                "before scoring; crossingHours counts rows that required correction."
+            ),
+        }
 
 
 def _is_leap_year(year: int) -> bool:

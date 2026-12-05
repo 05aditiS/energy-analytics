@@ -106,6 +106,18 @@ class BenchmarkFold(BaseModel):
     testDays: int
 
 
+class QuantileBenchmarkResult(BaseModel):
+    """Out-of-fold LightGBM quantile scores and central interval calibration."""
+    p10PinballLossMW: BenchmarkEstimate
+    p50PinballLossMW: BenchmarkEstimate
+    p90PinballLossMW: BenchmarkEstimate
+    intervalCoverage80Percent: BenchmarkEstimate
+    meanIntervalWidthMW: BenchmarkEstimate
+    quantileCrossingHoursCorrected: int
+    evaluatedHours: int
+    correctionRule: str
+
+
 class EvaluationBenchmarkResponse(BaseModel):
     """Rolling-origin model comparison against the eligible Elexon forecast."""
     analysisStartDate: str
@@ -127,3 +139,4 @@ class EvaluationBenchmarkResponse(BaseModel):
     excludedHours: int
     folds: List[BenchmarkFold]
     models: List[BenchmarkModelResult]
+    quantileEvaluation: QuantileBenchmarkResult

@@ -132,6 +132,14 @@ def test_benchmark_uses_expanding_day_splits_and_seeded_bootstrap(tmp_path: Path
         first["models"][1]["skillScoreMAE"]["lower95"]
         <= first["models"][1]["skillScoreMAE"]["upper95"]
     )
+    quantiles = first["quantileEvaluation"]
+    assert quantiles["evaluatedHours"] == 4 * 24
+    assert quantiles["p10PinballLossMW"]["value"] >= 0
+    assert quantiles["p50PinballLossMW"]["value"] >= 0
+    assert quantiles["p90PinballLossMW"]["value"] >= 0
+    assert 0 <= quantiles["intervalCoverage80Percent"]["value"] <= 100
+    assert quantiles["meanIntervalWidthMW"]["value"] >= 0
+    assert 0 <= quantiles["quantileCrossingHoursCorrected"] <= 4 * 24
 
 
 def test_benchmark_rejects_nwp_availability_after_cutoff(tmp_path: Path):
