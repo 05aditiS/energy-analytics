@@ -3,6 +3,7 @@
 import sqlite3
 import pytest
 from pathlib import Path
+from datetime import datetime, timezone
 
 from app.database import init_db
 from app.services.alignment import (
@@ -11,6 +12,7 @@ from app.services.alignment import (
     get_settlement_period_number,
     get_settlement_period_start_time,
 )
+from app.services.ingestion import is_in_analysis_range
 
 
 @pytest.fixture
@@ -191,6 +193,50 @@ def test_missing_forecast_retained_as_null(temp_db: Path):
     assert sp1.forecastMW is None
     assert sp1.differenceMW is None
     assert sp1.forecastPublishTime is None
+
+
+def test_configurable_analysis_range_is_inclusive():
+    """Configured date ranges include both endpoints and exclude outside timestamps."""
+    start = "2025-01-01"
+    end = "2025-12-31"
+    assert is_in_analysis_range(datetime(2025, 1, 1, tzinfo=timezone.utc), start, end)
+    assert is_in_analysis_range(datetime(2025, 12, 31, 23, 30, tzinfo=timezone.utc), start, end)
+    assert not is_in_analysis_range(datetime(2024, 12, 31, 23, 30, tzinfo=timezone.utc), start, end)
+
+
+def test_hourly_alignment_averages_complete_actual_pairs_and_applies_cutoff(temp_db: Path):
+    with sqlite3.connect(temp_db) as conn:
+        conn.executemany(
+            "INSERT INTO actual_wind (start_time, generation_mw) VALUES (?, ?)",
+            [
+                ("2025-01-15T00:00:00Z", 1000.0),
+                ("2025-01-15T00:30:00Z", 1200.0),
+                ("2025-01-15T01:00:00Z", 800.0),
+            ],
+        )
+        conn.executemany(
+            "INSERT INTO wind_forecasts (start_time, publish_time, generation_mw) VALUES (?, ?, ?)",
+            [
+                ("2025-01-15T00:00:00Z", "2025-01-14T10:30:00Z", 1300.0),
+                ("2025-01-15T00:00:00Z", "2025-01-14T11:00:01Z", 1900.0),
+                ("2025-01-15T00:30:00Z", "2025-01-14T10:00:00Z", 700.0),
+                ("2025-01-15T01:00:00Z", "2025-01-14T10:00:00Z", 900.0),
+            ],
+        )
+        conn.commit()
+
+    periods = AlignmentService(db_path=temp_db).get_day_ahead_hourly_periods("2025-01-15")
+
+    assert len(periods) == 24
+    assert periods[0].hourUTC == 0
+    assert periods[0].startTime == "2025-01-15T00:00:00Z"
+    assert periods[0].actualMW == 1100.0
+    assert periods[0].forecastPublishTime == "2025-01-14T10:30:00Z"
+    assert periods[0].forecastMW == 1300.0
+    assert periods[0].differenceMW == -200.0
+    assert periods[1].actualMW is None
+    assert periods[1].forecastMW == 900.0
+    assert periods[1].differenceMW is None
 
 
 def test_missing_actual_retained_as_null(temp_db: Path):

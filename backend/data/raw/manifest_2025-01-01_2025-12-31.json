@@ -1,0 +1,442 @@
+{
+  "source": "Elexon Insights Solution API",
+  "base_url": "https://data.elexon.co.uk/bmrs/api/v1/datasets",
+  "datasets": [
+    "FUELHH"
+  ],
+  "start": "2025-01-01",
+  "end": "2025-12-31",
+  "chunk_days": 7,
+  "parameters": {
+    "FUELHH": "settlementDateFrom/settlementDateTo (inclusive)",
+    "WINDFOR": "publishTimeFrom/publishTimeTo (inclusive)",
+    "format": "json"
+  },
+  "rate_limit_documentation": "No API key is documented; requests are intentionally delayed and split into 7-day chunks.",
+  "files": [
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-01-01_2025-01-07.json",
+      "from": "2025-01-01",
+      "to": "2025-01-07",
+      "sha256": "6ce005fb5ec0f45887d0a290d1cee2b72249444c2b4f2aafe3463d1d184c8a54",
+      "bytes": 1217040
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-01-08_2025-01-14.json",
+      "from": "2025-01-08",
+      "to": "2025-01-14",
+      "sha256": "0f2b70865cc8568367387ad8ded09955fb540519e7848eb49fee3f54314be590",
+      "bytes": 1216885
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-01-15_2025-01-21.json",
+      "from": "2025-01-15",
+      "to": "2025-01-21",
+      "sha256": "2f8a94a714f796ee9ed0b8755aeb9a0d5c640bc325e863971fd3f9bbd67fa3fd",
+      "bytes": 1216635
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-01-22_2025-01-28.json",
+      "from": "2025-01-22",
+      "to": "2025-01-28",
+      "sha256": "b7b44e947d16e48bf349919e35a013f9f49ad72b992116077cc4ceb8ec5deea6",
+      "bytes": 1216901
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-01-29_2025-02-04.json",
+      "from": "2025-01-29",
+      "to": "2025-02-04",
+      "sha256": "0380715d108576751521f7a4e3c542b0991f235d301251918fcf15d9e5866f3b",
+      "bytes": 1217545
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-02-05_2025-02-11.json",
+      "from": "2025-02-05",
+      "to": "2025-02-11",
+      "sha256": "d892797acdaee3f3141eef43a2780d774584966bbd3beedc3e2317f74aa3f392",
+      "bytes": 1218973
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-02-12_2025-02-18.json",
+      "from": "2025-02-12",
+      "to": "2025-02-18",
+      "sha256": "049fccf201d368fa89c44075e7d76a1b997bfb80f3b1ff7cdb357907a1f85c85",
+      "bytes": 1218290
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-02-19_2025-02-25.json",
+      "from": "2025-02-19",
+      "to": "2025-02-25",
+      "sha256": "4c1596705ec5cc72a7aa81b0e83419e9732febb085b95b0d182a2f1f406b81a9",
+      "bytes": 1218618
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-02-26_2025-03-04.json",
+      "from": "2025-02-26",
+      "to": "2025-03-04",
+      "sha256": "df50be856ed2b259150a066f0d49640cf26c633861345efbe21f3cb0c3195983",
+      "bytes": 1218673
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-03-05_2025-03-11.json",
+      "from": "2025-03-05",
+      "to": "2025-03-11",
+      "sha256": "9aeff132eadddd7c5a20113b2b4bc19877b3ef55d8f071cc859a3df1720453f7",
+      "bytes": 1218289
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-03-12_2025-03-18.json",
+      "from": "2025-03-12",
+      "to": "2025-03-18",
+      "sha256": "84123ca067fe922ea453d4fe684e8b71bba197f375e83f2423139dc45490ed30",
+      "bytes": 1218453
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-03-19_2025-03-25.json",
+      "from": "2025-03-19",
+      "to": "2025-03-25",
+      "sha256": "bed9fd7bee2a2ae5a40996362a5e5c7ca6dbbd65e94a0a9201dcd17201ce39e8",
+      "bytes": 1218411
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-03-26_2025-04-01.json",
+      "from": "2025-03-26",
+      "to": "2025-04-01",
+      "sha256": "82e497bd38ed0f4038267040376366dca256ad308d2ca78401c601931ee2d738",
+      "bytes": 1210694
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-04-02_2025-04-08.json",
+      "from": "2025-04-02",
+      "to": "2025-04-08",
+      "sha256": "e462f9011a732567f6299d6097f9423b6b0a4e5a4bce52ad033964b1011582b7",
+      "bytes": 1218034
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-04-09_2025-04-15.json",
+      "from": "2025-04-09",
+      "to": "2025-04-15",
+      "sha256": "23013d6ad84350fcd8d9ae03b41d87efcb8588d4782604b194cddad2f910b742",
+      "bytes": 1217902
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-04-16_2025-04-22.json",
+      "from": "2025-04-16",
+      "to": "2025-04-22",
+      "sha256": "d0cab7ff8c114cdf6b6b4581483b189e3a0c1bdd758b37994e57e36f4b1606c8",
+      "bytes": 1217573
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-04-23_2025-04-29.json",
+      "from": "2025-04-23",
+      "to": "2025-04-29",
+      "sha256": "0b2930f4f43e738e031ffad049071b902b63d58fcc975248657d2ba0ffe4dce4",
+      "bytes": 1217380
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-04-30_2025-05-06.json",
+      "from": "2025-04-30",
+      "to": "2025-05-06",
+      "sha256": "821e9acae2173f56564a9419682d541e9a2464db32f38c86b139bb5d1b4252d4",
+      "bytes": 1217567
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-05-07_2025-05-13.json",
+      "from": "2025-05-07",
+      "to": "2025-05-13",
+      "sha256": "1d4697c25229fa064755c8800f84afbd0c1d630fdad10843e319309ebd19bb19",
+      "bytes": 1217429
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-05-14_2025-05-20.json",
+      "from": "2025-05-14",
+      "to": "2025-05-20",
+      "sha256": "efd4872b6884d50d7338e113599180e379edb22b9abd1c83a9f7b4d5ca99e62f",
+      "bytes": 1216800
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-05-21_2025-05-27.json",
+      "from": "2025-05-21",
+      "to": "2025-05-27",
+      "sha256": "b8bd39277cab8ed40fd104db2492553ee443e390cd13a2062348612fbad3c7da",
+      "bytes": 1217215
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-05-28_2025-06-03.json",
+      "from": "2025-05-28",
+      "to": "2025-06-03",
+      "sha256": "8e48d74cd683af996f1dea6e0c02354d329254a150846cc474691e915cbab309",
+      "bytes": 1218038
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-06-04_2025-06-10.json",
+      "from": "2025-06-04",
+      "to": "2025-06-10",
+      "sha256": "856ce5f6ca227ec76b132650a782f043806dd2a2d1f75d522a7051aedf283fe1",
+      "bytes": 1218337
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-06-11_2025-06-17.json",
+      "from": "2025-06-11",
+      "to": "2025-06-17",
+      "sha256": "335398ebbb47ff98434321e656cde63b35b9cf651a3d4ac471307b95c7c79504",
+      "bytes": 1218153
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-06-18_2025-06-24.json",
+      "from": "2025-06-18",
+      "to": "2025-06-24",
+      "sha256": "7083ad16efff9a91be121795554ab6a9190d00bbf00ab315a7d59608030e3bb1",
+      "bytes": 1218574
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-06-25_2025-07-01.json",
+      "from": "2025-06-25",
+      "to": "2025-07-01",
+      "sha256": "f911e0fb76c0e50b0b85f85e8c3177b587dcaa641a123d4a90616339272ec74e",
+      "bytes": 1218128
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-07-02_2025-07-08.json",
+      "from": "2025-07-02",
+      "to": "2025-07-08",
+      "sha256": "77b4025ae727736e457bb6d83d6b43375e6afe5e26f6bc8eeb555e5f1a9d0962",
+      "bytes": 1218026
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-07-09_2025-07-15.json",
+      "from": "2025-07-09",
+      "to": "2025-07-15",
+      "sha256": "17b6b88a17b38564021179e4d7e59cc821f76a661caaf6a72a3aa22623b62c4c",
+      "bytes": 1217636
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-07-16_2025-07-22.json",
+      "from": "2025-07-16",
+      "to": "2025-07-22",
+      "sha256": "92376690b80fbcd9ea3fc2ee38e8c572cf9d2313435a993667ed929550287999",
+      "bytes": 1217837
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-07-23_2025-07-29.json",
+      "from": "2025-07-23",
+      "to": "2025-07-29",
+      "sha256": "6fc3476d5b3816539953cc87c8d5283ee14adb368aa911901d0a6726f1b31333",
+      "bytes": 1218121
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-07-30_2025-08-05.json",
+      "from": "2025-07-30",
+      "to": "2025-08-05",
+      "sha256": "2254224f7992fca8797002b4058f8c528ec2923795f69fc54112fe3fdef83bc7",
+      "bytes": 1218537
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-08-06_2025-08-12.json",
+      "from": "2025-08-06",
+      "to": "2025-08-12",
+      "sha256": "96ca4c3e4d2b398378e96e54ad87d3d1397804f1ebbd8f667ba5461a95189796",
+      "bytes": 1218513
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-08-13_2025-08-19.json",
+      "from": "2025-08-13",
+      "to": "2025-08-19",
+      "sha256": "f5837916ec0c1164db16ef4f4509f13e07c98700f96dc3a7a972bb14f5b882f2",
+      "bytes": 1218253
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-08-20_2025-08-26.json",
+      "from": "2025-08-20",
+      "to": "2025-08-26",
+      "sha256": "bc09733cf051c25849dae893aa3e80d69079c17445bb69f0d5688a0eca6416ed",
+      "bytes": 1218015
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-08-27_2025-09-02.json",
+      "from": "2025-08-27",
+      "to": "2025-09-02",
+      "sha256": "d39016513768f351233b70486b9079d14a98e8c0b7eddbbf957e43b82b0b1fd3",
+      "bytes": 1217272
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-09-03_2025-09-09.json",
+      "from": "2025-09-03",
+      "to": "2025-09-09",
+      "sha256": "7ab769272b5ae9b124a57023d7328207fbb2fd0e59050d145299f771ce9ea758",
+      "bytes": 1218320
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-09-10_2025-09-16.json",
+      "from": "2025-09-10",
+      "to": "2025-09-16",
+      "sha256": "677faba921a08951f116e9930c1b02a02063a9c1166f4882939c3784efb167b7",
+      "bytes": 1218179
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-09-17_2025-09-23.json",
+      "from": "2025-09-17",
+      "to": "2025-09-23",
+      "sha256": "aa8cbddf167ef715aa8a2bcbac332341f9b8c83a29eea56de7b54f5363960709",
+      "bytes": 1217761
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-09-24_2025-09-30.json",
+      "from": "2025-09-24",
+      "to": "2025-09-30",
+      "sha256": "2bbf47c57dc26b355b8d1a5cc464d99eacc64a8bc0e61ef309fe12067a21e795",
+      "bytes": 1218075
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-10-01_2025-10-07.json",
+      "from": "2025-10-01",
+      "to": "2025-10-07",
+      "sha256": "6ef0da0bc5aadc9970a145dbd1b506967ccaf0c011f2a8543cf7fc36b9fc590c",
+      "bytes": 1218147
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-10-08_2025-10-14.json",
+      "from": "2025-10-08",
+      "to": "2025-10-14",
+      "sha256": "9c7f692b0996c98ea37bfee3a271d1013a8d1453756d3280fc932d535035b7ab",
+      "bytes": 1218856
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-10-15_2025-10-21.json",
+      "from": "2025-10-15",
+      "to": "2025-10-21",
+      "sha256": "f0f5d65f9a9357b1c6ee522ab5ab33fbcc7523750b062d145eed5b10bae92a63",
+      "bytes": 1218540
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-10-22_2025-10-28.json",
+      "from": "2025-10-22",
+      "to": "2025-10-28",
+      "sha256": "1e0a1a663d8520930a0833a048fc635808a7f8d5713356bc1e397981e2932bad",
+      "bytes": 1225771
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-10-29_2025-11-04.json",
+      "from": "2025-10-29",
+      "to": "2025-11-04",
+      "sha256": "8623553e7544c357f946baf5573f8e87463bf867a042310bd24c606404c0450a",
+      "bytes": 1218680
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-11-05_2025-11-11.json",
+      "from": "2025-11-05",
+      "to": "2025-11-11",
+      "sha256": "5ae6f2873f8bf51f2d1b1b88f160cd615605c41241cb3cfe3835c4618149cce0",
+      "bytes": 1219067
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-11-12_2025-11-18.json",
+      "from": "2025-11-12",
+      "to": "2025-11-18",
+      "sha256": "d8d15b6e7516ebffe9bfbcdfb68b37ea7c8dbe980679c46f3fbe471a846d453e",
+      "bytes": 1218745
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-11-19_2025-11-25.json",
+      "from": "2025-11-19",
+      "to": "2025-11-25",
+      "sha256": "d1520b78e1cdd75f7c2e216526073a4871a861baf80815820e410370452fd741",
+      "bytes": 1218956
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-11-26_2025-12-02.json",
+      "from": "2025-11-26",
+      "to": "2025-12-02",
+      "sha256": "efa3712e4ca35970c263936a44fb562af1cf46affa7ab66b5097d355540273aa",
+      "bytes": 1218993
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-12-03_2025-12-09.json",
+      "from": "2025-12-03",
+      "to": "2025-12-09",
+      "sha256": "ffeb8c70e2875c87aed4a81839bf582504c37daac611db733a24a683dc71e8de",
+      "bytes": 1218943
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-12-10_2025-12-16.json",
+      "from": "2025-12-10",
+      "to": "2025-12-16",
+      "sha256": "cdcc2129acf0e6d8b8a3d4142f374e9808b07585c9e9c49dea67bce289e8607f",
+      "bytes": 1219054
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-12-17_2025-12-23.json",
+      "from": "2025-12-17",
+      "to": "2025-12-23",
+      "sha256": "a950d9b253ef1ceb97d6f74ce62e953d8e65c61e22db2c24405f8062b6bfb990",
+      "bytes": 1218993
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-12-24_2025-12-30.json",
+      "from": "2025-12-24",
+      "to": "2025-12-30",
+      "sha256": "5dd1e14ccffbfd7ac77617c7fb162cbf39bb1db3b92b274ca1ea91ae27b96965",
+      "bytes": 1218415
+    },
+    {
+      "dataset": "FUELHH",
+      "filename": "fuelhh_2025-12-31_2025-12-31.json",
+      "from": "2025-12-31",
+      "to": "2025-12-31",
+      "sha256": "252ecc7f3a86265be211227013ed0086ee554ba45766a94b9d7db4fc56f1057b",
+      "bytes": 174176
+    }
+  ]
+}

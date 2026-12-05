@@ -16,7 +16,6 @@ export default function App() {
     metrics,
     hourlyMetrics,
     qualityReport,
-    bufferData,
     loadingGlobal,
     loadingDay,
     error,
@@ -36,6 +35,19 @@ export default function App() {
 
       {/* Main Executive Bento Grid Container */}
       <main className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+        {error && (
+          <div role="alert" className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-700 dark:text-rose-300">
+            <p>{error}</p>
+            <button type="button" onClick={retry} className="mt-2 font-semibold underline">
+              Retry loading data
+            </button>
+          </div>
+        )}
+        {loadingDay && (
+          <p role="status" className="text-xs text-slate-500 dark:text-dark-muted">
+            Loading hourly observations for {selectedDate}…
+          </p>
+        )}
         
         {/* Bento Grid Row 1: Key Metrics & Forecast Reliability Speedometer */}
         <section aria-label="Key Performance Indicators and Reliability">
@@ -46,10 +58,11 @@ export default function App() {
           />
         </section>
 
-        {/* Bento Grid Row 2: Primary 48-SP Time-Series & Interactive Mini-Calendar */}
+        {/* Bento Grid Row 2: Hourly Time-Series & Interactive Mini-Calendar */}
         <section aria-label="Day-Ahead Dispatch Curve and Calendar">
           <BentoRow2TimeSeriesCalendar
             dayData={dayData}
+            dates={dates}
             selectedDate={selectedDate}
             onDateChange={changeDate}
             theme={theme}
@@ -79,10 +92,10 @@ export default function App() {
       <footer className="border-t border-slate-200 dark:border-white/[0.08] py-4 text-xs text-slate-500 dark:text-dark-muted mt-8">
         <div className="max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px]">
           <div>
-            ZEPHYR // UK National Wind Day-Ahead Procurement Desk • Elexon BMRS Live Stream
+            UK wind forecast evaluation // Archived Elexon BMRS data
           </div>
           <div>
-            Auction Cutoff: D-1 11:00 UTC (Zero-Leakage Enforcement)
+            Forecast cutoff: D-1 11:00 UTC
           </div>
         </div>
       </footer>

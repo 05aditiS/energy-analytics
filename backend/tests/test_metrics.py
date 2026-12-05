@@ -2,7 +2,7 @@
 
 import math
 import pytest
-from app.schemas import SettlementPeriodRecord
+from app.schemas import HourlyAlignedRecord, SettlementPeriodRecord
 from app.services.metrics import (
     MetricsService,
     calculate_bias,
@@ -101,3 +101,22 @@ def test_hourly_distribution():
     assert sp2.sampleCount == 0
     assert sp2.averageErrorMW is None
     assert sp2.maeMW is None
+
+
+def test_utc_hour_distribution_uses_hourly_records():
+    records = [
+        HourlyAlignedRecord(hourUTC=0, startTime="2025-01-01T00:00:00Z", actualMW=110.0, forecastMW=100.0),
+        HourlyAlignedRecord(hourUTC=0, startTime="2025-01-02T00:00:00Z", actualMW=90.0, forecastMW=100.0),
+        HourlyAlignedRecord(hourUTC=23, startTime="2025-01-01T23:00:00Z", actualMW=None, forecastMW=500.0),
+    ]
+
+    distribution = MetricsService.calculate_utc_hour_distribution(records)
+
+    assert len(distribution) == 24
+    assert distribution[0].hourUTC == 0
+    assert distribution[0].sampleCount == 2
+    assert distribution[0].averageErrorMW == 0.0
+    assert distribution[0].maeMW == 10.0
+    assert distribution[23].hourUTC == 23
+    assert distribution[23].sampleCount == 0
+    assert distribution[23].maeMW is None

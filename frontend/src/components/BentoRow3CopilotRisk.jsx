@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, Send, Bot, Clock, AlertTriangle, CheckCircle, ArrowRight, Lightbulb } from 'lucide-react';
+import { Sparkles, Send, Bot, Clock } from 'lucide-react';
 import api from '../api';
 
 export default function BentoRow3CopilotRisk({ selectedDate, dayData, hourlyMetrics }) {
@@ -7,54 +7,40 @@ export default function BentoRow3CopilotRisk({ selectedDate, dayData, hourlyMetr
   const [chatLog, setChatLog] = useState([
     {
       sender: 'copilot',
-      text: `Good morning. Executive Briefing for ${selectedDate}: Wind generation shows an intraday deficit peaking at 18:00 UTC. We advise pre-hedging up to +1,211 MW of flexible thermal capacity prior to D-1 11:00 UTC gate closure to avoid System Buy Price imbalance penalties.`,
+      text: 'This prototype evaluates archived Elexon WINDFOR forecasts against hourly means of FUELHH actuals. It does not provide market-price estimates or operational dispatch recommendations.',
     },
   ]);
   const [loadingAnswer, setLoadingAnswer] = useState(false);
 
-  // Settlement operational windows segmentation
   const windowRisks = React.useMemo(() => {
-    // 5 standard operational trading windows in UK power market:
-    // 1. Overnight: SP 01-14 (00:00 - 07:00)
-    // 2. Morning Ramp: SP 15-22 (07:00 - 11:00)
-    // 3. Midday Cutoff: SP 23-32 (11:00 - 16:00)
-    // 4. Evening Peak: SP 33-44 (16:00 - 22:00)
-    // 5. Late Night: SP 45-48 (22:00 - 24:00)
-
     const windows = [
-      { name: 'Overnight (SP 01–14)', time: '00:00 – 07:00 UTC', minSP: 1, maxSP: 14, targetMAE: 1850 },
-      { name: 'Morning Ramp (SP 15–22)', time: '07:00 – 11:00 UTC', minSP: 15, maxSP: 22, targetMAE: 2150 },
-      { name: 'Midday Cutoff (SP 23–32)', time: '11:00 – 16:00 UTC', minSP: 23, maxSP: 32, targetMAE: 1980 },
-      { name: 'Evening Peak (SP 33–44)', time: '16:00 – 22:00 UTC', minSP: 33, maxSP: 44, targetMAE: 2450 },
-      { name: 'Late Night (SP 45–48)', time: '22:00 – 24:00 UTC', minSP: 45, maxSP: 48, targetMAE: 1720 },
+      { name: 'Overnight', time: '00:00–06:00 UTC', startHour: 0, endHour: 6 },
+      { name: 'Morning ramp', time: '06:00–10:00 UTC', startHour: 6, endHour: 10 },
+      { name: 'Midday', time: '10:00–16:00 UTC', startHour: 10, endHour: 16 },
+      { name: 'Evening', time: '16:00–22:00 UTC', startHour: 16, endHour: 22 },
+      { name: 'Late night', time: '22:00–24:00 UTC', startHour: 22, endHour: 24 },
     ];
 
-    if (!hourlyMetrics || !hourlyMetrics.length) {
-      return windows.map(w => ({
-        ...w,
-        maeMW: w.targetMAE,
-        riskLevel: w.targetMAE > 2200 ? 'High Risk' : (w.targetMAE > 1900 ? 'Moderate' : 'Low Risk'),
-        pct: Math.min(100, Math.round((w.targetMAE / 2600) * 100)),
-      }));
-    }
-
-    return windows.map((w) => {
-      const spSubset = hourlyMetrics.filter(m => m.settlementPeriod >= w.minSP && m.settlementPeriod <= w.maxSP && m.maeMW !== null);
-      let calculatedMAE = w.targetMAE;
-      if (spSubset.length > 0) {
-        calculatedMAE = Math.round(spSubset.reduce((sum, item) => sum + item.maeMW, 0) / spSubset.length);
-      }
-
-      const riskLevel = calculatedMAE > 2200 ? 'High Risk' : (calculatedMAE > 1900 ? 'Moderate' : 'Low Risk');
-      const pct = Math.min(100, Math.round((calculatedMAE / 2600) * 100));
-
+    const grouped = windows.map((window) => {
+      const points = (hourlyMetrics || []).filter(
+        (metric) => metric.hourUTC >= window.startHour
+          && metric.hourUTC < window.endHour
+          && metric.maeMW !== null
+          && metric.sampleCount > 0,
+      );
+      const samples = points.reduce((sum, point) => sum + point.sampleCount, 0);
+      const weightedError = points.reduce((sum, point) => sum + point.maeMW * point.sampleCount, 0);
       return {
-        ...w,
-        maeMW: calculatedMAE,
-        riskLevel,
-        pct,
+        ...window,
+        maeMW: samples ? weightedError / samples : null,
+        samples,
       };
     });
+    const maxMAE = Math.max(0, ...grouped.map((window) => window.maeMW || 0));
+    return grouped.map((window) => ({
+      ...window,
+      pct: maxMAE ? (window.maeMW / maxMAE) * 100 : 0,
+    }));
   }, [hourlyMetrics]);
 
   // Handle Question Submission
@@ -75,7 +61,7 @@ export default function BentoRow3CopilotRisk({ selectedDate, dayData, hourlyMetr
         ...prev,
         {
           sender: 'copilot',
-          text: `For ${selectedDate}: To mitigate wind forecast shortfall during peak demand, secure prompt thermal power orders prior to D-1 11:00 UTC.`,
+          text: 'The data explanation service is unavailable. Check the backend connection and retry.',
         },
       ]);
     } finally {
@@ -84,10 +70,10 @@ export default function BentoRow3CopilotRisk({ selectedDate, dayData, hourlyMetr
   };
 
   const suggestions = [
-    '💡 Why is D-1 11:00 locked?',
-    '⚡ How to hedge peak deficit?',
-    '📊 Explain Cashout Risk',
-    '💰 What is System Buy Price?',
+    'Why use the D-1 11:00 cutoff?',
+    'What does MAE measure?',
+    'How are hourly actuals computed?',
+    'What does forecast coverage mean?',
   ];
 
   return (
@@ -104,12 +90,11 @@ export default function BentoRow3CopilotRisk({ selectedDate, dayData, hourlyMetr
                 <Sparkles className="w-4 h-4" />
               </span>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white font-sans">
-                AI Dispatch Copilot
+                Evaluation Metric Explainer
               </h3>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              ONLINE
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide uppercase bg-blue-500/10 text-blue-600 dark:text-sky-400 border border-blue-500/20">
+              EXPLANATIONS ONLY
             </span>
           </div>
 
@@ -127,7 +112,7 @@ export default function BentoRow3CopilotRisk({ selectedDate, dayData, hourlyMetr
                 {msg.sender === 'copilot' && (
                   <span className="flex items-center gap-1.5 text-[10px] font-bold text-blue-600 dark:text-sky-400 uppercase tracking-wider mb-1 font-mono">
                     <Bot className="w-3.5 h-3.5" />
-                    Zephyr Dispatch Intelligence
+                    Project information
                   </span>
                 )}
                 <p>{msg.text}</p>
@@ -136,7 +121,7 @@ export default function BentoRow3CopilotRisk({ selectedDate, dayData, hourlyMetr
             {loadingAnswer && (
               <div className="p-3 rounded-2xl bg-slate-50 dark:bg-dark-bg text-slate-400 text-xs flex items-center gap-2 font-mono animate-pulse">
                 <Bot className="w-3.5 h-3.5 text-sky-400" />
-                Synthesizing Elexon settlement risk analysis...
+                Preparing explanation...
               </div>
             )}
           </div>
@@ -168,7 +153,7 @@ export default function BentoRow3CopilotRisk({ selectedDate, dayData, hourlyMetr
             type="text"
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
-            placeholder="Ask copilot about settlement, dispatch, or cashout risk..."
+            placeholder="Ask about metrics, alignment, or the cutoff..."
             className="flex-1 bg-slate-100 dark:bg-dark-bg text-slate-900 dark:text-white px-3.5 py-2 rounded-xl text-xs border border-slate-200 dark:border-white/[0.08] focus:outline-none focus:border-blue-500 font-sans"
           />
           <button
@@ -182,7 +167,7 @@ export default function BentoRow3CopilotRisk({ selectedDate, dayData, hourlyMetr
 
       </div>
 
-      {/* RIGHT: Settlement Window Risk Distribution (7 cols) */}
+      {/* RIGHT: Mean absolute error by delivery window (7 cols) */}
       <div className="lg:col-span-7 p-6 rounded-2xl sm:rounded-3xl bg-white dark:bg-dark-card border border-slate-200 dark:border-white/[0.08] shadow-bento-light dark:shadow-bento-dark flex flex-col justify-between transition-all">
         
         <div>
@@ -192,24 +177,21 @@ export default function BentoRow3CopilotRisk({ selectedDate, dayData, hourlyMetr
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-blue-600 dark:text-sky-400" />
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white font-sans">
-                  Settlement Window Risk Distribution
+                  Hourly MAE by Delivery Window
                 </h3>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-slate-100 dark:bg-dark-bg text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/[0.08]">
-                  48 Half-Hours
+                  24 UTC Hours
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-dark-muted mt-0.5">
-                MAE forecast error & cashout vulnerability segmented across operational trading windows.
+                Mean absolute forecast error grouped by UTC delivery window.
               </p>
             </div>
           </div>
 
-          {/* 5 Operational Window Meters */}
+          {/* Window-level metrics */}
           <div className="space-y-3.5 my-4">
             {windowRisks.map((w, idx) => {
-              const isHigh = w.riskLevel === 'High Risk';
-              const isMod = w.riskLevel === 'Moderate';
-
               return (
                 <div key={idx} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
@@ -224,18 +206,10 @@ export default function BentoRow3CopilotRisk({ selectedDate, dayData, hourlyMetr
 
                     <div className="flex items-center gap-2">
                       <span className="font-mono font-bold text-slate-900 dark:text-white">
-                        {w.maeMW.toLocaleString()} MW
+                        {w.maeMW === null ? 'No data' : `${w.maeMW.toLocaleString(undefined, { maximumFractionDigits: 1 })} MW`}
                       </span>
-                      <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono ${
-                          isHigh
-                            ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'
-                            : isMod
-                            ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
-                            : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
-                        }`}
-                      >
-                        {w.riskLevel}
+                      <span className="text-[10px] font-mono text-slate-400">
+                        n={w.samples}
                       </span>
                     </div>
                   </div>
@@ -243,13 +217,7 @@ export default function BentoRow3CopilotRisk({ selectedDate, dayData, hourlyMetr
                   {/* Horizontal Progress Meter */}
                   <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-dark-bg overflow-hidden border border-slate-200 dark:border-white/[0.06]">
                     <div
-                      className={`h-full rounded-full transition-all duration-700 ${
-                        isHigh
-                          ? 'bg-gradient-to-r from-amber-500 to-rose-500'
-                          : isMod
-                          ? 'bg-gradient-to-r from-blue-500 to-amber-500'
-                          : 'bg-gradient-to-r from-sky-400 to-emerald-500'
-                      }`}
+                      className="h-full rounded-full bg-gradient-to-r from-sky-400 to-blue-600 transition-all duration-700"
                       style={{ width: `${w.pct}%` }}
                     ></div>
                   </div>
@@ -262,10 +230,10 @@ export default function BentoRow3CopilotRisk({ selectedDate, dayData, hourlyMetr
         {/* Footer Summary Insight */}
         <div className="pt-3 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between text-xs font-mono">
           <span className="text-slate-500">
-            Total January Deficit Volume: <strong className="text-rose-500 dark:text-rose-400">14,521 MWh</strong>
+            Matched hourly observations: <strong className="text-slate-800 dark:text-slate-200">{(hourlyMetrics || []).reduce((sum, metric) => sum + metric.sampleCount, 0).toLocaleString()}</strong>
           </span>
           <span className="text-blue-600 dark:text-sky-400 font-semibold">
-            Peak Exposure: Evening Ramp (SP 33–44)
+            {selectedDate || 'No date selected'}
           </span>
         </div>
 

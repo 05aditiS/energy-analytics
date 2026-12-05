@@ -20,8 +20,24 @@ class DayAheadResponse(BaseModel):
     settlementPeriods: List[SettlementPeriodRecord] = Field(..., description="Chronological settlement periods")
 
 
+class HourlyAlignedRecord(BaseModel):
+    """Hourly mean actual and day-ahead forecast for one UTC delivery hour."""
+    hourUTC: int = Field(..., ge=0, le=23, description="UTC delivery hour (0-23)")
+    startTime: str = Field(..., description="UTC start time of the delivery hour")
+    actualMW: Optional[float] = Field(None, description="Mean of both FUELHH half-hours in the hour")
+    forecastMW: Optional[float] = Field(None, description="Eligible hourly WINDFOR forecast in MW")
+    differenceMW: Optional[float] = Field(None, description="Hourly actual minus forecast in MW")
+    forecastPublishTime: Optional[str] = Field(None, description="Publication timestamp of the selected forecast")
+
+
+class HourlyDayAheadResponse(BaseModel):
+    """Response containing 24 hourly aligned records for one delivery date."""
+    date: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$", description="Delivery date (YYYY-MM-DD)")
+    hourlyPeriods: List[HourlyAlignedRecord] = Field(..., description="Chronological UTC delivery hours")
+
+
 class MetricsSummaryResponse(BaseModel):
-    """Summary accuracy metrics for January 2026 day-ahead wind forecasts."""
+    """Summary accuracy metrics for the configured range of hourly wind forecasts."""
     maeMW: Optional[float] = Field(None, description="Mean Absolute Error in MW")
     rmseMW: Optional[float] = Field(None, description="Root Mean Squared Error in MW")
     meanErrorMW: Optional[float] = Field(None, description="Mean Error / Directional Bias in MW (actual - forecast)")
@@ -39,8 +55,16 @@ class SettlementPeriodMetric(BaseModel):
     sampleCount: int = Field(..., description="Number of comparable samples for this settlement period")
 
 
+class HourlyMetric(BaseModel):
+    """Error metrics for one UTC delivery hour."""
+    hourUTC: int = Field(..., ge=0, le=23, description="UTC delivery hour (0-23)")
+    averageErrorMW: Optional[float] = Field(None, description="Mean hourly actual minus forecast in MW")
+    maeMW: Optional[float] = Field(None, description="Mean absolute hourly error in MW")
+    sampleCount: int = Field(..., description="Number of comparable days for this UTC hour")
+
+
 class DataQualityReport(BaseModel):
-    """Comprehensive January 2026 data quality and alignment report."""
+    """Data quality and alignment report for the configured date range."""
     expectedDeliveryPeriods: int
     actualRecords: int
     forecastRecordsLoaded: int

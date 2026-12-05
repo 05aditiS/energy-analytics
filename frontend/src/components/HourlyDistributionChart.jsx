@@ -13,7 +13,7 @@ import {
 import { AlertCircle, BarChart3, Clock, Sparkles } from 'lucide-react';
 
 /**
- * Custom Tooltip for Settlement Period Hourly Distribution
+ * Custom Tooltip for UTC-hour forecast error distribution
  */
 const HourlyTooltip = ({ active, payload }) => {
   if (!active || !payload || !payload.length) return null;
@@ -23,7 +23,7 @@ const HourlyTooltip = ({ active, payload }) => {
   return (
     <div className="bg-desk-900/95 backdrop-blur-md border border-desk-border rounded-lg shadow-xl p-3 text-xs w-64 z-50">
       <div className="flex items-center justify-between border-b border-desk-border pb-1.5 mb-2 font-mono">
-        <span className="font-bold text-sky-400">SP{String(d.settlementPeriod).padStart(2, '0')}</span>
+        <span className="font-bold text-sky-400">{String(d.hourUTC).padStart(2, '0')}:00 UTC</span>
         <span className="text-slate-300 font-semibold">{d.timeStr}</span>
         <span className="text-slate-500 text-[10px]">N = {d.sampleCount}</span>
       </div>
@@ -51,9 +51,9 @@ const HourlyTooltip = ({ active, payload }) => {
 
         <div className="pt-1 text-[10px] text-slate-500 border-t border-desk-border/40">
           {d.sampleCount > 0 ? (
-            <span>Aggregated over {d.sampleCount} January days</span>
+            <span>Aggregated over {d.sampleCount} delivery days in the configured range</span>
           ) : (
-            <span className="text-amber-400/80 italic">No forecast published for half-hour period</span>
+            <span className="text-amber-400/80 italic">No comparable hourly observations</span>
           )}
         </div>
       </div>
@@ -72,16 +72,13 @@ export default function HourlyDistributionChart({ hourlyMetrics, loading }) {
     let peakPeriod = null;
 
     const data = hourlyMetrics.map((item) => {
-      const sp = item.settlementPeriod;
-      const totalMin = (sp - 1) * 30;
-      const hour = Math.floor(totalMin / 60);
-      const min = totalMin % 60;
-      const timeStr = `${String(hour).padStart(2, '0')}:${String(min).padStart(2, '0')} UTC`;
-      const label = sp % 4 === 1 ? `SP${sp}` : '';
+      const hour = item.hourUTC;
+      const timeStr = `${String(hour).padStart(2, '0')}:00 UTC`;
+      const label = hour % 2 === 0 ? timeStr : '';
 
       if (item.maeMW !== null && item.maeMW > highestMAE) {
         highestMAE = item.maeMW;
-        peakPeriod = { sp, timeStr, maeMW: item.maeMW, biasMW: item.averageErrorMW };
+        peakPeriod = { hour, timeStr, maeMW: item.maeMW, biasMW: item.averageErrorMW };
       }
 
       return {
@@ -94,7 +91,7 @@ export default function HourlyDistributionChart({ hourlyMetrics, loading }) {
     let insight = null;
     if (peakPeriod) {
       insight = {
-        statement: `Highest average forecast error occurs around Settlement Period ${peakPeriod.sp} (${peakPeriod.timeStr}) with a Mean Absolute Error of ${Math.round(peakPeriod.maeMW).toLocaleString()} MW.`,
+        statement: `Highest average forecast error occurs at ${peakPeriod.timeStr} with a Mean Absolute Error of ${Math.round(peakPeriod.maeMW).toLocaleString()} MW.`,
         biasText: peakPeriod.biasMW < 0
           ? `Forecast systematically over-predicted wind by ${Math.abs(Math.round(peakPeriod.biasMW)).toLocaleString()} MW on average.`
           : `Forecast under-predicted wind by ${Math.round(peakPeriod.biasMW).toLocaleString()} MW on average.`,
@@ -121,11 +118,11 @@ export default function HourlyDistributionChart({ hourlyMetrics, loading }) {
           <div className="flex items-center gap-2">
             <BarChart3 className="w-4 h-4 text-sky-400" />
             <h2 className="text-sm font-bold text-white uppercase tracking-wider font-mono">
-              Settlement Period Error Profile (SP1 – SP48)
+              UTC Hour Forecast Error Profile
             </h2>
           </div>
           <p className="text-xs text-slate-400 mt-0.5">
-            Historical January 2026 Mean Absolute Error across all 48 intraday half-hour settlement windows
+            Configured-range error metrics for hourly means of half-hourly actual generation
           </p>
         </div>
 
@@ -164,11 +161,11 @@ export default function HourlyDistributionChart({ hourlyMetrics, loading }) {
             <CartesianGrid strokeDasharray="3 3" stroke="#1E293B" vertical={false} />
             
             <XAxis
-              dataKey="settlementPeriod"
+              dataKey="hourUTC"
               stroke="#64748B"
               tick={{ fill: '#94A3B8', fontSize: 10, fontFamily: 'monospace' }}
-              tickFormatter={(v) => `SP${v}`}
-              interval={3}
+              tickFormatter={(v) => `${String(v).padStart(2, '0')}:00`}
+              interval={1}
             />
             
             <YAxis
@@ -216,9 +213,9 @@ export default function HourlyDistributionChart({ hourlyMetrics, loading }) {
       </div>
 
       <div className="flex items-center justify-between text-[11px] text-slate-500 border-t border-desk-border pt-2 font-mono">
-        <span>SP01 = 00:00 UTC (Night)</span>
-        <span>SP24 = 11:30 UTC (Midday Cutoff)</span>
-        <span>SP48 = 23:30 UTC (Close)</span>
+        <span>00:00 UTC</span>
+        <span>12:00 UTC</span>
+        <span>23:00 UTC</span>
       </div>
 
     </div>
