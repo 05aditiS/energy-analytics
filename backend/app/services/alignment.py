@@ -111,13 +111,16 @@ class AlignmentService:
             # 1. Fetch actuals for the delivery day
             cursor.execute(
                 """
-                SELECT start_time, generation_mw
+                SELECT start_time, generation_mw, actual_publish_time
                 FROM actual_wind
                 WHERE start_time >= ? AND start_time < ?
                 """,
                 (start_day_iso, next_day_iso),
             )
-            actuals_map: Dict[str, float] = {row["start_time"]: row["generation_mw"] for row in cursor.fetchall()}
+            actuals_map: Dict[str, Tuple[Optional[str], float]] = {
+                row["start_time"]: (row["actual_publish_time"], row["generation_mw"])
+                for row in cursor.fetchall()
+            }
 
             # 2. Fetch eligible forecasts using window function to select latest publish_time <= cutoff
             cursor.execute(
@@ -150,7 +153,11 @@ class AlignmentService:
         records: List[SettlementPeriodRecord] = []
         for sp in range(1, 49):
             st_iso = get_settlement_period_start_time(d_str, sp)
-            actual_mw = actuals_map.get(st_iso)
+            actual_data = actuals_map.get(st_iso)
+            actual_publish_time: Optional[str] = None
+            actual_mw: Optional[float] = None
+            if actual_data is not None:
+                actual_publish_time, actual_mw = actual_data
             
             fc_data = forecasts_map.get(st_iso)
             fc_pub_time: Optional[str] = None
@@ -167,6 +174,7 @@ class AlignmentService:
                     settlementPeriod=sp,
                     startTime=st_iso,
                     actualMW=round(actual_mw, 4) if actual_mw is not None else None,
+                    actualPublishTime=actual_publish_time,
                     forecastMW=round(fc_mw, 4) if fc_mw is not None else None,
                     differenceMW=diff_mw,
                     forecastPublishTime=fc_pub_time,
@@ -184,8 +192,16 @@ class AlignmentService:
             first_half = half_hourly_records[hour * 2]
             second_half = half_hourly_records[hour * 2 + 1]
             actual_mw: Optional[float] = None
+            actual_publish_time: Optional[str] = None
             if first_half.actualMW is not None and second_half.actualMW is not None:
                 actual_mw = round((first_half.actualMW + second_half.actualMW) / 2, 4)
+                if (
+                    first_half.actualPublishTime is not None
+                    and second_half.actualPublishTime is not None
+                ):
+                    actual_publish_time = max(
+                        first_half.actualPublishTime, second_half.actualPublishTime
+                    )
 
             forecast_mw = first_half.forecastMW
             difference_mw = (
@@ -198,6 +214,7 @@ class AlignmentService:
                     hourUTC=hour,
                     startTime=first_half.startTime,
                     actualMW=actual_mw,
+                    actualPublishTime=actual_publish_time,
                     forecastMW=forecast_mw,
                     differenceMW=difference_mw,
                     forecastPublishTime=first_half.forecastPublishTime,

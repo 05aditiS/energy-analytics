@@ -38,6 +38,7 @@ class EvaluationDataError(RuntimeError):
 @dataclass(frozen=True)
 class _Observation:
     delivery_date: date
+    actual_publish_time: datetime
     features: List[float]
     actual_mw: float
     elexon_forecast_mw: float
@@ -125,6 +126,10 @@ class EvaluationService:
             if record.actualMW is None or record.forecastMW is None:
                 excluded_hours += 1
                 continue
+            if record.actualPublishTime is None:
+                raise EvaluationDataError(
+                    f"{delivery_date}: FUELHH actual is missing its publication time"
+                )
             features = feature_cache[delivery_date].get(record.hourUTC)
             if features is None:
                 raise EvaluationDataError(
@@ -133,6 +138,11 @@ class EvaluationService:
             observations.append(
                 _Observation(
                     delivery_date=delivery_date,
+                    actual_publish_time=_parse_utc(
+                        record.actualPublishTime,
+                        "FUELHH actual publish time",
+                        delivery_date,
+                    ),
                     features=features,
                     actual_mw=_finite_float(record.actualMW, "actual generation", delivery_date),
                     elexon_forecast_mw=_finite_float(
@@ -154,8 +164,11 @@ class EvaluationService:
         actuals: List[float] = []
         elexon_predictions: List[float] = []
         prediction_dates: List[date] = []
+        bias_corrected_predictions: List[float] = []
+        recalibrated_windfor_predictions: List[float] = []
         linear_predictions: List[float] = []
         lightgbm_predictions: List[float] = []
+        hybrid_predictions: List[float] = []
         quantile_predictions: Dict[str, List[float]] = {
             "P10": [],
             "P50": [],
@@ -163,16 +176,54 @@ class EvaluationService:
         }
         quantile_crossing_hours = 0
         folds: List[Dict[str, Any]] = []
+        training_warmup_hours = 0
 
         origin = minimum_training_days
         while origin < len(days):
             train_days = days[:origin]
             test_days = days[origin : origin + test_block_days]
-            training = [item for day in train_days for item in by_day[day]]
+            first_test_cutoff = datetime.fromisoformat(
+                compute_day_ahead_cutoff(test_days[0]).replace("Z", "+00:00")
+            )
+            training = [
+                item
+                for day in train_days
+                for item in by_day[day]
+                if item.actual_publish_time <= first_test_cutoff
+            ]
+            if not training:
+                raise EvaluationDataError(
+                    f"{test_days[0]}: no historical FUELHH actuals were published by cutoff"
+                )
+            available_train_days = sorted(
+                {item.delivery_date for item in training}
+            )
+            if not folds:
+                training_warmup_hours = len(training)
             testing = [item for day in test_days for item in by_day[day]]
             x_train = np.asarray([item.features for item in training], dtype=float)
             y_train = np.asarray([item.actual_mw for item in training], dtype=float)
             x_test = np.asarray([item.features for item in testing], dtype=float)
+            train_windfor = np.asarray(
+                [item.elexon_forecast_mw for item in training], dtype=float
+            )
+            test_windfor = np.asarray(
+                [item.elexon_forecast_mw for item in testing], dtype=float
+            )
+
+            bias_corrected_fold_predictions = []
+            for delivery_day in test_days:
+                recent_bias = self._trailing_windfor_bias(by_day, delivery_day)
+                bias_corrected_fold_predictions.extend(
+                    item.elexon_forecast_mw + recent_bias
+                    for item in by_day[delivery_day]
+                )
+
+            windfor_recalibration = LinearRegression()
+            windfor_recalibration.fit(train_windfor.reshape(-1, 1), y_train)
+            recalibrated_fold_predictions = windfor_recalibration.predict(
+                test_windfor.reshape(-1, 1)
+            )
 
             linear_model = LinearRegression()
             linear_model.fit(x_train, y_train)
@@ -193,6 +244,24 @@ class EvaluationService:
             )
             lightgbm_model.fit(x_train, y_train)
             lightgbm_fold_predictions = lightgbm_model.predict(x_test)
+
+            hybrid_x_train = np.column_stack((x_train, train_windfor))
+            hybrid_x_test = np.column_stack((x_test, test_windfor))
+            hybrid_model = LGBMRegressor(
+                objective="regression",
+                n_estimators=150,
+                learning_rate=0.05,
+                max_depth=5,
+                num_leaves=15,
+                min_child_samples=20,
+                random_state=random_seed,
+                n_jobs=1,
+                verbosity=-1,
+                deterministic=True,
+                force_col_wise=True,
+            )
+            hybrid_model.fit(hybrid_x_train, y_train)
+            hybrid_fold_predictions = hybrid_model.predict(hybrid_x_test)
 
             quantile_fold_predictions = []
             for alpha in (0.1, 0.5, 0.9):
@@ -219,14 +288,31 @@ class EvaluationService:
             )
             ordered_quantiles = np.sort(raw_quantiles, axis=1)
 
-            for index, (item, linear_prediction, lightgbm_prediction) in enumerate(
-                zip(testing, linear_fold_predictions, lightgbm_fold_predictions)
+            for index, (
+                item,
+                linear_prediction,
+                lightgbm_prediction,
+                hybrid_prediction,
+            ) in enumerate(
+                zip(
+                    testing,
+                    linear_fold_predictions,
+                    lightgbm_fold_predictions,
+                    hybrid_fold_predictions,
+                )
             ):
                 actuals.append(item.actual_mw)
                 elexon_predictions.append(item.elexon_forecast_mw)
                 prediction_dates.append(item.delivery_date)
+                bias_corrected_predictions.append(
+                    float(bias_corrected_fold_predictions[index])
+                )
+                recalibrated_windfor_predictions.append(
+                    float(recalibrated_fold_predictions[index])
+                )
                 linear_predictions.append(float(linear_prediction))
                 lightgbm_predictions.append(float(lightgbm_prediction))
+                hybrid_predictions.append(float(hybrid_prediction))
                 for quantile_index, quantile_name in enumerate(("P10", "P50", "P90")):
                     quantile_predictions[quantile_name].append(
                         float(ordered_quantiles[index, quantile_index])
@@ -234,11 +320,11 @@ class EvaluationService:
 
             folds.append(
                 {
-                    "trainStartDate": train_days[0].isoformat(),
-                    "trainEndDate": train_days[-1].isoformat(),
+                    "trainStartDate": available_train_days[0].isoformat(),
+                    "trainEndDate": available_train_days[-1].isoformat(),
                     "testStartDate": test_days[0].isoformat(),
                     "testEndDate": test_days[-1].isoformat(),
-                    "trainDays": len(train_days),
+                    "trainDays": len(available_train_days),
                     "testDays": len(test_days),
                 }
             )
@@ -246,8 +332,17 @@ class EvaluationService:
 
         prediction_arrays = {
             "Elexon WINDFOR": np.asarray(elexon_predictions, dtype=float),
+            "WINDFOR + 7-day bias correction": np.asarray(
+                bias_corrected_predictions, dtype=float
+            ),
+            "WINDFOR linear recalibration": np.asarray(
+                recalibrated_windfor_predictions, dtype=float
+            ),
             "Linear regression": np.asarray(linear_predictions, dtype=float),
             "LightGBM": np.asarray(lightgbm_predictions, dtype=float),
+            "LightGBM weather + WINDFOR": np.asarray(
+                hybrid_predictions, dtype=float
+            ),
         }
         model_metrics = self._bootstrap_metrics(
             np.asarray(actuals, dtype=float),
@@ -277,17 +372,15 @@ class EvaluationService:
             "featureSet": (
                 "Per-location 100 m wind speed and squared speed, cyclic wind direction, "
                 "2 m temperature for five unweighted regional points, plus cyclic UTC hour "
-                "and day of year; Elexon forecasts are evaluated as the baseline, not used "
-                "as model features."
+                "and day of year; eligible WINDFOR is a baseline and is added as a feature "
+                "only for the hybrid model."
             ),
             "cutoffRule": "D-1 11:00 UTC; selected WINDFOR publish time must be at or before cutoff",
             "nwpAvailabilityNote": AVAILABILITY_NOTE,
             "randomSeed": random_seed,
             "bootstrapSamples": bootstrap_samples,
             "minimumTrainingDays": minimum_training_days,
-            "trainingWarmupHours": sum(
-                len(by_day[day]) for day in days[:minimum_training_days]
-            ),
+            "trainingWarmupHours": training_warmup_hours,
             "testBlockDays": test_block_days,
             "foldCount": len(folds),
             "evaluatedHours": len(actuals),
@@ -432,6 +525,41 @@ class EvaluationService:
         return features_by_hour
 
     @staticmethod
+    def _trailing_windfor_bias(
+        by_day: Dict[date, List[_Observation]], delivery_date: date
+    ) -> float:
+        """Average available daily WINDFOR error for D-8 through D-2."""
+        history_days = [
+            delivery_date - timedelta(days=offset)
+            for offset in range(8, 1, -1)
+        ]
+        cutoff = datetime.fromisoformat(
+            compute_day_ahead_cutoff(delivery_date).replace("Z", "+00:00")
+        )
+        daily_errors = []
+        for day in history_days:
+            available_observations = [
+                item
+                for item in by_day.get(day, [])
+                if item.actual_publish_time <= cutoff
+            ]
+            if not available_observations:
+                raise EvaluationDataError(
+                    f"{delivery_date}: no available WINDFOR bias observations for {day}"
+                )
+            daily_errors.append(
+                float(
+                    np.mean(
+                        [
+                            item.actual_mw - item.elexon_forecast_mw
+                            for item in available_observations
+                        ]
+                    )
+                )
+            )
+        return float(np.mean(daily_errors))
+
+    @staticmethod
     def _bootstrap_metrics(
         actuals: np.ndarray,
         predictions: Dict[str, np.ndarray],
@@ -456,8 +584,10 @@ class EvaluationService:
                 "mae": [],
                 "rmse": [],
                 "bias": [],
-                "skill_mae": [],
-                "skill_rmse": [],
+                "skill_mae_raw": [],
+                "skill_rmse_raw": [],
+                "skill_mae_recalibrated": [],
+                "skill_rmse_recalibrated": [],
             }
             for name in predictions
         }
@@ -472,19 +602,29 @@ class EvaluationService:
 
         def collect(indices: np.ndarray, target: Dict[str, Dict[str, List[float]]]) -> None:
             sample_actuals = actuals[indices]
-            base_mae, base_rmse, _ = scores(
+            raw_mae, raw_rmse, _ = scores(
                 sample_actuals, predictions["Elexon WINDFOR"][indices]
+            )
+            recalibrated_mae, recalibrated_rmse, _ = scores(
+                sample_actuals, predictions["WINDFOR linear recalibration"][indices]
             )
             for name, predicted in predictions.items():
                 mae, rmse, bias = scores(sample_actuals, predicted[indices])
                 target[name]["mae"].append(mae)
                 target[name]["rmse"].append(rmse)
                 target[name]["bias"].append(bias)
-                if name != "Elexon WINDFOR":
-                    if base_mae:
-                        target[name]["skill_mae"].append(1 - mae / base_mae)
-                    if base_rmse:
-                        target[name]["skill_rmse"].append(1 - rmse / base_rmse)
+                if raw_mae:
+                    target[name]["skill_mae_raw"].append(1 - mae / raw_mae)
+                if raw_rmse:
+                    target[name]["skill_rmse_raw"].append(1 - rmse / raw_rmse)
+                if recalibrated_mae:
+                    target[name]["skill_mae_recalibrated"].append(
+                        1 - mae / recalibrated_mae
+                    )
+                if recalibrated_rmse:
+                    target[name]["skill_rmse_recalibrated"].append(
+                        1 - rmse / recalibrated_rmse
+                    )
 
         all_indices = np.arange(actuals.size)
         point_values = {
@@ -508,20 +648,42 @@ class EvaluationService:
                 "rmseMW": _estimate(values["rmse"][0], bootstrap_values[name]["rmse"]),
                 "meanErrorMW": _estimate(values["bias"][0], bootstrap_values[name]["bias"]),
             }
-            if name != "Elexon WINDFOR":
-                estimates["skillScoreMAE"] = (
-                    _estimate(values["skill_mae"][0], bootstrap_values[name]["skill_mae"])
-                    if values["skill_mae"] and bootstrap_values[name]["skill_mae"]
-                    else None
+            estimates["skillScoreMAE"] = (
+                _estimate(
+                    values["skill_mae_raw"][0],
+                    bootstrap_values[name]["skill_mae_raw"],
                 )
-                estimates["skillScoreRMSE"] = (
-                    _estimate(values["skill_rmse"][0], bootstrap_values[name]["skill_rmse"])
-                    if values["skill_rmse"] and bootstrap_values[name]["skill_rmse"]
-                    else None
+                if values["skill_mae_raw"]
+                and bootstrap_values[name]["skill_mae_raw"]
+                else None
+            )
+            estimates["skillScoreRMSE"] = (
+                _estimate(
+                    values["skill_rmse_raw"][0],
+                    bootstrap_values[name]["skill_rmse_raw"],
                 )
-            else:
-                estimates["skillScoreMAE"] = None
-                estimates["skillScoreRMSE"] = None
+                if values["skill_rmse_raw"]
+                and bootstrap_values[name]["skill_rmse_raw"]
+                else None
+            )
+            estimates["skillScoreMAEVsRecalibrated"] = (
+                _estimate(
+                    values["skill_mae_recalibrated"][0],
+                    bootstrap_values[name]["skill_mae_recalibrated"],
+                )
+                if values["skill_mae_recalibrated"]
+                and bootstrap_values[name]["skill_mae_recalibrated"]
+                else None
+            )
+            estimates["skillScoreRMSEVsRecalibrated"] = (
+                _estimate(
+                    values["skill_rmse_recalibrated"][0],
+                    bootstrap_values[name]["skill_rmse_recalibrated"],
+                )
+                if values["skill_rmse_recalibrated"]
+                and bootstrap_values[name]["skill_rmse_recalibrated"]
+                else None
+            )
             output.append({"modelName": name, **estimates})
         return output
 

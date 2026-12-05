@@ -116,6 +116,64 @@ def test_forecast_exactly_at_cutoff_is_eligible(temp_db: Path):
     assert sp29.differenceMW == 150.0
 
 
+def test_hourly_alignment_exposes_latest_actual_publish_time(temp_db: Path):
+    with sqlite3.connect(temp_db) as conn:
+        conn.executemany(
+            """
+            INSERT INTO actual_wind
+                (start_time, generation_mw, actual_publish_time)
+            VALUES (?, ?, ?)
+            """,
+            [
+                (
+                    "2026-01-15T00:00:00Z",
+                    1000.0,
+                    "2026-01-15T00:31:00Z",
+                ),
+                (
+                    "2026-01-15T00:30:00Z",
+                    1200.0,
+                    "2026-01-14T10:50:00Z",
+                ),
+            ],
+        )
+        conn.execute(
+            """
+            INSERT INTO wind_forecasts (start_time, publish_time, generation_mw)
+            VALUES (?, ?, ?)
+            """,
+            ("2026-01-15T00:00:00Z", "2026-01-14T10:00:00Z", 1100.0),
+        )
+        conn.commit()
+
+    record = AlignmentService(db_path=temp_db).get_day_ahead_hourly_periods(
+        "2026-01-15"
+    )[0]
+    assert record.actualMW == 1100.0
+    assert record.actualPublishTime == "2026-01-15T00:31:00Z"
+
+
+def test_init_db_migrates_existing_actual_table(tmp_path: Path):
+    db_file = tmp_path / "legacy.db"
+    with sqlite3.connect(db_file) as conn:
+        conn.execute(
+            """
+            CREATE TABLE actual_wind (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                start_time TEXT NOT NULL UNIQUE,
+                generation_mw REAL NOT NULL,
+                source_file TEXT
+            )
+            """
+        )
+
+    init_db(db_file)
+    with sqlite3.connect(db_file) as conn:
+        columns = {row[1] for row in conn.execute("PRAGMA table_info(actual_wind)")}
+
+    assert "actual_publish_time" in columns
+
+
 def test_forecast_one_second_after_cutoff_is_rejected(temp_db: Path):
     """Verify that a forecast published at 11:00:01 UTC is rejected."""
     delivery_time = "2026-01-15T14:00:00Z"

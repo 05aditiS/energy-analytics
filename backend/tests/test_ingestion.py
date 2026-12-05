@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from app.services.ingestion import IngestionService
@@ -23,3 +24,35 @@ def test_discover_files_uses_separate_actual_and_forecast_directories(tmp_path: 
 
     assert actual_files == [actual_file]
     assert forecast_files == [forecast_file]
+
+
+def test_parse_actual_file_preserves_publish_time_and_rejects_missing_time(tmp_path: Path):
+    actual_file = tmp_path / "fuelhh_2025-01-01.json"
+    actual_file.write_text(
+        json.dumps(
+            {
+                "data": [
+                    {
+                        "fuelType": "WIND",
+                        "startTime": "2025-01-01T00:00:00Z",
+                        "publishTime": "2025-01-01T00:30:00Z",
+                        "generation": 1234,
+                    },
+                    {
+                        "fuelType": "WIND",
+                        "startTime": "2025-01-01T00:30:00Z",
+                        "generation": 1250,
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    records, malformed = IngestionService(raw_data_dir=tmp_path).parse_actual_file(
+        actual_file
+    )
+
+    assert len(records) == 1
+    assert records[0]["actual_publish_time"] == "2025-01-01T00:30:00Z"
+    assert malformed == 1
