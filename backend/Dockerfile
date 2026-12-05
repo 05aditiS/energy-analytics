@@ -3,11 +3,24 @@ FROM python:3.12-slim
 # Set environment variables
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PYTHONPATH=/app
+    PYTHONPATH=/app \
+    RAW_DATA_DIR=data/raw \
+    WINDFOR_DATA_DIR=data/validated_windfor_2025 \
+    NWP_DATA_DIR=data/validated_nwp_2025 \
+    DATABASE_PATH=data/processed/energy_analytics_2025.db \
+    ANALYSIS_YEAR=2025 \
+    ANALYSIS_MONTH=1 \
+    ANALYSIS_START=2025-01-01 \
+    ANALYSIS_END=2025-12-31 \
+    CUTOFF_HOUR_UTC=11
 
 WORKDIR /app
 
-# Install system dependencies if needed and Python requirements
+# LightGBM requires the OpenMP runtime provided by libgomp1.
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python requirements
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 

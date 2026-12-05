@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar, Moon, Sun, Sliders } from 'lucide-react';
+import { Activity, Calendar, Moon, Sun, Sliders } from 'lucide-react';
 
 export default function TopExecutiveNav({ selectedDate, theme, toggleTheme }) {
   // Format selected date (e.g., "15 Jan 2026")
@@ -52,6 +52,14 @@ export default function TopExecutiveNav({ selectedDate, theme, toggleTheme }) {
 
         {/* Right: Date, Theme Toggle, Profile */}
         <div className="flex items-center gap-3 self-end md:self-auto">
+
+          <a
+            href="#evaluation"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-500/20 bg-blue-500/5 text-xs font-semibold text-blue-700 hover:bg-blue-500/10 dark:text-sky-300 transition-colors"
+          >
+            <Activity className="w-3.5 h-3.5" />
+            Model evaluation
+          </a>
           
           {/* Selected Date Pill */}
           <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-dark-bg border border-slate-200 dark:border-white/[0.08] text-xs font-semibold text-slate-800 dark:text-slate-200 shadow-sm">

@@ -12,3 +12,21 @@ services:
         value: 8000
       - key: ALLOWED_ORIGINS
         value: http://localhost:3000
+      - key: RAW_DATA_DIR
+        value: data/raw
+      - key: WINDFOR_DATA_DIR
+        value: data/validated_windfor_2025
+      - key: NWP_DATA_DIR
+        value: data/validated_nwp_2025
+      - key: DATABASE_PATH
+        value: data/processed/energy_analytics_2025.db
+      - key: ANALYSIS_YEAR
+        value: "2025"
+      - key: ANALYSIS_MONTH
+        value: "1"
+      - key: ANALYSIS_START
+        value: "2025-01-01"
+      - key: ANALYSIS_END
+        value: "2025-12-31"
+      - key: CUTOFF_HOUR_UTC
+        value: "11"

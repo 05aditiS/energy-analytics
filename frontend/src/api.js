@@ -32,6 +32,10 @@ export const api = {
     return requestJson('/api/data-quality');
   },
 
+  async getEvaluationBenchmark() {
+    return requestJson('/api/evaluation/benchmark');
+  },
+
   async askCopilot(question, dateStr) {
     return requestJson('/api/copilot/chat', {
       method: 'POST',

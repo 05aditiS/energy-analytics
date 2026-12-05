@@ -6,6 +6,7 @@ import BentoRow1Metrics from './components/BentoRow1Metrics';
 import BentoRow2TimeSeriesCalendar from './components/BentoRow2TimeSeriesCalendar';
 import BentoRow3CopilotRisk from './components/BentoRow3CopilotRisk';
 import DataQualityPanel from './components/DataQualityPanel';
+import EvaluationPanel from './components/EvaluationPanel';
 
 export default function App() {
   const { theme, toggleTheme, isDark } = useTheme();
@@ -84,6 +85,10 @@ export default function App() {
             qualityReport={qualityReport}
             loading={loadingGlobal}
           />
+        </section>
+
+        <section id="evaluation" aria-label="Model evaluation benchmark">
+          <EvaluationPanel />
         </section>
 
       </main>
