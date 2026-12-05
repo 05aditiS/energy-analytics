@@ -1,0 +1,3337 @@
+{
+  "metadata": {
+    "source": "Open-Meteo Single Runs API",
+    "source_documentation": "https://open-meteo.com/en/docs/single-runs-api",
+    "model_updates_documentation": "https://open-meteo.com/en/docs/model-updates",
+    "endpoint": "https://single-runs-api.open-meteo.com/v1/forecast",
+    "model": "ecmwf_ifs",
+    "start": "2025-01-01",
+    "end": "2025-12-31",
+    "variables": [
+      "wind_speed_100m",
+      "wind_direction_100m",
+      "temperature_2m"
+    ],
+    "wind_speed_unit": "m/s",
+    "run_selection": "00:00 UTC on delivery date D-1",
+    "availability_delay_hours": 6,
+    "availability_basis": "Conservative D-1 availability estimate is run initialization plus six hours; the archive does not expose historical API publication timestamps.",
+    "cutoff_rule": "D-1 11:00 UTC",
+    "spatial_sampling": "Five fixed regional sample points; unweighted, not capacity-weighted",
+    "locations": [
+      {
+        "region": "south_west",
+        "latitude": 50.5,
+        "longitude": -4.0
+      },
+      {
+        "region": "east_anglia",
+        "latitude": 52.5,
+        "longitude": 1.5
+      },
+      {
+        "region": "irish_sea",
+        "latitude": 54.0,
+        "longitude": -4.5
+      },
+      {
+        "region": "north_east",
+        "latitude": 55.5,
+        "longitude": -1.5
+      },
+      {
+        "region": "scotland",
+        "latitude": 56.5,
+        "longitude": -4.0
+      }
+    ]
+  },
+  "status": "complete",
+  "files": [
+    {
+      "delivery_date": "2025-01-01",
+      "filename": "nwp_2025-01-01.json",
+      "rows": 120,
+      "run_init_utc": "2024-12-31T00:00:00Z",
+      "conservative_available_by_utc": "2024-12-31T06:00:00Z",
+      "cutoff_utc": "2024-12-31T11:00:00Z",
+      "sha256": "325bc4bba22300ae8d4e5adc9a3ab8bcbf1f932e940aef41d365414867cbce9c"
+    },
+    {
+      "delivery_date": "2025-01-02",
+      "filename": "nwp_2025-01-02.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-01T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-01T06:00:00Z",
+      "cutoff_utc": "2025-01-01T11:00:00Z",
+      "sha256": "e1fe13ffec4550fdb56e6a826353ee1ac36afe33c6f63bc273d2459c0d828c19"
+    },
+    {
+      "delivery_date": "2025-01-03",
+      "filename": "nwp_2025-01-03.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-02T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-02T06:00:00Z",
+      "cutoff_utc": "2025-01-02T11:00:00Z",
+      "sha256": "4cfb00825deb5493f8da171bf05a82beda6b038e8ef3e8e5d07c677ef81c24cb"
+    },
+    {
+      "delivery_date": "2025-01-04",
+      "filename": "nwp_2025-01-04.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-03T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-03T06:00:00Z",
+      "cutoff_utc": "2025-01-03T11:00:00Z",
+      "sha256": "d5069d1f74c8f04cbc7679197e609f569cce8a4fdcb4237ccf5a980fd377c56e"
+    },
+    {
+      "delivery_date": "2025-01-05",
+      "filename": "nwp_2025-01-05.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-04T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-04T06:00:00Z",
+      "cutoff_utc": "2025-01-04T11:00:00Z",
+      "sha256": "9f30cd8ca80a8c9af778fef42584137a687e807b4eb9673dc793b5697e449c8a"
+    },
+    {
+      "delivery_date": "2025-01-06",
+      "filename": "nwp_2025-01-06.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-05T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-05T06:00:00Z",
+      "cutoff_utc": "2025-01-05T11:00:00Z",
+      "sha256": "c2d4e401ad7a49a7c35a5435704b5a111ff08b7866822f8c54f5d145dc624b58"
+    },
+    {
+      "delivery_date": "2025-01-07",
+      "filename": "nwp_2025-01-07.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-06T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-06T06:00:00Z",
+      "cutoff_utc": "2025-01-06T11:00:00Z",
+      "sha256": "4c912be398882e39226e1696887c20bb6de7aed91598ac2ee2f352650ceaf67a"
+    },
+    {
+      "delivery_date": "2025-01-08",
+      "filename": "nwp_2025-01-08.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-07T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-07T06:00:00Z",
+      "cutoff_utc": "2025-01-07T11:00:00Z",
+      "sha256": "7ee999e3bd18105c36e01b912a9161f8aff16a23bd671c683c4b85fbec695ddf"
+    },
+    {
+      "delivery_date": "2025-01-09",
+      "filename": "nwp_2025-01-09.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-08T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-08T06:00:00Z",
+      "cutoff_utc": "2025-01-08T11:00:00Z",
+      "sha256": "d33e975597428ced5414fc0e3240f258412505ce2e8d32f8c2d46861f9075d6e"
+    },
+    {
+      "delivery_date": "2025-01-10",
+      "filename": "nwp_2025-01-10.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-09T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-09T06:00:00Z",
+      "cutoff_utc": "2025-01-09T11:00:00Z",
+      "sha256": "1df4714c63afffcf6d3cb67e3a1ac4fb27260c4e2f2ca7238ffb8f12b52ff18b"
+    },
+    {
+      "delivery_date": "2025-01-11",
+      "filename": "nwp_2025-01-11.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-10T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-10T06:00:00Z",
+      "cutoff_utc": "2025-01-10T11:00:00Z",
+      "sha256": "6d2d24f551f49bbc5eef7b5ff69460e2bf61f5c02f9e349480d931f20060e654"
+    },
+    {
+      "delivery_date": "2025-01-12",
+      "filename": "nwp_2025-01-12.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-11T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-11T06:00:00Z",
+      "cutoff_utc": "2025-01-11T11:00:00Z",
+      "sha256": "948da7ce15c029936ec22597266e75af9b7a7c690ff1c3fe31d0b83fc10ecd6e"
+    },
+    {
+      "delivery_date": "2025-01-13",
+      "filename": "nwp_2025-01-13.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-12T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-12T06:00:00Z",
+      "cutoff_utc": "2025-01-12T11:00:00Z",
+      "sha256": "a49a8a95e1a12fe455d086b0ae43800870936330de6330e3350a5fdde067a0f5"
+    },
+    {
+      "delivery_date": "2025-01-14",
+      "filename": "nwp_2025-01-14.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-13T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-13T06:00:00Z",
+      "cutoff_utc": "2025-01-13T11:00:00Z",
+      "sha256": "c20e78e89c3c014a662a9b161bcbbf094cad425a4bec123bce40d41bf39d168e"
+    },
+    {
+      "delivery_date": "2025-01-15",
+      "filename": "nwp_2025-01-15.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-14T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-14T06:00:00Z",
+      "cutoff_utc": "2025-01-14T11:00:00Z",
+      "sha256": "cc561b920698901ef21dc6b54bfeaeefbfaea79f447ef469b803479dabbb4ee2"
+    },
+    {
+      "delivery_date": "2025-01-16",
+      "filename": "nwp_2025-01-16.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-15T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-15T06:00:00Z",
+      "cutoff_utc": "2025-01-15T11:00:00Z",
+      "sha256": "2a1ef1afe581cc7810d9e680fc7f6f3700e83e540b62af39758e9cd6ec5d110c"
+    },
+    {
+      "delivery_date": "2025-01-17",
+      "filename": "nwp_2025-01-17.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-16T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-16T06:00:00Z",
+      "cutoff_utc": "2025-01-16T11:00:00Z",
+      "sha256": "1bfe277825f95db01247730b8bed745c4c50d070f7aa80794b44c50b5df462f0"
+    },
+    {
+      "delivery_date": "2025-01-18",
+      "filename": "nwp_2025-01-18.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-17T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-17T06:00:00Z",
+      "cutoff_utc": "2025-01-17T11:00:00Z",
+      "sha256": "0bcc5cda51df4d0ce208f3b750787388da05b755100414fe6a8b68576b397633"
+    },
+    {
+      "delivery_date": "2025-01-19",
+      "filename": "nwp_2025-01-19.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-18T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-18T06:00:00Z",
+      "cutoff_utc": "2025-01-18T11:00:00Z",
+      "sha256": "ab572a3fafacb63c564b3ae69ef8555275afb714ba4062c5a27f352d0bbc9e79"
+    },
+    {
+      "delivery_date": "2025-01-20",
+      "filename": "nwp_2025-01-20.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-19T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-19T06:00:00Z",
+      "cutoff_utc": "2025-01-19T11:00:00Z",
+      "sha256": "7348278e04e9f441ee095bcbd61a8ef80fc15108266ae65e1d0e68e616a0658f"
+    },
+    {
+      "delivery_date": "2025-01-21",
+      "filename": "nwp_2025-01-21.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-20T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-20T06:00:00Z",
+      "cutoff_utc": "2025-01-20T11:00:00Z",
+      "sha256": "e4568f683c4b3c6cfe3d4dee7f40ceb5569536701e533786b1585315a08ed9cb"
+    },
+    {
+      "delivery_date": "2025-01-22",
+      "filename": "nwp_2025-01-22.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-21T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-21T06:00:00Z",
+      "cutoff_utc": "2025-01-21T11:00:00Z",
+      "sha256": "076b137cfa1b3e4ea09ddcbf574ce2653a6f58916eb3a603c43c1e20152b87db"
+    },
+    {
+      "delivery_date": "2025-01-23",
+      "filename": "nwp_2025-01-23.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-22T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-22T06:00:00Z",
+      "cutoff_utc": "2025-01-22T11:00:00Z",
+      "sha256": "f7717ccb70b910d2607dcb78f466ba4974e1349ea169a6a294ce78bc74969c91"
+    },
+    {
+      "delivery_date": "2025-01-24",
+      "filename": "nwp_2025-01-24.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-23T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-23T06:00:00Z",
+      "cutoff_utc": "2025-01-23T11:00:00Z",
+      "sha256": "1171bee4a28674278ec440270dd1a527f541282f5ad4f2ee515c58eff9e35fe7"
+    },
+    {
+      "delivery_date": "2025-01-25",
+      "filename": "nwp_2025-01-25.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-24T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-24T06:00:00Z",
+      "cutoff_utc": "2025-01-24T11:00:00Z",
+      "sha256": "14ab65397edf2c9f796e15d35e0b338753304d2a67ef62ee38659492efb5c3c4"
+    },
+    {
+      "delivery_date": "2025-01-26",
+      "filename": "nwp_2025-01-26.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-25T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-25T06:00:00Z",
+      "cutoff_utc": "2025-01-25T11:00:00Z",
+      "sha256": "9ecb64a09b1e4e910e8a2bac81144dd2fd2681630e0d87e4e5242dad6f5e1012"
+    },
+    {
+      "delivery_date": "2025-01-27",
+      "filename": "nwp_2025-01-27.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-26T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-26T06:00:00Z",
+      "cutoff_utc": "2025-01-26T11:00:00Z",
+      "sha256": "162c4e36ae26065b36c1a20ba914dad9eb89bff564700273bc81f0ddc6712be9"
+    },
+    {
+      "delivery_date": "2025-01-28",
+      "filename": "nwp_2025-01-28.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-27T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-27T06:00:00Z",
+      "cutoff_utc": "2025-01-27T11:00:00Z",
+      "sha256": "6230007e35dfc1360e2a5104a85126b2f99b488e718d6b127792e0bf55372139"
+    },
+    {
+      "delivery_date": "2025-01-29",
+      "filename": "nwp_2025-01-29.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-28T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-28T06:00:00Z",
+      "cutoff_utc": "2025-01-28T11:00:00Z",
+      "sha256": "1b0e29d67a5b51369005aa3d598266aeaacd03d1027741f3630a7bfdf1f14390"
+    },
+    {
+      "delivery_date": "2025-01-30",
+      "filename": "nwp_2025-01-30.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-29T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-29T06:00:00Z",
+      "cutoff_utc": "2025-01-29T11:00:00Z",
+      "sha256": "a202f62a4f3f174691de1d20ce062bdffa98f78014a069caa0595fc0ccd3fa04"
+    },
+    {
+      "delivery_date": "2025-01-31",
+      "filename": "nwp_2025-01-31.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-30T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-30T06:00:00Z",
+      "cutoff_utc": "2025-01-30T11:00:00Z",
+      "sha256": "12134a8ebe7432a922ef73b39f8e1c835ece27c49dc96c90555bd179766db951"
+    },
+    {
+      "delivery_date": "2025-02-01",
+      "filename": "nwp_2025-02-01.json",
+      "rows": 120,
+      "run_init_utc": "2025-01-31T00:00:00Z",
+      "conservative_available_by_utc": "2025-01-31T06:00:00Z",
+      "cutoff_utc": "2025-01-31T11:00:00Z",
+      "sha256": "acad678326ccc95536556dc0c5a7c22755ebdfc0f7a392d5242cb1a2c9e03bc1"
+    },
+    {
+      "delivery_date": "2025-02-02",
+      "filename": "nwp_2025-02-02.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-01T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-01T06:00:00Z",
+      "cutoff_utc": "2025-02-01T11:00:00Z",
+      "sha256": "d75a82ef17a9efa35eb6522260cfd2a57e92b4ae9055921906e5c7994c95f09e"
+    },
+    {
+      "delivery_date": "2025-02-03",
+      "filename": "nwp_2025-02-03.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-02T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-02T06:00:00Z",
+      "cutoff_utc": "2025-02-02T11:00:00Z",
+      "sha256": "38e2c71dfae7b39c5e305db56e3c1b268de12b5c2abf561bf8fee42e26559fc7"
+    },
+    {
+      "delivery_date": "2025-02-04",
+      "filename": "nwp_2025-02-04.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-03T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-03T06:00:00Z",
+      "cutoff_utc": "2025-02-03T11:00:00Z",
+      "sha256": "ac7329c3fd685fcc817479575b53b806e15358528323fd38b4d96a452b8f30b5"
+    },
+    {
+      "delivery_date": "2025-02-05",
+      "filename": "nwp_2025-02-05.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-04T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-04T06:00:00Z",
+      "cutoff_utc": "2025-02-04T11:00:00Z",
+      "sha256": "b56f0eb01e25e6813f281f83f3515e91cc16aa11e2fb770203b89c7dd8787dc0"
+    },
+    {
+      "delivery_date": "2025-02-06",
+      "filename": "nwp_2025-02-06.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-05T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-05T06:00:00Z",
+      "cutoff_utc": "2025-02-05T11:00:00Z",
+      "sha256": "940c71c6b8f3097fe833382c2fe53d49fbd2cef767986b88fcec390095f7d96c"
+    },
+    {
+      "delivery_date": "2025-02-07",
+      "filename": "nwp_2025-02-07.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-06T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-06T06:00:00Z",
+      "cutoff_utc": "2025-02-06T11:00:00Z",
+      "sha256": "af9156937a1cf1e6dd7a75376dc579d0e6f828c95b3f8ce3d1b4cc016e855d12"
+    },
+    {
+      "delivery_date": "2025-02-08",
+      "filename": "nwp_2025-02-08.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-07T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-07T06:00:00Z",
+      "cutoff_utc": "2025-02-07T11:00:00Z",
+      "sha256": "2835735a54cb5cca18d901d3fa4be3d00176bf3359f4962af5ea5821f6b56c56"
+    },
+    {
+      "delivery_date": "2025-02-09",
+      "filename": "nwp_2025-02-09.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-08T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-08T06:00:00Z",
+      "cutoff_utc": "2025-02-08T11:00:00Z",
+      "sha256": "e04ccc477be0991827c865f470a9192309b7927d7efbaf3d53e0781547e346a6"
+    },
+    {
+      "delivery_date": "2025-02-10",
+      "filename": "nwp_2025-02-10.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-09T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-09T06:00:00Z",
+      "cutoff_utc": "2025-02-09T11:00:00Z",
+      "sha256": "bb06b38125d6044bbc07e1d493ad8fbc7eab63d49e5b7103c3675507a4fedbf5"
+    },
+    {
+      "delivery_date": "2025-02-11",
+      "filename": "nwp_2025-02-11.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-10T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-10T06:00:00Z",
+      "cutoff_utc": "2025-02-10T11:00:00Z",
+      "sha256": "44df19131c30a8efab4dda9cddb79b9eff846720f447e18c2bc8392a984698d4"
+    },
+    {
+      "delivery_date": "2025-02-12",
+      "filename": "nwp_2025-02-12.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-11T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-11T06:00:00Z",
+      "cutoff_utc": "2025-02-11T11:00:00Z",
+      "sha256": "c8f02ee64e62d1063bceda898f3ab3779197e55da99c8c62077a778b64d79e74"
+    },
+    {
+      "delivery_date": "2025-02-13",
+      "filename": "nwp_2025-02-13.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-12T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-12T06:00:00Z",
+      "cutoff_utc": "2025-02-12T11:00:00Z",
+      "sha256": "7f146e5c9d8907c124638f5dc96248329f4fa68f1e58c2cba2b26b2ab441a221"
+    },
+    {
+      "delivery_date": "2025-02-14",
+      "filename": "nwp_2025-02-14.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-13T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-13T06:00:00Z",
+      "cutoff_utc": "2025-02-13T11:00:00Z",
+      "sha256": "f36502244c887b467c3ad911a65db517c940308b797c1b6b3a8a98a77cf0f8c7"
+    },
+    {
+      "delivery_date": "2025-02-15",
+      "filename": "nwp_2025-02-15.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-14T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-14T06:00:00Z",
+      "cutoff_utc": "2025-02-14T11:00:00Z",
+      "sha256": "98499090a02a2b7826eda6d1074b0e2da97589c9a8fb3ea0d626a5314cfdd011"
+    },
+    {
+      "delivery_date": "2025-02-16",
+      "filename": "nwp_2025-02-16.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-15T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-15T06:00:00Z",
+      "cutoff_utc": "2025-02-15T11:00:00Z",
+      "sha256": "9a87719fd57ff5e5d0e3513332fadb2d45e4779b2772f0f6e2f5a158d2ecd261"
+    },
+    {
+      "delivery_date": "2025-02-17",
+      "filename": "nwp_2025-02-17.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-16T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-16T06:00:00Z",
+      "cutoff_utc": "2025-02-16T11:00:00Z",
+      "sha256": "e7d214a0757a19c3fd3d4a21e8e4c6e24438b2a1e6222aebf9f9c8ebb4e4df55"
+    },
+    {
+      "delivery_date": "2025-02-18",
+      "filename": "nwp_2025-02-18.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-17T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-17T06:00:00Z",
+      "cutoff_utc": "2025-02-17T11:00:00Z",
+      "sha256": "3fae2952f27302d014dd5ff9938081abc3180cb66908020941aef6d46f437f55"
+    },
+    {
+      "delivery_date": "2025-02-19",
+      "filename": "nwp_2025-02-19.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-18T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-18T06:00:00Z",
+      "cutoff_utc": "2025-02-18T11:00:00Z",
+      "sha256": "8341dd27ceb5da5a78480fc6bd9b1672f71d75cb853ed9edf3203ebde3e526d7"
+    },
+    {
+      "delivery_date": "2025-02-20",
+      "filename": "nwp_2025-02-20.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-19T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-19T06:00:00Z",
+      "cutoff_utc": "2025-02-19T11:00:00Z",
+      "sha256": "08a69f5131015d0bee19213de39a32abe21b0f1e31f8df21a66081249b9e5226"
+    },
+    {
+      "delivery_date": "2025-02-21",
+      "filename": "nwp_2025-02-21.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-20T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-20T06:00:00Z",
+      "cutoff_utc": "2025-02-20T11:00:00Z",
+      "sha256": "86cd8c2a3cf407f03356ac1f564606d230a091402be075bfbc01e37513f73308"
+    },
+    {
+      "delivery_date": "2025-02-22",
+      "filename": "nwp_2025-02-22.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-21T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-21T06:00:00Z",
+      "cutoff_utc": "2025-02-21T11:00:00Z",
+      "sha256": "80548347ed5889e4897a90135d2a30f1af12d800b2c4a026c11d5ad86871b371"
+    },
+    {
+      "delivery_date": "2025-02-23",
+      "filename": "nwp_2025-02-23.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-22T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-22T06:00:00Z",
+      "cutoff_utc": "2025-02-22T11:00:00Z",
+      "sha256": "4e29e754a0ab827603589a897dd0b3c925759b543a443a1c48646a1b99b5a803"
+    },
+    {
+      "delivery_date": "2025-02-24",
+      "filename": "nwp_2025-02-24.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-23T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-23T06:00:00Z",
+      "cutoff_utc": "2025-02-23T11:00:00Z",
+      "sha256": "d7d614a53143bb6254eeb19fcff4591b069d72e05f5dbacd224d88930a119f90"
+    },
+    {
+      "delivery_date": "2025-02-25",
+      "filename": "nwp_2025-02-25.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-24T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-24T06:00:00Z",
+      "cutoff_utc": "2025-02-24T11:00:00Z",
+      "sha256": "1dddb8c75d1bab73e9b16c36fbd3c44bfa19cf73e081ae7cb19d2c6c6a00e5ea"
+    },
+    {
+      "delivery_date": "2025-02-26",
+      "filename": "nwp_2025-02-26.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-25T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-25T06:00:00Z",
+      "cutoff_utc": "2025-02-25T11:00:00Z",
+      "sha256": "ed2673b61c41b8b98bcb8e16a6ddfc2e20e1e6b99237988d3be073012613c48e"
+    },
+    {
+      "delivery_date": "2025-02-27",
+      "filename": "nwp_2025-02-27.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-26T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-26T06:00:00Z",
+      "cutoff_utc": "2025-02-26T11:00:00Z",
+      "sha256": "342f06a9b41b6380e2b74bf1be9f85c5c958711a327144d0345d814b175730b2"
+    },
+    {
+      "delivery_date": "2025-02-28",
+      "filename": "nwp_2025-02-28.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-27T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-27T06:00:00Z",
+      "cutoff_utc": "2025-02-27T11:00:00Z",
+      "sha256": "e9c41aae9a6eae91257cb9d509f965f4ed7a83e728b32a82c8dec59e333ebfa2"
+    },
+    {
+      "delivery_date": "2025-03-01",
+      "filename": "nwp_2025-03-01.json",
+      "rows": 120,
+      "run_init_utc": "2025-02-28T00:00:00Z",
+      "conservative_available_by_utc": "2025-02-28T06:00:00Z",
+      "cutoff_utc": "2025-02-28T11:00:00Z",
+      "sha256": "e26222ed506d75d093891af3c5daf494fbb6f2d6a3ee0f258e95c9a63afc0d32"
+    },
+    {
+      "delivery_date": "2025-03-02",
+      "filename": "nwp_2025-03-02.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-01T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-01T06:00:00Z",
+      "cutoff_utc": "2025-03-01T11:00:00Z",
+      "sha256": "a9f2650fcecb9afa97864e841a7c65faf5440172b4e1ead8c4b7e0431362ded1"
+    },
+    {
+      "delivery_date": "2025-03-03",
+      "filename": "nwp_2025-03-03.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-02T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-02T06:00:00Z",
+      "cutoff_utc": "2025-03-02T11:00:00Z",
+      "sha256": "e446c302644394f38c2e344e670c39a1b259b6a7e80686e5b468b4f21d0faebc"
+    },
+    {
+      "delivery_date": "2025-03-04",
+      "filename": "nwp_2025-03-04.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-03T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-03T06:00:00Z",
+      "cutoff_utc": "2025-03-03T11:00:00Z",
+      "sha256": "8a23204767710b03bf260b1279f14250d04dc99f7cb20438d8dafe51ba23e67a"
+    },
+    {
+      "delivery_date": "2025-03-05",
+      "filename": "nwp_2025-03-05.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-04T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-04T06:00:00Z",
+      "cutoff_utc": "2025-03-04T11:00:00Z",
+      "sha256": "e8d95efd47d1b6ab1120ac9da5b3b68a51df67288c75c2228ecc41ead2512def"
+    },
+    {
+      "delivery_date": "2025-03-06",
+      "filename": "nwp_2025-03-06.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-05T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-05T06:00:00Z",
+      "cutoff_utc": "2025-03-05T11:00:00Z",
+      "sha256": "a1aeafc7beb18bc01207ff3034786080cce0a0ea462fc59516cf3d12ea7234b4"
+    },
+    {
+      "delivery_date": "2025-03-07",
+      "filename": "nwp_2025-03-07.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-06T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-06T06:00:00Z",
+      "cutoff_utc": "2025-03-06T11:00:00Z",
+      "sha256": "e4b40ae37b5be772748cb02e1ac2ffc00f4c7c281c806b4e17b85ad8f2fdd9af"
+    },
+    {
+      "delivery_date": "2025-03-08",
+      "filename": "nwp_2025-03-08.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-07T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-07T06:00:00Z",
+      "cutoff_utc": "2025-03-07T11:00:00Z",
+      "sha256": "c7337646d6e600cb021f1aae3d4836f9a4f36a3c76617dc8920bc2983231457d"
+    },
+    {
+      "delivery_date": "2025-03-09",
+      "filename": "nwp_2025-03-09.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-08T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-08T06:00:00Z",
+      "cutoff_utc": "2025-03-08T11:00:00Z",
+      "sha256": "7904de1ae81be6902791af58be4c7dfd6dbd82b208ae6ef106cf59819ef9240e"
+    },
+    {
+      "delivery_date": "2025-03-10",
+      "filename": "nwp_2025-03-10.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-09T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-09T06:00:00Z",
+      "cutoff_utc": "2025-03-09T11:00:00Z",
+      "sha256": "8e3a7197632d01ec4920f5382113e0671babb1ca8a18240d9569b7f855a4e5ae"
+    },
+    {
+      "delivery_date": "2025-03-11",
+      "filename": "nwp_2025-03-11.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-10T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-10T06:00:00Z",
+      "cutoff_utc": "2025-03-10T11:00:00Z",
+      "sha256": "d59ed5fccfb95342f2039c7d7cc0f9ffd2cd85920ae7c91022101996707a6560"
+    },
+    {
+      "delivery_date": "2025-03-12",
+      "filename": "nwp_2025-03-12.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-11T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-11T06:00:00Z",
+      "cutoff_utc": "2025-03-11T11:00:00Z",
+      "sha256": "7f09b5a14eb5616efcf7c428d9a35eafe0674019c369039cb67afe4b4c9039bf"
+    },
+    {
+      "delivery_date": "2025-03-13",
+      "filename": "nwp_2025-03-13.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-12T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-12T06:00:00Z",
+      "cutoff_utc": "2025-03-12T11:00:00Z",
+      "sha256": "faffb9d5f1b7b9eb5f9beb83da2295152548450879242c0c312c9bf298cd72ff"
+    },
+    {
+      "delivery_date": "2025-03-14",
+      "filename": "nwp_2025-03-14.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-13T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-13T06:00:00Z",
+      "cutoff_utc": "2025-03-13T11:00:00Z",
+      "sha256": "c4a632a0b11f55bc94d7733f6450e1029fe7c41382ff5d4065e58db27189e43d"
+    },
+    {
+      "delivery_date": "2025-03-15",
+      "filename": "nwp_2025-03-15.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-14T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-14T06:00:00Z",
+      "cutoff_utc": "2025-03-14T11:00:00Z",
+      "sha256": "bcfad91cc8a5f10f67d333167958f969da57e8ae903d1052fddb4de970767d89"
+    },
+    {
+      "delivery_date": "2025-03-16",
+      "filename": "nwp_2025-03-16.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-15T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-15T06:00:00Z",
+      "cutoff_utc": "2025-03-15T11:00:00Z",
+      "sha256": "64b11ea24ee414a65b8cd67f314e42c93c564c1316aebf44096a08a4b80cdbd1"
+    },
+    {
+      "delivery_date": "2025-03-17",
+      "filename": "nwp_2025-03-17.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-16T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-16T06:00:00Z",
+      "cutoff_utc": "2025-03-16T11:00:00Z",
+      "sha256": "209ad159f78242122218a237088fe18e6d57bd2a2c7ed840e0c37113421579d7"
+    },
+    {
+      "delivery_date": "2025-03-18",
+      "filename": "nwp_2025-03-18.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-17T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-17T06:00:00Z",
+      "cutoff_utc": "2025-03-17T11:00:00Z",
+      "sha256": "b7a51e80389de9098bda07b20a55e98f1af9d147c6cd2045ea294443bf7e7622"
+    },
+    {
+      "delivery_date": "2025-03-19",
+      "filename": "nwp_2025-03-19.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-18T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-18T06:00:00Z",
+      "cutoff_utc": "2025-03-18T11:00:00Z",
+      "sha256": "57c63e8315241d6f39c7267b47aa657c65f88e4bd685f3251ddb085d1a27e543"
+    },
+    {
+      "delivery_date": "2025-03-20",
+      "filename": "nwp_2025-03-20.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-19T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-19T06:00:00Z",
+      "cutoff_utc": "2025-03-19T11:00:00Z",
+      "sha256": "0fbfe34956bbb29ca768a4b7aeafa766dee490a128dd77ddad7a90572d1d8341"
+    },
+    {
+      "delivery_date": "2025-03-21",
+      "filename": "nwp_2025-03-21.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-20T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-20T06:00:00Z",
+      "cutoff_utc": "2025-03-20T11:00:00Z",
+      "sha256": "707b4a069857ff47d2e0cd15bb75986a682bfc0c9b299ef73bc7f0386607c78f"
+    },
+    {
+      "delivery_date": "2025-03-22",
+      "filename": "nwp_2025-03-22.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-21T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-21T06:00:00Z",
+      "cutoff_utc": "2025-03-21T11:00:00Z",
+      "sha256": "50e69c34ab6a46eade5c7c992110baa6f91bc4402c09e1ce14d05311ce006ec4"
+    },
+    {
+      "delivery_date": "2025-03-23",
+      "filename": "nwp_2025-03-23.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-22T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-22T06:00:00Z",
+      "cutoff_utc": "2025-03-22T11:00:00Z",
+      "sha256": "d6cfcdd3f8d204dbd68631ad12c24375e0e8964cbffda4747cec90492a0f769d"
+    },
+    {
+      "delivery_date": "2025-03-24",
+      "filename": "nwp_2025-03-24.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-23T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-23T06:00:00Z",
+      "cutoff_utc": "2025-03-23T11:00:00Z",
+      "sha256": "3372511253ceee6a93f41ee90b2009766e6fef376d983f14a0467f9ac62fe0d0"
+    },
+    {
+      "delivery_date": "2025-03-25",
+      "filename": "nwp_2025-03-25.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-24T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-24T06:00:00Z",
+      "cutoff_utc": "2025-03-24T11:00:00Z",
+      "sha256": "39388f79f80bbf1c07cd3229393ac8aa74607056bef3277cd3107a9e632a8224"
+    },
+    {
+      "delivery_date": "2025-03-26",
+      "filename": "nwp_2025-03-26.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-25T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-25T06:00:00Z",
+      "cutoff_utc": "2025-03-25T11:00:00Z",
+      "sha256": "06fcd5756d2815ce6b2d09c3f26c665f76692f2068d75da2468c88013968020e"
+    },
+    {
+      "delivery_date": "2025-03-27",
+      "filename": "nwp_2025-03-27.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-26T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-26T06:00:00Z",
+      "cutoff_utc": "2025-03-26T11:00:00Z",
+      "sha256": "3f47795b27115ab394cd03e09d00a50fa4aa19629a71b72a561d60090fa06f61"
+    },
+    {
+      "delivery_date": "2025-03-28",
+      "filename": "nwp_2025-03-28.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-27T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-27T06:00:00Z",
+      "cutoff_utc": "2025-03-27T11:00:00Z",
+      "sha256": "98afe5aaf186340eadbe3672c2fa0642a5e5ef70fabbf9dea2c6270a93ade75d"
+    },
+    {
+      "delivery_date": "2025-03-29",
+      "filename": "nwp_2025-03-29.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-28T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-28T06:00:00Z",
+      "cutoff_utc": "2025-03-28T11:00:00Z",
+      "sha256": "8a5577cbdcb01fa193ad6a2496d53ea4668847ca50efa75966f77f99472688cc"
+    },
+    {
+      "delivery_date": "2025-03-30",
+      "filename": "nwp_2025-03-30.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-29T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-29T06:00:00Z",
+      "cutoff_utc": "2025-03-29T11:00:00Z",
+      "sha256": "4ac745871bd80868733989172928c4fcbdeef342fe5effd3785a67adf123d531"
+    },
+    {
+      "delivery_date": "2025-03-31",
+      "filename": "nwp_2025-03-31.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-30T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-30T06:00:00Z",
+      "cutoff_utc": "2025-03-30T11:00:00Z",
+      "sha256": "4a78ff220f2d88e0e95774f458f9795518fdeb1f2adebbefc1348a175eff7b40"
+    },
+    {
+      "delivery_date": "2025-04-01",
+      "filename": "nwp_2025-04-01.json",
+      "rows": 120,
+      "run_init_utc": "2025-03-31T00:00:00Z",
+      "conservative_available_by_utc": "2025-03-31T06:00:00Z",
+      "cutoff_utc": "2025-03-31T11:00:00Z",
+      "sha256": "2b352ca59d1490f51b49409a474c80730799793a568a65206a0e583747d62739"
+    },
+    {
+      "delivery_date": "2025-04-02",
+      "filename": "nwp_2025-04-02.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-01T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-01T06:00:00Z",
+      "cutoff_utc": "2025-04-01T11:00:00Z",
+      "sha256": "eef118a38a334586812efbd103e0901868dd0340187c947b8d541d8a6a2e98a4"
+    },
+    {
+      "delivery_date": "2025-04-03",
+      "filename": "nwp_2025-04-03.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-02T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-02T06:00:00Z",
+      "cutoff_utc": "2025-04-02T11:00:00Z",
+      "sha256": "62f0c8d0728a9cc0e3795876ed4094686666f1c51074ea27b13866da9872a6b5"
+    },
+    {
+      "delivery_date": "2025-04-04",
+      "filename": "nwp_2025-04-04.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-03T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-03T06:00:00Z",
+      "cutoff_utc": "2025-04-03T11:00:00Z",
+      "sha256": "fdf0c829caf61435d7224c7d5d188a5ade9dc1504cbacebc2f414353340bab15"
+    },
+    {
+      "delivery_date": "2025-04-05",
+      "filename": "nwp_2025-04-05.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-04T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-04T06:00:00Z",
+      "cutoff_utc": "2025-04-04T11:00:00Z",
+      "sha256": "1ff81ab6f37e8e8fc05313f2ed34de1f0cde251818a0bd103a4f15461d1ffa49"
+    },
+    {
+      "delivery_date": "2025-04-06",
+      "filename": "nwp_2025-04-06.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-05T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-05T06:00:00Z",
+      "cutoff_utc": "2025-04-05T11:00:00Z",
+      "sha256": "c65a21ed4cca8dd36fe140698f42007e11e3976477366176b92c4ea42b3b21e5"
+    },
+    {
+      "delivery_date": "2025-04-07",
+      "filename": "nwp_2025-04-07.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-06T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-06T06:00:00Z",
+      "cutoff_utc": "2025-04-06T11:00:00Z",
+      "sha256": "3ca6f608d05b19f9e30a25075446685ab2e81b8c749b54396c4f3068009ba2b7"
+    },
+    {
+      "delivery_date": "2025-04-08",
+      "filename": "nwp_2025-04-08.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-07T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-07T06:00:00Z",
+      "cutoff_utc": "2025-04-07T11:00:00Z",
+      "sha256": "8dac0f7e7b337b59a2efe2e71a4ba5c5d9085a9a04be1e4150d171fb461cffc4"
+    },
+    {
+      "delivery_date": "2025-04-09",
+      "filename": "nwp_2025-04-09.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-08T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-08T06:00:00Z",
+      "cutoff_utc": "2025-04-08T11:00:00Z",
+      "sha256": "83bb27e78b977d6ab792b72e56be950bda75a27e14ba63b31e0286762bd5bcf4"
+    },
+    {
+      "delivery_date": "2025-04-10",
+      "filename": "nwp_2025-04-10.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-09T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-09T06:00:00Z",
+      "cutoff_utc": "2025-04-09T11:00:00Z",
+      "sha256": "1e0f9a7df7e54f7023333d4f886a9840864e29b8001ae6470a1dfba07b64f3ab"
+    },
+    {
+      "delivery_date": "2025-04-11",
+      "filename": "nwp_2025-04-11.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-10T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-10T06:00:00Z",
+      "cutoff_utc": "2025-04-10T11:00:00Z",
+      "sha256": "fab7f7751de04fec7dcdbb72e2de6d307c4258e355cbd3c12b990396a62a7e22"
+    },
+    {
+      "delivery_date": "2025-04-12",
+      "filename": "nwp_2025-04-12.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-11T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-11T06:00:00Z",
+      "cutoff_utc": "2025-04-11T11:00:00Z",
+      "sha256": "447780b89ab81ebde96bf7a935d4d3798fa7c193e03bd5f183ccd445a503e7e7"
+    },
+    {
+      "delivery_date": "2025-04-13",
+      "filename": "nwp_2025-04-13.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-12T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-12T06:00:00Z",
+      "cutoff_utc": "2025-04-12T11:00:00Z",
+      "sha256": "a8a302716beac8129d5a112f6de0296d20bbe1bc40d2c12a4d056565b36dc4d8"
+    },
+    {
+      "delivery_date": "2025-04-14",
+      "filename": "nwp_2025-04-14.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-13T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-13T06:00:00Z",
+      "cutoff_utc": "2025-04-13T11:00:00Z",
+      "sha256": "c26257b27732056cf72ff8d216e6ecf053c4c9770a44505eddd98f9a0f14fc99"
+    },
+    {
+      "delivery_date": "2025-04-15",
+      "filename": "nwp_2025-04-15.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-14T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-14T06:00:00Z",
+      "cutoff_utc": "2025-04-14T11:00:00Z",
+      "sha256": "19cc8a3e1e33985f9296a478a70d4bf57a082430ef6337723a35c70ca8d81a3a"
+    },
+    {
+      "delivery_date": "2025-04-16",
+      "filename": "nwp_2025-04-16.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-15T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-15T06:00:00Z",
+      "cutoff_utc": "2025-04-15T11:00:00Z",
+      "sha256": "1291bb0cc850e66e65f5eb6dc5b66145292f47206f0804947d82de45693a02da"
+    },
+    {
+      "delivery_date": "2025-04-17",
+      "filename": "nwp_2025-04-17.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-16T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-16T06:00:00Z",
+      "cutoff_utc": "2025-04-16T11:00:00Z",
+      "sha256": "8fd95c7c768e2f252344a244a5e0fc644f63976d857ef90834fde4b55d0b0f30"
+    },
+    {
+      "delivery_date": "2025-04-18",
+      "filename": "nwp_2025-04-18.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-17T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-17T06:00:00Z",
+      "cutoff_utc": "2025-04-17T11:00:00Z",
+      "sha256": "1f3e951f3884cf79757bb2ec7b0d61ea3feefdffd05cc58bf60c879266e96efe"
+    },
+    {
+      "delivery_date": "2025-04-19",
+      "filename": "nwp_2025-04-19.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-18T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-18T06:00:00Z",
+      "cutoff_utc": "2025-04-18T11:00:00Z",
+      "sha256": "139cd4abe6442fb9b5739c7ab2299f296753506ce9468a7b7dee92a55a09e8ca"
+    },
+    {
+      "delivery_date": "2025-04-20",
+      "filename": "nwp_2025-04-20.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-19T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-19T06:00:00Z",
+      "cutoff_utc": "2025-04-19T11:00:00Z",
+      "sha256": "4c549d485c3b66dbc707d742f9bf492546aeaa285fb98b71e1cfd1ee4930c89d"
+    },
+    {
+      "delivery_date": "2025-04-21",
+      "filename": "nwp_2025-04-21.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-20T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-20T06:00:00Z",
+      "cutoff_utc": "2025-04-20T11:00:00Z",
+      "sha256": "0de8d2b22b6c7c550de012a706c510b8e21d5a25c397f828f7b61e6b80d91052"
+    },
+    {
+      "delivery_date": "2025-04-22",
+      "filename": "nwp_2025-04-22.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-21T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-21T06:00:00Z",
+      "cutoff_utc": "2025-04-21T11:00:00Z",
+      "sha256": "411c315675e4006728208ba88ea4a0cbe23be0db60b357b353869abcd04cb9e7"
+    },
+    {
+      "delivery_date": "2025-04-23",
+      "filename": "nwp_2025-04-23.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-22T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-22T06:00:00Z",
+      "cutoff_utc": "2025-04-22T11:00:00Z",
+      "sha256": "80bf865921d6311996dbc9d16c4af399fa30bd2f3e8a32375ae26d93ce2c1fdc"
+    },
+    {
+      "delivery_date": "2025-04-24",
+      "filename": "nwp_2025-04-24.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-23T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-23T06:00:00Z",
+      "cutoff_utc": "2025-04-23T11:00:00Z",
+      "sha256": "30fe9852b74d945505c5f9c18efa8d6a06edb83342e34ae51c4a2ed33335957b"
+    },
+    {
+      "delivery_date": "2025-04-25",
+      "filename": "nwp_2025-04-25.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-24T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-24T06:00:00Z",
+      "cutoff_utc": "2025-04-24T11:00:00Z",
+      "sha256": "bc440a1d9da1b70df6c1b962732a263fdfc5c72567eb80cff7f646d24f3977b0"
+    },
+    {
+      "delivery_date": "2025-04-26",
+      "filename": "nwp_2025-04-26.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-25T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-25T06:00:00Z",
+      "cutoff_utc": "2025-04-25T11:00:00Z",
+      "sha256": "ca7037423a3b6ffac9ed5b53cc852c208b781ceab1562cab398794268cc53bb5"
+    },
+    {
+      "delivery_date": "2025-04-27",
+      "filename": "nwp_2025-04-27.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-26T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-26T06:00:00Z",
+      "cutoff_utc": "2025-04-26T11:00:00Z",
+      "sha256": "129a04b299c03f5c9ad54cd6cf55412f8a9fc3421581080a3272976e2c42ea11"
+    },
+    {
+      "delivery_date": "2025-04-28",
+      "filename": "nwp_2025-04-28.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-27T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-27T06:00:00Z",
+      "cutoff_utc": "2025-04-27T11:00:00Z",
+      "sha256": "349ae0b3887724408628f86647d47630239e7e1d5c0f7007e355a0582a71edd5"
+    },
+    {
+      "delivery_date": "2025-04-29",
+      "filename": "nwp_2025-04-29.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-28T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-28T06:00:00Z",
+      "cutoff_utc": "2025-04-28T11:00:00Z",
+      "sha256": "7c9316805373e815f77318d6202d86940852ba99a861a467ffd34eeeb607003a"
+    },
+    {
+      "delivery_date": "2025-04-30",
+      "filename": "nwp_2025-04-30.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-29T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-29T06:00:00Z",
+      "cutoff_utc": "2025-04-29T11:00:00Z",
+      "sha256": "80a2a5cf64c9f46e8593facda8ae218e2e50acb8708e1b76148f35cb73500b94"
+    },
+    {
+      "delivery_date": "2025-05-01",
+      "filename": "nwp_2025-05-01.json",
+      "rows": 120,
+      "run_init_utc": "2025-04-30T00:00:00Z",
+      "conservative_available_by_utc": "2025-04-30T06:00:00Z",
+      "cutoff_utc": "2025-04-30T11:00:00Z",
+      "sha256": "7004418cc2b120bead513fab9fa593b5fc69077b05af97c7594bee19430f3dce"
+    },
+    {
+      "delivery_date": "2025-05-02",
+      "filename": "nwp_2025-05-02.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-01T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-01T06:00:00Z",
+      "cutoff_utc": "2025-05-01T11:00:00Z",
+      "sha256": "0a01864e5d932111bb554c2f68abd2c20e2667e0a60c408b266794c2426381aa"
+    },
+    {
+      "delivery_date": "2025-05-03",
+      "filename": "nwp_2025-05-03.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-02T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-02T06:00:00Z",
+      "cutoff_utc": "2025-05-02T11:00:00Z",
+      "sha256": "b6ecc07b7bf7695fdd6cd85432d81258fa233ec6a12b580cc9a0f4bcc2f41b89"
+    },
+    {
+      "delivery_date": "2025-05-04",
+      "filename": "nwp_2025-05-04.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-03T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-03T06:00:00Z",
+      "cutoff_utc": "2025-05-03T11:00:00Z",
+      "sha256": "31128919f02eac65c232688ac126f3d89764ed371ab7dede7132c660aeef7d63"
+    },
+    {
+      "delivery_date": "2025-05-05",
+      "filename": "nwp_2025-05-05.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-04T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-04T06:00:00Z",
+      "cutoff_utc": "2025-05-04T11:00:00Z",
+      "sha256": "b3314a7d9f89e34631cbab9cbb21b11d0d30da2a9ae1ffcccff11aa6c944416d"
+    },
+    {
+      "delivery_date": "2025-05-06",
+      "filename": "nwp_2025-05-06.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-05T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-05T06:00:00Z",
+      "cutoff_utc": "2025-05-05T11:00:00Z",
+      "sha256": "cdb68afff4e51b1ec12853c5b0acd1560ebe5bc437d0cf2aaed903e8cef935ff"
+    },
+    {
+      "delivery_date": "2025-05-07",
+      "filename": "nwp_2025-05-07.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-06T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-06T06:00:00Z",
+      "cutoff_utc": "2025-05-06T11:00:00Z",
+      "sha256": "2520b92b38f674743b0635e2541f53df2db366824a3f6b115bc64557e57ae2ee"
+    },
+    {
+      "delivery_date": "2025-05-08",
+      "filename": "nwp_2025-05-08.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-07T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-07T06:00:00Z",
+      "cutoff_utc": "2025-05-07T11:00:00Z",
+      "sha256": "2e3b2e0a439ba38c8a3a0fcb273c35a33e52d2fd730e0f83329044fc7cb5a851"
+    },
+    {
+      "delivery_date": "2025-05-09",
+      "filename": "nwp_2025-05-09.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-08T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-08T06:00:00Z",
+      "cutoff_utc": "2025-05-08T11:00:00Z",
+      "sha256": "d6809c6dd7b163115839ca4a1cf9a0d0ecfb74c00e9aa08393f4a329a6257e88"
+    },
+    {
+      "delivery_date": "2025-05-10",
+      "filename": "nwp_2025-05-10.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-09T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-09T06:00:00Z",
+      "cutoff_utc": "2025-05-09T11:00:00Z",
+      "sha256": "9a592cafc4befa6595bc04c1f944ddda6adc79a966dc877e2996780d99335a4c"
+    },
+    {
+      "delivery_date": "2025-05-11",
+      "filename": "nwp_2025-05-11.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-10T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-10T06:00:00Z",
+      "cutoff_utc": "2025-05-10T11:00:00Z",
+      "sha256": "a00c53a9967e7565db50079238b41a7c0095fd526ae7e4d77ecb7c257f28df50"
+    },
+    {
+      "delivery_date": "2025-05-12",
+      "filename": "nwp_2025-05-12.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-11T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-11T06:00:00Z",
+      "cutoff_utc": "2025-05-11T11:00:00Z",
+      "sha256": "f7a10d66a9ea81caad62d7857f023f122c2af9576844d9ca8fefad48577f0975"
+    },
+    {
+      "delivery_date": "2025-05-13",
+      "filename": "nwp_2025-05-13.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-12T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-12T06:00:00Z",
+      "cutoff_utc": "2025-05-12T11:00:00Z",
+      "sha256": "6bc08f3136fac3111634c6589eeab2f289965313681420a92fd9b92d72b5074e"
+    },
+    {
+      "delivery_date": "2025-05-14",
+      "filename": "nwp_2025-05-14.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-13T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-13T06:00:00Z",
+      "cutoff_utc": "2025-05-13T11:00:00Z",
+      "sha256": "0d3ebe9f5a0878054dda03ae98887762e2ffe08b552297c2044cdd4b41bf0bd4"
+    },
+    {
+      "delivery_date": "2025-05-15",
+      "filename": "nwp_2025-05-15.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-14T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-14T06:00:00Z",
+      "cutoff_utc": "2025-05-14T11:00:00Z",
+      "sha256": "734080fb25a62f5bd0fb9b95d959d9095c47026c6229e09cf3d0d2cc8af43f1d"
+    },
+    {
+      "delivery_date": "2025-05-16",
+      "filename": "nwp_2025-05-16.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-15T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-15T06:00:00Z",
+      "cutoff_utc": "2025-05-15T11:00:00Z",
+      "sha256": "6a2c7ea3daa1675e27a5b0e7948d87a006c69d0c6fb8bbae24fa7683630ab475"
+    },
+    {
+      "delivery_date": "2025-05-17",
+      "filename": "nwp_2025-05-17.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-16T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-16T06:00:00Z",
+      "cutoff_utc": "2025-05-16T11:00:00Z",
+      "sha256": "4980acbe6422bf3bfdd9964294c3cfad3963edf8262e7a0fbf9438fd4246a5fb"
+    },
+    {
+      "delivery_date": "2025-05-18",
+      "filename": "nwp_2025-05-18.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-17T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-17T06:00:00Z",
+      "cutoff_utc": "2025-05-17T11:00:00Z",
+      "sha256": "b372c137c44efa303673c473f955fd23bb7e9b2d4dd06a11eef3b057300b1761"
+    },
+    {
+      "delivery_date": "2025-05-19",
+      "filename": "nwp_2025-05-19.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-18T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-18T06:00:00Z",
+      "cutoff_utc": "2025-05-18T11:00:00Z",
+      "sha256": "2c6d2f523c6d817d723bc9a9fe280455271b74641bc7d81412f8f5de70d778a9"
+    },
+    {
+      "delivery_date": "2025-05-20",
+      "filename": "nwp_2025-05-20.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-19T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-19T06:00:00Z",
+      "cutoff_utc": "2025-05-19T11:00:00Z",
+      "sha256": "31c222f7b9d3a3aea051836a67e60e16a48150234ecce6f8f5aeee02b713fc16"
+    },
+    {
+      "delivery_date": "2025-05-21",
+      "filename": "nwp_2025-05-21.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-20T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-20T06:00:00Z",
+      "cutoff_utc": "2025-05-20T11:00:00Z",
+      "sha256": "f127e38f545417426407884662feb47e9641f75f80e451701547e6b28d89071b"
+    },
+    {
+      "delivery_date": "2025-05-22",
+      "filename": "nwp_2025-05-22.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-21T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-21T06:00:00Z",
+      "cutoff_utc": "2025-05-21T11:00:00Z",
+      "sha256": "a5ad5ba4957baea1c1b50f8358f3fd84bf9afea2f7b069187c8f81e78b6aa824"
+    },
+    {
+      "delivery_date": "2025-05-23",
+      "filename": "nwp_2025-05-23.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-22T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-22T06:00:00Z",
+      "cutoff_utc": "2025-05-22T11:00:00Z",
+      "sha256": "b32384605456b484354180480e9442208f5a1db539fabce1795daa818b321a57"
+    },
+    {
+      "delivery_date": "2025-05-24",
+      "filename": "nwp_2025-05-24.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-23T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-23T06:00:00Z",
+      "cutoff_utc": "2025-05-23T11:00:00Z",
+      "sha256": "02972e086c65b3829c925947ecc3778fc83b02ef130b517bcb94ffdae66592b8"
+    },
+    {
+      "delivery_date": "2025-05-25",
+      "filename": "nwp_2025-05-25.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-24T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-24T06:00:00Z",
+      "cutoff_utc": "2025-05-24T11:00:00Z",
+      "sha256": "992dc1c20324c83d5f1332d2bb66f7ec8d560732baed959e796954e881cdef38"
+    },
+    {
+      "delivery_date": "2025-05-26",
+      "filename": "nwp_2025-05-26.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-25T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-25T06:00:00Z",
+      "cutoff_utc": "2025-05-25T11:00:00Z",
+      "sha256": "64f40bef4403a8018c3ff9d265a68aca0246e2ca4b23e4d23aa8c5bf1205e544"
+    },
+    {
+      "delivery_date": "2025-05-27",
+      "filename": "nwp_2025-05-27.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-26T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-26T06:00:00Z",
+      "cutoff_utc": "2025-05-26T11:00:00Z",
+      "sha256": "7f35c316ca6f68a98cf3c933fac7a82d48e69fc79cec9d3e27ceaea3aa99c92d"
+    },
+    {
+      "delivery_date": "2025-05-28",
+      "filename": "nwp_2025-05-28.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-27T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-27T06:00:00Z",
+      "cutoff_utc": "2025-05-27T11:00:00Z",
+      "sha256": "67ea94788f0c62029a40262d51960452df1912bb5bf864478c803f3e772d1465"
+    },
+    {
+      "delivery_date": "2025-05-29",
+      "filename": "nwp_2025-05-29.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-28T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-28T06:00:00Z",
+      "cutoff_utc": "2025-05-28T11:00:00Z",
+      "sha256": "8decc5679809b91bcfba8cdaa4271b5440069cc7f721bf1b10deee060cb949cc"
+    },
+    {
+      "delivery_date": "2025-05-30",
+      "filename": "nwp_2025-05-30.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-29T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-29T06:00:00Z",
+      "cutoff_utc": "2025-05-29T11:00:00Z",
+      "sha256": "8f379bc885fcce37ad8bcc653715c796511772e5dde8b35c0837fbb46e64d369"
+    },
+    {
+      "delivery_date": "2025-05-31",
+      "filename": "nwp_2025-05-31.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-30T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-30T06:00:00Z",
+      "cutoff_utc": "2025-05-30T11:00:00Z",
+      "sha256": "8ce45f9f0d21552322fc8999ed08889624643cef5d8f6860664ac548a71eaa32"
+    },
+    {
+      "delivery_date": "2025-06-01",
+      "filename": "nwp_2025-06-01.json",
+      "rows": 120,
+      "run_init_utc": "2025-05-31T00:00:00Z",
+      "conservative_available_by_utc": "2025-05-31T06:00:00Z",
+      "cutoff_utc": "2025-05-31T11:00:00Z",
+      "sha256": "266a29a87e14ff479ffdb0f7cc409972974667f3e2781a5f348a680e99b64988"
+    },
+    {
+      "delivery_date": "2025-06-02",
+      "filename": "nwp_2025-06-02.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-01T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-01T06:00:00Z",
+      "cutoff_utc": "2025-06-01T11:00:00Z",
+      "sha256": "f22b49c8c67289ee67b98f3b188ae702e8c9dd17f5b34e80f06e017c19547fbc"
+    },
+    {
+      "delivery_date": "2025-06-03",
+      "filename": "nwp_2025-06-03.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-02T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-02T06:00:00Z",
+      "cutoff_utc": "2025-06-02T11:00:00Z",
+      "sha256": "76e94774ede943bd4a5e5ec69d22e0945a05662a67a814f7858227fb8b7a690a"
+    },
+    {
+      "delivery_date": "2025-06-04",
+      "filename": "nwp_2025-06-04.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-03T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-03T06:00:00Z",
+      "cutoff_utc": "2025-06-03T11:00:00Z",
+      "sha256": "7510a565b8b97fa04779905d79c502bf9de4a811ed6d3e10f309f75305303662"
+    },
+    {
+      "delivery_date": "2025-06-05",
+      "filename": "nwp_2025-06-05.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-04T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-04T06:00:00Z",
+      "cutoff_utc": "2025-06-04T11:00:00Z",
+      "sha256": "46c0e364e1302a7b271608c22cd4d537626e2bc3e259f72d867297e7ceabf2cd"
+    },
+    {
+      "delivery_date": "2025-06-06",
+      "filename": "nwp_2025-06-06.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-05T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-05T06:00:00Z",
+      "cutoff_utc": "2025-06-05T11:00:00Z",
+      "sha256": "e34278a22bbfaf1be95eaf364cb56a090c794efcbd121c3234f21e48a357169b"
+    },
+    {
+      "delivery_date": "2025-06-07",
+      "filename": "nwp_2025-06-07.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-06T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-06T06:00:00Z",
+      "cutoff_utc": "2025-06-06T11:00:00Z",
+      "sha256": "4b57625eb019d02d8380adc431a6f69751692fa88239ae910e0344e4dcf05542"
+    },
+    {
+      "delivery_date": "2025-06-08",
+      "filename": "nwp_2025-06-08.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-07T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-07T06:00:00Z",
+      "cutoff_utc": "2025-06-07T11:00:00Z",
+      "sha256": "9924a43f12926b821b190df96be42d0863741c74f4d4f214f16afca0ac2c26b1"
+    },
+    {
+      "delivery_date": "2025-06-09",
+      "filename": "nwp_2025-06-09.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-08T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-08T06:00:00Z",
+      "cutoff_utc": "2025-06-08T11:00:00Z",
+      "sha256": "82c701bd0399acd2ff5d18c04b5de6d83241392838cf20c00a4a4370d22daedd"
+    },
+    {
+      "delivery_date": "2025-06-10",
+      "filename": "nwp_2025-06-10.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-09T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-09T06:00:00Z",
+      "cutoff_utc": "2025-06-09T11:00:00Z",
+      "sha256": "81b34cc833a895974a6efbafa25b98bef4c1724afa1b8debac77e8eb439cdfb4"
+    },
+    {
+      "delivery_date": "2025-06-11",
+      "filename": "nwp_2025-06-11.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-10T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-10T06:00:00Z",
+      "cutoff_utc": "2025-06-10T11:00:00Z",
+      "sha256": "0ff85f0740507d0785fdf359a46587e074ad4abae0e1f7677da717f2234c14a9"
+    },
+    {
+      "delivery_date": "2025-06-12",
+      "filename": "nwp_2025-06-12.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-11T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-11T06:00:00Z",
+      "cutoff_utc": "2025-06-11T11:00:00Z",
+      "sha256": "70eb5682ddeafff3f976c0c1dd6c7222174b1cfd059c4d66b4a619fb69b9d857"
+    },
+    {
+      "delivery_date": "2025-06-13",
+      "filename": "nwp_2025-06-13.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-12T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-12T06:00:00Z",
+      "cutoff_utc": "2025-06-12T11:00:00Z",
+      "sha256": "839b9cd15e41dfdb7070ce642c5d4416d83109f5bce4b6091cc1c8110c42c565"
+    },
+    {
+      "delivery_date": "2025-06-14",
+      "filename": "nwp_2025-06-14.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-13T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-13T06:00:00Z",
+      "cutoff_utc": "2025-06-13T11:00:00Z",
+      "sha256": "2643206046945af968da97d702e61dd41210a762b554c70c258d6810ad4f08fd"
+    },
+    {
+      "delivery_date": "2025-06-15",
+      "filename": "nwp_2025-06-15.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-14T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-14T06:00:00Z",
+      "cutoff_utc": "2025-06-14T11:00:00Z",
+      "sha256": "8a0e9cca08ea801dcfa333ca36db0c57fab136000eb9069d193e607e6520b22f"
+    },
+    {
+      "delivery_date": "2025-06-16",
+      "filename": "nwp_2025-06-16.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-15T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-15T06:00:00Z",
+      "cutoff_utc": "2025-06-15T11:00:00Z",
+      "sha256": "12d176777006aef01d63165f401fb8fb4267900170d78ad735c415dbca3ab019"
+    },
+    {
+      "delivery_date": "2025-06-17",
+      "filename": "nwp_2025-06-17.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-16T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-16T06:00:00Z",
+      "cutoff_utc": "2025-06-16T11:00:00Z",
+      "sha256": "f1ede9e6064ba0410a12776001132e17beb357bf8062c786029cdc6f44a06a64"
+    },
+    {
+      "delivery_date": "2025-06-18",
+      "filename": "nwp_2025-06-18.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-17T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-17T06:00:00Z",
+      "cutoff_utc": "2025-06-17T11:00:00Z",
+      "sha256": "6dc22f8cf2d3a19862e72eed6c739134be9374e3758c8dd1873b6e15673a6ad7"
+    },
+    {
+      "delivery_date": "2025-06-19",
+      "filename": "nwp_2025-06-19.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-18T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-18T06:00:00Z",
+      "cutoff_utc": "2025-06-18T11:00:00Z",
+      "sha256": "0bd378f34ca166b6f92924ac36d6328416f9acc33d99f3e58d91168e86b04e8d"
+    },
+    {
+      "delivery_date": "2025-06-20",
+      "filename": "nwp_2025-06-20.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-19T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-19T06:00:00Z",
+      "cutoff_utc": "2025-06-19T11:00:00Z",
+      "sha256": "d679791ac6e1ac3767eebacec288b4ad8f8c8367875363b4cf20dcdbec636eb6"
+    },
+    {
+      "delivery_date": "2025-06-21",
+      "filename": "nwp_2025-06-21.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-20T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-20T06:00:00Z",
+      "cutoff_utc": "2025-06-20T11:00:00Z",
+      "sha256": "582ed271af9432a0459b00fef611a3f7cc516d5fac0fb58f98fbd675acaf6326"
+    },
+    {
+      "delivery_date": "2025-06-22",
+      "filename": "nwp_2025-06-22.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-21T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-21T06:00:00Z",
+      "cutoff_utc": "2025-06-21T11:00:00Z",
+      "sha256": "cb8138019d339eb0c41f3ac598035b78ec75f5be51a3687ec34393a11582af41"
+    },
+    {
+      "delivery_date": "2025-06-23",
+      "filename": "nwp_2025-06-23.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-22T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-22T06:00:00Z",
+      "cutoff_utc": "2025-06-22T11:00:00Z",
+      "sha256": "0f0c673b0e32245be5919369699e904493baef6f159e9096bcf782490239ed66"
+    },
+    {
+      "delivery_date": "2025-06-24",
+      "filename": "nwp_2025-06-24.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-23T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-23T06:00:00Z",
+      "cutoff_utc": "2025-06-23T11:00:00Z",
+      "sha256": "539d9e3a64e20511235dd2ca10d37f1a326b586810549230240aff5e8fa2a2e7"
+    },
+    {
+      "delivery_date": "2025-06-25",
+      "filename": "nwp_2025-06-25.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-24T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-24T06:00:00Z",
+      "cutoff_utc": "2025-06-24T11:00:00Z",
+      "sha256": "718c94a0dda2d8db86370471a8aa16fcce39f57097f2c1ceacaaef8f4e484404"
+    },
+    {
+      "delivery_date": "2025-06-26",
+      "filename": "nwp_2025-06-26.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-25T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-25T06:00:00Z",
+      "cutoff_utc": "2025-06-25T11:00:00Z",
+      "sha256": "e1a2c0f65c8c22ad335b7b7962cbe89ccf8f027ca0120b56299a01007454894d"
+    },
+    {
+      "delivery_date": "2025-06-27",
+      "filename": "nwp_2025-06-27.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-26T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-26T06:00:00Z",
+      "cutoff_utc": "2025-06-26T11:00:00Z",
+      "sha256": "f123e923dd32196edc5ffde5f48c23b24274512c1f50d213a67cb8e7046171b5"
+    },
+    {
+      "delivery_date": "2025-06-28",
+      "filename": "nwp_2025-06-28.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-27T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-27T06:00:00Z",
+      "cutoff_utc": "2025-06-27T11:00:00Z",
+      "sha256": "e4faab5d79f9500e94ffdf2be9b777aaac98e056a33adf3197d7b4dc2cca5d7c"
+    },
+    {
+      "delivery_date": "2025-06-29",
+      "filename": "nwp_2025-06-29.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-28T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-28T06:00:00Z",
+      "cutoff_utc": "2025-06-28T11:00:00Z",
+      "sha256": "b1eb57e57093c626eaa607b887b890eb95be22d003d8edb198d4f1288f9e7e63"
+    },
+    {
+      "delivery_date": "2025-06-30",
+      "filename": "nwp_2025-06-30.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-29T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-29T06:00:00Z",
+      "cutoff_utc": "2025-06-29T11:00:00Z",
+      "sha256": "da162115e63862400f7b079bb9547030c12c5749557ca0fc648007b6f0bff3f0"
+    },
+    {
+      "delivery_date": "2025-07-01",
+      "filename": "nwp_2025-07-01.json",
+      "rows": 120,
+      "run_init_utc": "2025-06-30T00:00:00Z",
+      "conservative_available_by_utc": "2025-06-30T06:00:00Z",
+      "cutoff_utc": "2025-06-30T11:00:00Z",
+      "sha256": "56f28fe66ef01ae116ea3b6f9488d23dbdc327dd949af0b4d1b20b7299f52309"
+    },
+    {
+      "delivery_date": "2025-07-02",
+      "filename": "nwp_2025-07-02.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-01T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-01T06:00:00Z",
+      "cutoff_utc": "2025-07-01T11:00:00Z",
+      "sha256": "6998bd0b01f1091292c7245a8f5b1edb710343fdb2c5a5ca3ea696c01d6b5a92"
+    },
+    {
+      "delivery_date": "2025-07-03",
+      "filename": "nwp_2025-07-03.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-02T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-02T06:00:00Z",
+      "cutoff_utc": "2025-07-02T11:00:00Z",
+      "sha256": "5a1e20395fea78357239e5315e5ea97ecc967d1d2ef66e99f9eee20098a12f41"
+    },
+    {
+      "delivery_date": "2025-07-04",
+      "filename": "nwp_2025-07-04.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-03T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-03T06:00:00Z",
+      "cutoff_utc": "2025-07-03T11:00:00Z",
+      "sha256": "f066d308349994bda1c230ba7a447b891035099da830c724a2754357bbce4f83"
+    },
+    {
+      "delivery_date": "2025-07-05",
+      "filename": "nwp_2025-07-05.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-04T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-04T06:00:00Z",
+      "cutoff_utc": "2025-07-04T11:00:00Z",
+      "sha256": "169afae33f486d826927b9cd52a51a4fdba4b12f978b1d42cfe628ccbace151e"
+    },
+    {
+      "delivery_date": "2025-07-06",
+      "filename": "nwp_2025-07-06.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-05T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-05T06:00:00Z",
+      "cutoff_utc": "2025-07-05T11:00:00Z",
+      "sha256": "4171fd624daaf018414dd959d5e7f68aac1afe626305966b34c6700162b446f3"
+    },
+    {
+      "delivery_date": "2025-07-07",
+      "filename": "nwp_2025-07-07.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-06T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-06T06:00:00Z",
+      "cutoff_utc": "2025-07-06T11:00:00Z",
+      "sha256": "68d7a82bd2d16d009fefc0cb3391362561770cc2a16b6b15f011a8c1389537e7"
+    },
+    {
+      "delivery_date": "2025-07-08",
+      "filename": "nwp_2025-07-08.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-07T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-07T06:00:00Z",
+      "cutoff_utc": "2025-07-07T11:00:00Z",
+      "sha256": "2996e7c40612c07bcbc4dda3a015fab7d0ba846a66231157b8590aac9a805bff"
+    },
+    {
+      "delivery_date": "2025-07-09",
+      "filename": "nwp_2025-07-09.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-08T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-08T06:00:00Z",
+      "cutoff_utc": "2025-07-08T11:00:00Z",
+      "sha256": "ad39ee67fa0b63fd205984e477ba415f624fe03417bc63949664a015ff77e96a"
+    },
+    {
+      "delivery_date": "2025-07-10",
+      "filename": "nwp_2025-07-10.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-09T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-09T06:00:00Z",
+      "cutoff_utc": "2025-07-09T11:00:00Z",
+      "sha256": "500cff79a63c44d0561504a9e333b48e6fc0732b7f710fc4e8015ce7fe39ba79"
+    },
+    {
+      "delivery_date": "2025-07-11",
+      "filename": "nwp_2025-07-11.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-10T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-10T06:00:00Z",
+      "cutoff_utc": "2025-07-10T11:00:00Z",
+      "sha256": "fa13fab4693de3908423ed67da5354acdf926e3c98f8b061321fda36eb2b0604"
+    },
+    {
+      "delivery_date": "2025-07-12",
+      "filename": "nwp_2025-07-12.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-11T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-11T06:00:00Z",
+      "cutoff_utc": "2025-07-11T11:00:00Z",
+      "sha256": "f13f35c44b57337fab21e4af3879f58dd4d255b51680fb4f43a9f76d3cb1bff7"
+    },
+    {
+      "delivery_date": "2025-07-13",
+      "filename": "nwp_2025-07-13.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-12T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-12T06:00:00Z",
+      "cutoff_utc": "2025-07-12T11:00:00Z",
+      "sha256": "a82d0591dd8cbcf5596089609c08e12e7e4fe78b554141cea3a4d255097ecd8c"
+    },
+    {
+      "delivery_date": "2025-07-14",
+      "filename": "nwp_2025-07-14.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-13T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-13T06:00:00Z",
+      "cutoff_utc": "2025-07-13T11:00:00Z",
+      "sha256": "1f7b3bbdc336e77b2f83e5caf125709827823e6d25b4cbee84f22caa4f3a79db"
+    },
+    {
+      "delivery_date": "2025-07-15",
+      "filename": "nwp_2025-07-15.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-14T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-14T06:00:00Z",
+      "cutoff_utc": "2025-07-14T11:00:00Z",
+      "sha256": "524033cb8bc09e729d83b8e3aff93e9245b8a2dd6bbb1b5b9bffd63b3919c463"
+    },
+    {
+      "delivery_date": "2025-07-16",
+      "filename": "nwp_2025-07-16.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-15T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-15T06:00:00Z",
+      "cutoff_utc": "2025-07-15T11:00:00Z",
+      "sha256": "11b78a63869e172778c857a4247649ae29ec19de57011722c2349499127d2e47"
+    },
+    {
+      "delivery_date": "2025-07-17",
+      "filename": "nwp_2025-07-17.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-16T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-16T06:00:00Z",
+      "cutoff_utc": "2025-07-16T11:00:00Z",
+      "sha256": "d1ee61b3fd5b7fbd5d4d04715d08912c58355f8b24e967b5337de48db9d29a4c"
+    },
+    {
+      "delivery_date": "2025-07-18",
+      "filename": "nwp_2025-07-18.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-17T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-17T06:00:00Z",
+      "cutoff_utc": "2025-07-17T11:00:00Z",
+      "sha256": "39464f183bd549fc3db737b968ed15ed69b90766c674232696749bf3e2e981bb"
+    },
+    {
+      "delivery_date": "2025-07-19",
+      "filename": "nwp_2025-07-19.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-18T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-18T06:00:00Z",
+      "cutoff_utc": "2025-07-18T11:00:00Z",
+      "sha256": "cecc8b961987903f6817712d2943c0d38765f457de8d5524380bd30c6240f417"
+    },
+    {
+      "delivery_date": "2025-07-20",
+      "filename": "nwp_2025-07-20.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-19T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-19T06:00:00Z",
+      "cutoff_utc": "2025-07-19T11:00:00Z",
+      "sha256": "d3580c8d17794df45d40877fa53a27cc6f34dd708f02a8d0685cc021dde10271"
+    },
+    {
+      "delivery_date": "2025-07-21",
+      "filename": "nwp_2025-07-21.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-20T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-20T06:00:00Z",
+      "cutoff_utc": "2025-07-20T11:00:00Z",
+      "sha256": "6bdc45101457b78c44180d1b7a0c6763983ab1f6fd342b28b1e44e34ed81f9b8"
+    },
+    {
+      "delivery_date": "2025-07-22",
+      "filename": "nwp_2025-07-22.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-21T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-21T06:00:00Z",
+      "cutoff_utc": "2025-07-21T11:00:00Z",
+      "sha256": "d8c7523736c8f355a31d988f108b245b19ee094d61a01731c814f9bd1b59b137"
+    },
+    {
+      "delivery_date": "2025-07-23",
+      "filename": "nwp_2025-07-23.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-22T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-22T06:00:00Z",
+      "cutoff_utc": "2025-07-22T11:00:00Z",
+      "sha256": "6670865f0f87a90633fb93bb7bae40ffbaf686a786b2b220982b3248956bc6ef"
+    },
+    {
+      "delivery_date": "2025-07-24",
+      "filename": "nwp_2025-07-24.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-23T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-23T06:00:00Z",
+      "cutoff_utc": "2025-07-23T11:00:00Z",
+      "sha256": "f565134dd9f803e4e91e3296b89caf4a490e43e790dc071d6e8bf9bf4a41d8e2"
+    },
+    {
+      "delivery_date": "2025-07-25",
+      "filename": "nwp_2025-07-25.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-24T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-24T06:00:00Z",
+      "cutoff_utc": "2025-07-24T11:00:00Z",
+      "sha256": "42281e68f3ae856acb9f6006fc303a52c82fb9169f958f9ff7e966eee6210b7f"
+    },
+    {
+      "delivery_date": "2025-07-26",
+      "filename": "nwp_2025-07-26.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-25T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-25T06:00:00Z",
+      "cutoff_utc": "2025-07-25T11:00:00Z",
+      "sha256": "197a5ff6adb58009d0861df7ca0b9341d4edc4642683327f27fb6bbe7f253283"
+    },
+    {
+      "delivery_date": "2025-07-27",
+      "filename": "nwp_2025-07-27.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-26T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-26T06:00:00Z",
+      "cutoff_utc": "2025-07-26T11:00:00Z",
+      "sha256": "9cd2f886546260bcc917a5fa954e0ea83cf0695a3cae0a683ddc5690255fcec3"
+    },
+    {
+      "delivery_date": "2025-07-28",
+      "filename": "nwp_2025-07-28.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-27T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-27T06:00:00Z",
+      "cutoff_utc": "2025-07-27T11:00:00Z",
+      "sha256": "a5cc60f2d317c34a041efa8007c5bdcd09c6e3137688490686ab4f52102a72f9"
+    },
+    {
+      "delivery_date": "2025-07-29",
+      "filename": "nwp_2025-07-29.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-28T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-28T06:00:00Z",
+      "cutoff_utc": "2025-07-28T11:00:00Z",
+      "sha256": "bc8bdc04983cfe2f97ce98e29e6feca74762645d3991a1dd5f1f36fafd0554d5"
+    },
+    {
+      "delivery_date": "2025-07-30",
+      "filename": "nwp_2025-07-30.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-29T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-29T06:00:00Z",
+      "cutoff_utc": "2025-07-29T11:00:00Z",
+      "sha256": "31b26e8b0de80771441c0de9631568892b6abfdab602b79bc0367dedb1d0b279"
+    },
+    {
+      "delivery_date": "2025-07-31",
+      "filename": "nwp_2025-07-31.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-30T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-30T06:00:00Z",
+      "cutoff_utc": "2025-07-30T11:00:00Z",
+      "sha256": "fdf3c0e1ccf7d220b42f175857fb5bcf0fa04d446923e5360bf313658f91f188"
+    },
+    {
+      "delivery_date": "2025-08-01",
+      "filename": "nwp_2025-08-01.json",
+      "rows": 120,
+      "run_init_utc": "2025-07-31T00:00:00Z",
+      "conservative_available_by_utc": "2025-07-31T06:00:00Z",
+      "cutoff_utc": "2025-07-31T11:00:00Z",
+      "sha256": "4f2e8779e2df8543d9137633402956a63b997b9b2467cfd46761e0902d947cfc"
+    },
+    {
+      "delivery_date": "2025-08-02",
+      "filename": "nwp_2025-08-02.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-01T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-01T06:00:00Z",
+      "cutoff_utc": "2025-08-01T11:00:00Z",
+      "sha256": "5a63f1099fbda46d1d3e0a674e9d1f18a730a493f6eb4dad5402812337ba957e"
+    },
+    {
+      "delivery_date": "2025-08-03",
+      "filename": "nwp_2025-08-03.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-02T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-02T06:00:00Z",
+      "cutoff_utc": "2025-08-02T11:00:00Z",
+      "sha256": "6bd393664233042ada77adb78ff591fa91954d21c0b84451928dbf820519345f"
+    },
+    {
+      "delivery_date": "2025-08-04",
+      "filename": "nwp_2025-08-04.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-03T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-03T06:00:00Z",
+      "cutoff_utc": "2025-08-03T11:00:00Z",
+      "sha256": "607c9f6f0e348dac8fbb3273f525cdf65c20b1614b7c371424cc17dda17b9dfd"
+    },
+    {
+      "delivery_date": "2025-08-05",
+      "filename": "nwp_2025-08-05.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-04T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-04T06:00:00Z",
+      "cutoff_utc": "2025-08-04T11:00:00Z",
+      "sha256": "0b24b7bab1e56bf5a3d06fa0f2c808b05fa94cff50d4ac96308f76e69b0d1704"
+    },
+    {
+      "delivery_date": "2025-08-06",
+      "filename": "nwp_2025-08-06.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-05T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-05T06:00:00Z",
+      "cutoff_utc": "2025-08-05T11:00:00Z",
+      "sha256": "f67caf887ce374aeb6a591545ce092ea5b05159f172e935a27482a34bd09814f"
+    },
+    {
+      "delivery_date": "2025-08-07",
+      "filename": "nwp_2025-08-07.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-06T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-06T06:00:00Z",
+      "cutoff_utc": "2025-08-06T11:00:00Z",
+      "sha256": "830c85563c28b93411d5ec86eacd6a5927f9d4af3fbac4c50411bd2c9272a700"
+    },
+    {
+      "delivery_date": "2025-08-08",
+      "filename": "nwp_2025-08-08.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-07T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-07T06:00:00Z",
+      "cutoff_utc": "2025-08-07T11:00:00Z",
+      "sha256": "d7dd443275888f0b1e0a443c19b55db7a388f3500ce2c871ec6be6a576258e63"
+    },
+    {
+      "delivery_date": "2025-08-09",
+      "filename": "nwp_2025-08-09.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-08T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-08T06:00:00Z",
+      "cutoff_utc": "2025-08-08T11:00:00Z",
+      "sha256": "22bec0c2807eadf46d58bd4d4ce24755c32942dbd07082b9b00ba75cc5ef5201"
+    },
+    {
+      "delivery_date": "2025-08-10",
+      "filename": "nwp_2025-08-10.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-09T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-09T06:00:00Z",
+      "cutoff_utc": "2025-08-09T11:00:00Z",
+      "sha256": "38d943642fd51a4138446fdd453d4f52f700981c8deca79edb8c7ec24754b371"
+    },
+    {
+      "delivery_date": "2025-08-11",
+      "filename": "nwp_2025-08-11.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-10T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-10T06:00:00Z",
+      "cutoff_utc": "2025-08-10T11:00:00Z",
+      "sha256": "c1511efccb5de6458ac40dd0f5a884090451b9640a6cf96b90199ec45576a9cb"
+    },
+    {
+      "delivery_date": "2025-08-12",
+      "filename": "nwp_2025-08-12.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-11T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-11T06:00:00Z",
+      "cutoff_utc": "2025-08-11T11:00:00Z",
+      "sha256": "a8c58f742230f22420b36166063ff5a6df673743beb8846037e2549fcd69542d"
+    },
+    {
+      "delivery_date": "2025-08-13",
+      "filename": "nwp_2025-08-13.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-12T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-12T06:00:00Z",
+      "cutoff_utc": "2025-08-12T11:00:00Z",
+      "sha256": "b2c05e7a03cf4228cbc898296dc60772ed2bb5da6b0e7d64da579fdb9339fbff"
+    },
+    {
+      "delivery_date": "2025-08-14",
+      "filename": "nwp_2025-08-14.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-13T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-13T06:00:00Z",
+      "cutoff_utc": "2025-08-13T11:00:00Z",
+      "sha256": "10c8df63e87fa160c6b8bd82a2cf4bf297f9246626b58b7d5f8eff7360b0daa4"
+    },
+    {
+      "delivery_date": "2025-08-15",
+      "filename": "nwp_2025-08-15.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-14T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-14T06:00:00Z",
+      "cutoff_utc": "2025-08-14T11:00:00Z",
+      "sha256": "8800c01eba7958dc6ecdd565757162c7ec713f98143f5c552a56893d1a86eacc"
+    },
+    {
+      "delivery_date": "2025-08-16",
+      "filename": "nwp_2025-08-16.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-15T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-15T06:00:00Z",
+      "cutoff_utc": "2025-08-15T11:00:00Z",
+      "sha256": "d83c16f41dc16a3801f482fbbcac07fcdfad23b97f14c6d156272a736a1fee07"
+    },
+    {
+      "delivery_date": "2025-08-17",
+      "filename": "nwp_2025-08-17.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-16T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-16T06:00:00Z",
+      "cutoff_utc": "2025-08-16T11:00:00Z",
+      "sha256": "8366dc4d9d05c40f2437d552d0e20816b576b637f7e9874ebca97390e82006a9"
+    },
+    {
+      "delivery_date": "2025-08-18",
+      "filename": "nwp_2025-08-18.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-17T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-17T06:00:00Z",
+      "cutoff_utc": "2025-08-17T11:00:00Z",
+      "sha256": "69a990917cb1e3c46be6d15d166936011d608824249a2251a3a88db512e1e121"
+    },
+    {
+      "delivery_date": "2025-08-19",
+      "filename": "nwp_2025-08-19.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-18T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-18T06:00:00Z",
+      "cutoff_utc": "2025-08-18T11:00:00Z",
+      "sha256": "2f628706702357d657520269fb03760e782b89a111db1b9e45c31977762704d1"
+    },
+    {
+      "delivery_date": "2025-08-20",
+      "filename": "nwp_2025-08-20.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-19T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-19T06:00:00Z",
+      "cutoff_utc": "2025-08-19T11:00:00Z",
+      "sha256": "75643b105aa55cb5b514d44092aaccc593de5128dfbf6a4ad637310336255e35"
+    },
+    {
+      "delivery_date": "2025-08-21",
+      "filename": "nwp_2025-08-21.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-20T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-20T06:00:00Z",
+      "cutoff_utc": "2025-08-20T11:00:00Z",
+      "sha256": "ebb45c3ddd5d223c88296577e4a5b8c6fe81fab2f8eb5bc7b494d8eca9c70e24"
+    },
+    {
+      "delivery_date": "2025-08-22",
+      "filename": "nwp_2025-08-22.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-21T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-21T06:00:00Z",
+      "cutoff_utc": "2025-08-21T11:00:00Z",
+      "sha256": "47cf88c9e7f24f2261c6eab217a763f83c363a9d77a07b6b41220c17f4477c6e"
+    },
+    {
+      "delivery_date": "2025-08-23",
+      "filename": "nwp_2025-08-23.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-22T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-22T06:00:00Z",
+      "cutoff_utc": "2025-08-22T11:00:00Z",
+      "sha256": "a122cd9448afde073c7196d6422e1075c7db02fc13da08c0773f5643c5877e57"
+    },
+    {
+      "delivery_date": "2025-08-24",
+      "filename": "nwp_2025-08-24.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-23T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-23T06:00:00Z",
+      "cutoff_utc": "2025-08-23T11:00:00Z",
+      "sha256": "1d6fd5724cf89db5276716ec526c9034ef21253d66cd6e74159fb7071f6d4081"
+    },
+    {
+      "delivery_date": "2025-08-25",
+      "filename": "nwp_2025-08-25.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-24T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-24T06:00:00Z",
+      "cutoff_utc": "2025-08-24T11:00:00Z",
+      "sha256": "8289dac591d6e2e397e241afcaf5a029759fe5d0c300014194927893b0b5c5b6"
+    },
+    {
+      "delivery_date": "2025-08-26",
+      "filename": "nwp_2025-08-26.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-25T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-25T06:00:00Z",
+      "cutoff_utc": "2025-08-25T11:00:00Z",
+      "sha256": "80b42d791115687cc4d746d3e93f6b8f0dc1d60e2aa0c75b500c71b2367881dd"
+    },
+    {
+      "delivery_date": "2025-08-27",
+      "filename": "nwp_2025-08-27.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-26T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-26T06:00:00Z",
+      "cutoff_utc": "2025-08-26T11:00:00Z",
+      "sha256": "f2dd5d7d31ca3c19ab257900ce4a8d914ad2825e303172cd123d61445aa807e4"
+    },
+    {
+      "delivery_date": "2025-08-28",
+      "filename": "nwp_2025-08-28.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-27T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-27T06:00:00Z",
+      "cutoff_utc": "2025-08-27T11:00:00Z",
+      "sha256": "ca64bee3f1b7cd7c8bdc2c18d1799588377a943c825087008ee29f669b49714b"
+    },
+    {
+      "delivery_date": "2025-08-29",
+      "filename": "nwp_2025-08-29.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-28T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-28T06:00:00Z",
+      "cutoff_utc": "2025-08-28T11:00:00Z",
+      "sha256": "59e88ef322a4bd71bb814a1e44ff38593f186ecdf529849b31fa1b7fcd24bcbf"
+    },
+    {
+      "delivery_date": "2025-08-30",
+      "filename": "nwp_2025-08-30.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-29T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-29T06:00:00Z",
+      "cutoff_utc": "2025-08-29T11:00:00Z",
+      "sha256": "e9cd9dbf2892dbca79951400143754b9c3d36ac898b558c6ed9b35349e141d92"
+    },
+    {
+      "delivery_date": "2025-08-31",
+      "filename": "nwp_2025-08-31.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-30T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-30T06:00:00Z",
+      "cutoff_utc": "2025-08-30T11:00:00Z",
+      "sha256": "a9a809c4c11b88b600d8fe79a67b754c3da2ae23c455c1085ce6905fa91cca59"
+    },
+    {
+      "delivery_date": "2025-09-01",
+      "filename": "nwp_2025-09-01.json",
+      "rows": 120,
+      "run_init_utc": "2025-08-31T00:00:00Z",
+      "conservative_available_by_utc": "2025-08-31T06:00:00Z",
+      "cutoff_utc": "2025-08-31T11:00:00Z",
+      "sha256": "6a8bb0007d4fc675f8a50995d3e54fa46ab16674bdb52324c186cf741550d6dc"
+    },
+    {
+      "delivery_date": "2025-09-02",
+      "filename": "nwp_2025-09-02.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-01T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-01T06:00:00Z",
+      "cutoff_utc": "2025-09-01T11:00:00Z",
+      "sha256": "dcf23b84df60573b267698f0010b99090f44dbadd3ca2039ef5dcb0172cfb14a"
+    },
+    {
+      "delivery_date": "2025-09-03",
+      "filename": "nwp_2025-09-03.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-02T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-02T06:00:00Z",
+      "cutoff_utc": "2025-09-02T11:00:00Z",
+      "sha256": "be930b3fbf622201c7123ef965e909890271d5ce08a185c08cb975e4b54fca2c"
+    },
+    {
+      "delivery_date": "2025-09-04",
+      "filename": "nwp_2025-09-04.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-03T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-03T06:00:00Z",
+      "cutoff_utc": "2025-09-03T11:00:00Z",
+      "sha256": "0bd72d580ee5f7114f1301c928bc3875c3496d7fdf332874fcc896e92343e7cf"
+    },
+    {
+      "delivery_date": "2025-09-05",
+      "filename": "nwp_2025-09-05.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-04T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-04T06:00:00Z",
+      "cutoff_utc": "2025-09-04T11:00:00Z",
+      "sha256": "9a4027011d59c995bac657f7a978f4d93f887a4bbe472199a99c884f422660b7"
+    },
+    {
+      "delivery_date": "2025-09-06",
+      "filename": "nwp_2025-09-06.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-05T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-05T06:00:00Z",
+      "cutoff_utc": "2025-09-05T11:00:00Z",
+      "sha256": "dd487c5ed5d0d295d6eb5cce242ea3d37e62a84351304e79825c22a8156fd51d"
+    },
+    {
+      "delivery_date": "2025-09-07",
+      "filename": "nwp_2025-09-07.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-06T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-06T06:00:00Z",
+      "cutoff_utc": "2025-09-06T11:00:00Z",
+      "sha256": "4a1d78dab3f88e02d3196e5e21ed81e6c6561ece2ddecd88202b1b81302a33db"
+    },
+    {
+      "delivery_date": "2025-09-08",
+      "filename": "nwp_2025-09-08.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-07T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-07T06:00:00Z",
+      "cutoff_utc": "2025-09-07T11:00:00Z",
+      "sha256": "4f623c4eee711ab8d34df7e687cd5ca5a201d142f5932bc084b5887c5739951b"
+    },
+    {
+      "delivery_date": "2025-09-09",
+      "filename": "nwp_2025-09-09.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-08T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-08T06:00:00Z",
+      "cutoff_utc": "2025-09-08T11:00:00Z",
+      "sha256": "e02e99ddb91e99358cf10ef90b4f5d23db80a3eec7afc519846055853f3a7a98"
+    },
+    {
+      "delivery_date": "2025-09-10",
+      "filename": "nwp_2025-09-10.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-09T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-09T06:00:00Z",
+      "cutoff_utc": "2025-09-09T11:00:00Z",
+      "sha256": "d4765be907d8592910077a159043a52db79b57436e0de3b7e4e9996f452520cb"
+    },
+    {
+      "delivery_date": "2025-09-11",
+      "filename": "nwp_2025-09-11.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-10T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-10T06:00:00Z",
+      "cutoff_utc": "2025-09-10T11:00:00Z",
+      "sha256": "e6e4bf226ccaa9da0ad05fb61af34682c8c03aa1866defefb1f576cc43ae0829"
+    },
+    {
+      "delivery_date": "2025-09-12",
+      "filename": "nwp_2025-09-12.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-11T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-11T06:00:00Z",
+      "cutoff_utc": "2025-09-11T11:00:00Z",
+      "sha256": "112e88147e12673862afbbb8a05851b52a30e0a18818e89a1a03e7762692ab90"
+    },
+    {
+      "delivery_date": "2025-09-13",
+      "filename": "nwp_2025-09-13.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-12T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-12T06:00:00Z",
+      "cutoff_utc": "2025-09-12T11:00:00Z",
+      "sha256": "5bab7eea40c5f331382782b717c92a065e21e1a96130656ac6f0248f31f33d00"
+    },
+    {
+      "delivery_date": "2025-09-14",
+      "filename": "nwp_2025-09-14.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-13T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-13T06:00:00Z",
+      "cutoff_utc": "2025-09-13T11:00:00Z",
+      "sha256": "6e5792d7d3478fe3cdd5f02d3b976b10d5592f85ac2c04063eedd63ec4f429e0"
+    },
+    {
+      "delivery_date": "2025-09-15",
+      "filename": "nwp_2025-09-15.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-14T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-14T06:00:00Z",
+      "cutoff_utc": "2025-09-14T11:00:00Z",
+      "sha256": "1c533660c59934c5c2a986847d99c128dd73e7a630cb38fc72cbe6337835c8e7"
+    },
+    {
+      "delivery_date": "2025-09-16",
+      "filename": "nwp_2025-09-16.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-15T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-15T06:00:00Z",
+      "cutoff_utc": "2025-09-15T11:00:00Z",
+      "sha256": "1f803e1e25dac8aa154994a1a583ac03d6c95e016e902f7132cdedd880b3cff1"
+    },
+    {
+      "delivery_date": "2025-09-17",
+      "filename": "nwp_2025-09-17.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-16T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-16T06:00:00Z",
+      "cutoff_utc": "2025-09-16T11:00:00Z",
+      "sha256": "caa5c6f8d53bb8d1464b33fca6bf28c31328539e75c2d3ab22b2a5d1565c3f56"
+    },
+    {
+      "delivery_date": "2025-09-18",
+      "filename": "nwp_2025-09-18.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-17T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-17T06:00:00Z",
+      "cutoff_utc": "2025-09-17T11:00:00Z",
+      "sha256": "0a360211d089eb05008680b5db88abdee693a4890ce5795607c55891e4ccd757"
+    },
+    {
+      "delivery_date": "2025-09-19",
+      "filename": "nwp_2025-09-19.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-18T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-18T06:00:00Z",
+      "cutoff_utc": "2025-09-18T11:00:00Z",
+      "sha256": "84ae5c305c81e6a61be3b70aa764c0249df50bdb2107d82699579c892256bf24"
+    },
+    {
+      "delivery_date": "2025-09-20",
+      "filename": "nwp_2025-09-20.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-19T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-19T06:00:00Z",
+      "cutoff_utc": "2025-09-19T11:00:00Z",
+      "sha256": "31625bf8921e0960e9499c3c48cd9a080c8fd878eb365f471710a73b9fcc639d"
+    },
+    {
+      "delivery_date": "2025-09-21",
+      "filename": "nwp_2025-09-21.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-20T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-20T06:00:00Z",
+      "cutoff_utc": "2025-09-20T11:00:00Z",
+      "sha256": "b267c72da4d9a2d3d0e1db50820b20e2f503bf1da852d402e4dc39c2cf7deaac"
+    },
+    {
+      "delivery_date": "2025-09-22",
+      "filename": "nwp_2025-09-22.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-21T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-21T06:00:00Z",
+      "cutoff_utc": "2025-09-21T11:00:00Z",
+      "sha256": "1b0d051907c222f1c0603590e62e829d626f0513e8f88702d3dae43593db76ef"
+    },
+    {
+      "delivery_date": "2025-09-23",
+      "filename": "nwp_2025-09-23.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-22T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-22T06:00:00Z",
+      "cutoff_utc": "2025-09-22T11:00:00Z",
+      "sha256": "372aba3159743759e7deff819e2282a082fabaa822a213586b6d1b38d2655ee7"
+    },
+    {
+      "delivery_date": "2025-09-24",
+      "filename": "nwp_2025-09-24.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-23T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-23T06:00:00Z",
+      "cutoff_utc": "2025-09-23T11:00:00Z",
+      "sha256": "84cfd324ff5194ba9dc5986d125f87eda5284d19bc7bed0ae3ac72bd6be0d021"
+    },
+    {
+      "delivery_date": "2025-09-25",
+      "filename": "nwp_2025-09-25.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-24T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-24T06:00:00Z",
+      "cutoff_utc": "2025-09-24T11:00:00Z",
+      "sha256": "8ee5d3960b83efe094ce1fd9553c7b370c91da4d92ca23abf05435e4af450714"
+    },
+    {
+      "delivery_date": "2025-09-26",
+      "filename": "nwp_2025-09-26.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-25T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-25T06:00:00Z",
+      "cutoff_utc": "2025-09-25T11:00:00Z",
+      "sha256": "f2313f7dad4e50f4eff293b566ef6dfe10dc39fe152f51fc2eb832f8cc8d4f5c"
+    },
+    {
+      "delivery_date": "2025-09-27",
+      "filename": "nwp_2025-09-27.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-26T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-26T06:00:00Z",
+      "cutoff_utc": "2025-09-26T11:00:00Z",
+      "sha256": "74ab377d3b3e858be26bccef0cfc800253644b0ecd08db80ecdecd99945aa0af"
+    },
+    {
+      "delivery_date": "2025-09-28",
+      "filename": "nwp_2025-09-28.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-27T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-27T06:00:00Z",
+      "cutoff_utc": "2025-09-27T11:00:00Z",
+      "sha256": "bc097c95bc9fd0c8dcb06bc24bcfdff87949e0d4fe3841ba1d1e6e10bb510f27"
+    },
+    {
+      "delivery_date": "2025-09-29",
+      "filename": "nwp_2025-09-29.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-28T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-28T06:00:00Z",
+      "cutoff_utc": "2025-09-28T11:00:00Z",
+      "sha256": "cf2a0d483efe12cef480928276c145f06d81485da29ce86175d03c6dffb3e0ad"
+    },
+    {
+      "delivery_date": "2025-09-30",
+      "filename": "nwp_2025-09-30.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-29T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-29T06:00:00Z",
+      "cutoff_utc": "2025-09-29T11:00:00Z",
+      "sha256": "8dd807145d0bfba724bb0cceba7d0b5e4c03ded2848cfc6df553b2694907f621"
+    },
+    {
+      "delivery_date": "2025-10-01",
+      "filename": "nwp_2025-10-01.json",
+      "rows": 120,
+      "run_init_utc": "2025-09-30T00:00:00Z",
+      "conservative_available_by_utc": "2025-09-30T06:00:00Z",
+      "cutoff_utc": "2025-09-30T11:00:00Z",
+      "sha256": "a35ecee7d7dd153cc8207e826eea264e64b5bb3c65480809dd175c78c86b6e03"
+    },
+    {
+      "delivery_date": "2025-10-02",
+      "filename": "nwp_2025-10-02.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-01T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-01T06:00:00Z",
+      "cutoff_utc": "2025-10-01T11:00:00Z",
+      "sha256": "8bf86d0383f61d42d85c0e1551c0cd9984acb6ec8ee590cfd0cd26160a05e0d0"
+    },
+    {
+      "delivery_date": "2025-10-03",
+      "filename": "nwp_2025-10-03.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-02T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-02T06:00:00Z",
+      "cutoff_utc": "2025-10-02T11:00:00Z",
+      "sha256": "cd1a648796ccdeab191e476d32e4d8edff066f933692ace1dcb267e94ac5bd02"
+    },
+    {
+      "delivery_date": "2025-10-04",
+      "filename": "nwp_2025-10-04.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-03T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-03T06:00:00Z",
+      "cutoff_utc": "2025-10-03T11:00:00Z",
+      "sha256": "ca6cd6d845955a4a9ec6f874ddc027770b830e7ee39d691141377aef85eea3d7"
+    },
+    {
+      "delivery_date": "2025-10-05",
+      "filename": "nwp_2025-10-05.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-04T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-04T06:00:00Z",
+      "cutoff_utc": "2025-10-04T11:00:00Z",
+      "sha256": "6b93143716d99748ed3b2f580c597262fa5367d4e5e403960f2f1174459a76b6"
+    },
+    {
+      "delivery_date": "2025-10-06",
+      "filename": "nwp_2025-10-06.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-05T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-05T06:00:00Z",
+      "cutoff_utc": "2025-10-05T11:00:00Z",
+      "sha256": "577ef927a97ce9a09d2ba66325023a4e609f9f2fcf0f024d7f44256fb19a605d"
+    },
+    {
+      "delivery_date": "2025-10-07",
+      "filename": "nwp_2025-10-07.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-06T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-06T06:00:00Z",
+      "cutoff_utc": "2025-10-06T11:00:00Z",
+      "sha256": "7d5f4bcaf95f51542f9e126c42f35cedb62645daa7e016f7dd05e9f81f36b24d"
+    },
+    {
+      "delivery_date": "2025-10-08",
+      "filename": "nwp_2025-10-08.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-07T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-07T06:00:00Z",
+      "cutoff_utc": "2025-10-07T11:00:00Z",
+      "sha256": "a30c0c92a4409414b2a50d867610f381dfd2f66dedadf940f5f4ff7ffe12c1c4"
+    },
+    {
+      "delivery_date": "2025-10-09",
+      "filename": "nwp_2025-10-09.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-08T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-08T06:00:00Z",
+      "cutoff_utc": "2025-10-08T11:00:00Z",
+      "sha256": "157636786dc4dd10a535f9d463d7f9ece51abd72b45071dbc2a91cce52ddf1ac"
+    },
+    {
+      "delivery_date": "2025-10-10",
+      "filename": "nwp_2025-10-10.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-09T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-09T06:00:00Z",
+      "cutoff_utc": "2025-10-09T11:00:00Z",
+      "sha256": "8833acb1314d756b41140d3a27604f328a3e2d103b61bb1ac300f29eef84d98c"
+    },
+    {
+      "delivery_date": "2025-10-11",
+      "filename": "nwp_2025-10-11.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-10T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-10T06:00:00Z",
+      "cutoff_utc": "2025-10-10T11:00:00Z",
+      "sha256": "c9e6b95d163f753055b7352ca0d62f709c4ebb6a1299cad964d4f5cb3074e2d8"
+    },
+    {
+      "delivery_date": "2025-10-12",
+      "filename": "nwp_2025-10-12.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-11T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-11T06:00:00Z",
+      "cutoff_utc": "2025-10-11T11:00:00Z",
+      "sha256": "a3f36b98f3744d0bf0c13a27cfebc4a928d6350a74e5720656116cc031ce139f"
+    },
+    {
+      "delivery_date": "2025-10-13",
+      "filename": "nwp_2025-10-13.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-12T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-12T06:00:00Z",
+      "cutoff_utc": "2025-10-12T11:00:00Z",
+      "sha256": "45e660c24577d2e5149c920a144cd93e5411bda7a8910d64fde8b252538bef73"
+    },
+    {
+      "delivery_date": "2025-10-14",
+      "filename": "nwp_2025-10-14.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-13T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-13T06:00:00Z",
+      "cutoff_utc": "2025-10-13T11:00:00Z",
+      "sha256": "c3dbe8ed3e1e3fdbbf1d769ac6f04c6f6f19d7e4b885051d5baf7ef7a08f6426"
+    },
+    {
+      "delivery_date": "2025-10-15",
+      "filename": "nwp_2025-10-15.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-14T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-14T06:00:00Z",
+      "cutoff_utc": "2025-10-14T11:00:00Z",
+      "sha256": "15e5ee96e4618e29caa07054bd5a2497ce01ea7faa363368cc629fae5f8964de"
+    },
+    {
+      "delivery_date": "2025-10-16",
+      "filename": "nwp_2025-10-16.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-15T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-15T06:00:00Z",
+      "cutoff_utc": "2025-10-15T11:00:00Z",
+      "sha256": "3fbff48cd3e27279f946ee452f71a4073b950a45564fb41b84fdf6422d9fc216"
+    },
+    {
+      "delivery_date": "2025-10-17",
+      "filename": "nwp_2025-10-17.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-16T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-16T06:00:00Z",
+      "cutoff_utc": "2025-10-16T11:00:00Z",
+      "sha256": "d30164353bd63a5dad2ac330bf0b3f2bafe0966edf361655258aa2b95784dc15"
+    },
+    {
+      "delivery_date": "2025-10-18",
+      "filename": "nwp_2025-10-18.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-17T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-17T06:00:00Z",
+      "cutoff_utc": "2025-10-17T11:00:00Z",
+      "sha256": "626eff1f1920debd91383b0f104e92f2156a2a62b6363bbf712fd1ccedf34a11"
+    },
+    {
+      "delivery_date": "2025-10-19",
+      "filename": "nwp_2025-10-19.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-18T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-18T06:00:00Z",
+      "cutoff_utc": "2025-10-18T11:00:00Z",
+      "sha256": "07d1313c1f0fd297250a36255e1c5d9d830ca99dd348121ede11bc1a567c66c1"
+    },
+    {
+      "delivery_date": "2025-10-20",
+      "filename": "nwp_2025-10-20.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-19T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-19T06:00:00Z",
+      "cutoff_utc": "2025-10-19T11:00:00Z",
+      "sha256": "6166d26396ecfe3a4e6d0c1d5c1d6279b0bc1267fe369216b2b4d9f18355ca76"
+    },
+    {
+      "delivery_date": "2025-10-21",
+      "filename": "nwp_2025-10-21.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-20T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-20T06:00:00Z",
+      "cutoff_utc": "2025-10-20T11:00:00Z",
+      "sha256": "8ae1f88009cfe323f87f6e68ec552fcbad177577810e174221db103f7f9623fd"
+    },
+    {
+      "delivery_date": "2025-10-22",
+      "filename": "nwp_2025-10-22.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-21T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-21T06:00:00Z",
+      "cutoff_utc": "2025-10-21T11:00:00Z",
+      "sha256": "6abe072f55410d421dda6de143ec5ee6a442e7ba8b98f10226dffadc3d60477b"
+    },
+    {
+      "delivery_date": "2025-10-23",
+      "filename": "nwp_2025-10-23.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-22T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-22T06:00:00Z",
+      "cutoff_utc": "2025-10-22T11:00:00Z",
+      "sha256": "7457d927062c23e8ab1a8929eba82d52243e7c6de54f0923a1adf5da2456448f"
+    },
+    {
+      "delivery_date": "2025-10-24",
+      "filename": "nwp_2025-10-24.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-23T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-23T06:00:00Z",
+      "cutoff_utc": "2025-10-23T11:00:00Z",
+      "sha256": "7d4f47962c59896ba83d9b64b748437aabdc58182574815c5bc6bf8e9621bea5"
+    },
+    {
+      "delivery_date": "2025-10-25",
+      "filename": "nwp_2025-10-25.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-24T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-24T06:00:00Z",
+      "cutoff_utc": "2025-10-24T11:00:00Z",
+      "sha256": "31f72628eba5f6a4590675aac9bac869e36be851e400612900594a69251d0e64"
+    },
+    {
+      "delivery_date": "2025-10-26",
+      "filename": "nwp_2025-10-26.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-25T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-25T06:00:00Z",
+      "cutoff_utc": "2025-10-25T11:00:00Z",
+      "sha256": "b1a17e01335e425b13b2b276ac4b8f9728959d892d64507b9190f954e997e92d"
+    },
+    {
+      "delivery_date": "2025-10-27",
+      "filename": "nwp_2025-10-27.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-26T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-26T06:00:00Z",
+      "cutoff_utc": "2025-10-26T11:00:00Z",
+      "sha256": "6f47dac88cbd991395c11aef1ef4579127a8d8dc2523497bfd872b6816e8ed3e"
+    },
+    {
+      "delivery_date": "2025-10-28",
+      "filename": "nwp_2025-10-28.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-27T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-27T06:00:00Z",
+      "cutoff_utc": "2025-10-27T11:00:00Z",
+      "sha256": "86055cb700f17aae438a81c60457e6d684b90479c52b004314c12f2aa53c590d"
+    },
+    {
+      "delivery_date": "2025-10-29",
+      "filename": "nwp_2025-10-29.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-28T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-28T06:00:00Z",
+      "cutoff_utc": "2025-10-28T11:00:00Z",
+      "sha256": "c88624d62124e5070b29da03e9811da17f57eb5ba32b19a2e8d652aea6457d87"
+    },
+    {
+      "delivery_date": "2025-10-30",
+      "filename": "nwp_2025-10-30.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-29T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-29T06:00:00Z",
+      "cutoff_utc": "2025-10-29T11:00:00Z",
+      "sha256": "211b6060c114b6b24784bcf134d5767a136177acfded4d2ef027044910d18c4a"
+    },
+    {
+      "delivery_date": "2025-10-31",
+      "filename": "nwp_2025-10-31.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-30T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-30T06:00:00Z",
+      "cutoff_utc": "2025-10-30T11:00:00Z",
+      "sha256": "2f88cbb4e3522582c296fc5399d728e29c5b9f0d4fe7c1ffd0d784ae4b7e2cd6"
+    },
+    {
+      "delivery_date": "2025-11-01",
+      "filename": "nwp_2025-11-01.json",
+      "rows": 120,
+      "run_init_utc": "2025-10-31T00:00:00Z",
+      "conservative_available_by_utc": "2025-10-31T06:00:00Z",
+      "cutoff_utc": "2025-10-31T11:00:00Z",
+      "sha256": "8b147afd0d16f6c06b32200d8f8c547239587de408540a1c3adb1ce5d0a8e8e3"
+    },
+    {
+      "delivery_date": "2025-11-02",
+      "filename": "nwp_2025-11-02.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-01T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-01T06:00:00Z",
+      "cutoff_utc": "2025-11-01T11:00:00Z",
+      "sha256": "46dd67ffb1329e74331daea62f0ef4c4e5d75f9b7cf8d64b6bf9c240e9746796"
+    },
+    {
+      "delivery_date": "2025-11-03",
+      "filename": "nwp_2025-11-03.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-02T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-02T06:00:00Z",
+      "cutoff_utc": "2025-11-02T11:00:00Z",
+      "sha256": "bf3a81c9122f14cb9ce926e5d636ca1a4344bed36ef320de14f079599d579fd9"
+    },
+    {
+      "delivery_date": "2025-11-04",
+      "filename": "nwp_2025-11-04.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-03T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-03T06:00:00Z",
+      "cutoff_utc": "2025-11-03T11:00:00Z",
+      "sha256": "e7d1291f02d9c5b71cbfc45a889dca5b213ea40859cf28b84f81a5a4abe1ea0b"
+    },
+    {
+      "delivery_date": "2025-11-05",
+      "filename": "nwp_2025-11-05.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-04T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-04T06:00:00Z",
+      "cutoff_utc": "2025-11-04T11:00:00Z",
+      "sha256": "f2d3e8238205e8b829dcf1e6193b943cba8a8f91e782396af441e9d8bcc4cd0e"
+    },
+    {
+      "delivery_date": "2025-11-06",
+      "filename": "nwp_2025-11-06.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-05T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-05T06:00:00Z",
+      "cutoff_utc": "2025-11-05T11:00:00Z",
+      "sha256": "4f91ace46fbdb4ded57e34e61941d759a746d6be4cdad4064b4d3de592ed15fa"
+    },
+    {
+      "delivery_date": "2025-11-07",
+      "filename": "nwp_2025-11-07.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-06T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-06T06:00:00Z",
+      "cutoff_utc": "2025-11-06T11:00:00Z",
+      "sha256": "78693daf0fcd2170eb7c65f7c319b250e6fafd29b6f850436e805bd45627cfa3"
+    },
+    {
+      "delivery_date": "2025-11-08",
+      "filename": "nwp_2025-11-08.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-07T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-07T06:00:00Z",
+      "cutoff_utc": "2025-11-07T11:00:00Z",
+      "sha256": "99a5b6488d87273ee3c61461e36bb37b5436fc2c56988e20346481107c462ebe"
+    },
+    {
+      "delivery_date": "2025-11-09",
+      "filename": "nwp_2025-11-09.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-08T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-08T06:00:00Z",
+      "cutoff_utc": "2025-11-08T11:00:00Z",
+      "sha256": "4a7b3dd242a9534fa5c349428153aa85f6238bc259680baff0c23f74f746902e"
+    },
+    {
+      "delivery_date": "2025-11-10",
+      "filename": "nwp_2025-11-10.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-09T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-09T06:00:00Z",
+      "cutoff_utc": "2025-11-09T11:00:00Z",
+      "sha256": "a4bccf6d643632b70707a88530d957869a520a9b79232d17b50613fa311ca7f9"
+    },
+    {
+      "delivery_date": "2025-11-11",
+      "filename": "nwp_2025-11-11.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-10T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-10T06:00:00Z",
+      "cutoff_utc": "2025-11-10T11:00:00Z",
+      "sha256": "319dde77050d2bd8a1ee4bae7bb13343f6e9181cdfc71b9c4acc6c1d535ba32f"
+    },
+    {
+      "delivery_date": "2025-11-12",
+      "filename": "nwp_2025-11-12.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-11T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-11T06:00:00Z",
+      "cutoff_utc": "2025-11-11T11:00:00Z",
+      "sha256": "064f20e80242691aedac836bb930c0331c9a7d6f98895250db81581632283373"
+    },
+    {
+      "delivery_date": "2025-11-13",
+      "filename": "nwp_2025-11-13.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-12T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-12T06:00:00Z",
+      "cutoff_utc": "2025-11-12T11:00:00Z",
+      "sha256": "2763fa25e72bffa8e814638bd7d3767bcc889fc533fd6a04cbcd26a470375cd7"
+    },
+    {
+      "delivery_date": "2025-11-14",
+      "filename": "nwp_2025-11-14.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-13T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-13T06:00:00Z",
+      "cutoff_utc": "2025-11-13T11:00:00Z",
+      "sha256": "43c559fa20b6ef4c01dca834df2e65a7cda27c9bf24cd0cf5f6f2a8dd336a526"
+    },
+    {
+      "delivery_date": "2025-11-15",
+      "filename": "nwp_2025-11-15.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-14T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-14T06:00:00Z",
+      "cutoff_utc": "2025-11-14T11:00:00Z",
+      "sha256": "6085f037aa3298b463ccde687476196b66af05c1c1a67b86a910e5e658d6eb13"
+    },
+    {
+      "delivery_date": "2025-11-16",
+      "filename": "nwp_2025-11-16.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-15T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-15T06:00:00Z",
+      "cutoff_utc": "2025-11-15T11:00:00Z",
+      "sha256": "26e409a4e881a1877e2b9a8c54ec1aa7f01d26b337d566f534c2a3acd2dc4636"
+    },
+    {
+      "delivery_date": "2025-11-17",
+      "filename": "nwp_2025-11-17.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-16T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-16T06:00:00Z",
+      "cutoff_utc": "2025-11-16T11:00:00Z",
+      "sha256": "cc1a76ecf0010235319f5605fca6884ddd814461ae475c5249e55cfbdba378de"
+    },
+    {
+      "delivery_date": "2025-11-18",
+      "filename": "nwp_2025-11-18.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-17T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-17T06:00:00Z",
+      "cutoff_utc": "2025-11-17T11:00:00Z",
+      "sha256": "1484f5a9895cd49c3dd5b2899da5d007e074ecf0b0ec8eb0ae8ca28ba6e6076b"
+    },
+    {
+      "delivery_date": "2025-11-19",
+      "filename": "nwp_2025-11-19.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-18T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-18T06:00:00Z",
+      "cutoff_utc": "2025-11-18T11:00:00Z",
+      "sha256": "9065f5ed8d237555901e554a00cf756f5a4cff5aba1fff90721de82718fafd5b"
+    },
+    {
+      "delivery_date": "2025-11-20",
+      "filename": "nwp_2025-11-20.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-19T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-19T06:00:00Z",
+      "cutoff_utc": "2025-11-19T11:00:00Z",
+      "sha256": "1da4809eaa5a91ede9d3315d1fadf0345217ebc7b917b6a950b1bfcb4a458bc0"
+    },
+    {
+      "delivery_date": "2025-11-21",
+      "filename": "nwp_2025-11-21.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-20T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-20T06:00:00Z",
+      "cutoff_utc": "2025-11-20T11:00:00Z",
+      "sha256": "f75d9684775e5f70d62e16f3058d89553fde5a5a6dc883e3ba09ff8d542db36a"
+    },
+    {
+      "delivery_date": "2025-11-22",
+      "filename": "nwp_2025-11-22.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-21T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-21T06:00:00Z",
+      "cutoff_utc": "2025-11-21T11:00:00Z",
+      "sha256": "71a781cca390121aaf16492eec6c5fe5114b05e04880d6da1d188fc7197a1749"
+    },
+    {
+      "delivery_date": "2025-11-23",
+      "filename": "nwp_2025-11-23.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-22T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-22T06:00:00Z",
+      "cutoff_utc": "2025-11-22T11:00:00Z",
+      "sha256": "85b3d35e8511a17621edc022cea12624e3b99a6a3fe86583e4e4b7059a6020c0"
+    },
+    {
+      "delivery_date": "2025-11-24",
+      "filename": "nwp_2025-11-24.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-23T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-23T06:00:00Z",
+      "cutoff_utc": "2025-11-23T11:00:00Z",
+      "sha256": "a317e185eb74ed9a95501f2de3b429b77d4fea68654298353a5d595d5eb00509"
+    },
+    {
+      "delivery_date": "2025-11-25",
+      "filename": "nwp_2025-11-25.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-24T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-24T06:00:00Z",
+      "cutoff_utc": "2025-11-24T11:00:00Z",
+      "sha256": "7e30e026b9b5a7a3a03e8d0994f663b1134c8b0a4b48fcc53656996c12b3a916"
+    },
+    {
+      "delivery_date": "2025-11-26",
+      "filename": "nwp_2025-11-26.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-25T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-25T06:00:00Z",
+      "cutoff_utc": "2025-11-25T11:00:00Z",
+      "sha256": "d71e9b87c934547d0b3e48f7c33b08cb38c58489cb57cfec502ca17f098d681b"
+    },
+    {
+      "delivery_date": "2025-11-27",
+      "filename": "nwp_2025-11-27.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-26T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-26T06:00:00Z",
+      "cutoff_utc": "2025-11-26T11:00:00Z",
+      "sha256": "4726da7defed1b351e6296084f5d4ed2276ca59f4801c0fd81dba60a887a1e48"
+    },
+    {
+      "delivery_date": "2025-11-28",
+      "filename": "nwp_2025-11-28.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-27T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-27T06:00:00Z",
+      "cutoff_utc": "2025-11-27T11:00:00Z",
+      "sha256": "01434755bafc0c0d66cd8d274d502cf141fe367aa22e39293a1f8f382ddd476f"
+    },
+    {
+      "delivery_date": "2025-11-29",
+      "filename": "nwp_2025-11-29.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-28T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-28T06:00:00Z",
+      "cutoff_utc": "2025-11-28T11:00:00Z",
+      "sha256": "221ebdd9f2b8e57e8199888d5e4c11760efab84298546798c65cbc1740a9c50a"
+    },
+    {
+      "delivery_date": "2025-11-30",
+      "filename": "nwp_2025-11-30.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-29T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-29T06:00:00Z",
+      "cutoff_utc": "2025-11-29T11:00:00Z",
+      "sha256": "fc722cab787c4cbb4146b8b5d248e043645c01f38d26abfa5b02f439c17604fd"
+    },
+    {
+      "delivery_date": "2025-12-01",
+      "filename": "nwp_2025-12-01.json",
+      "rows": 120,
+      "run_init_utc": "2025-11-30T00:00:00Z",
+      "conservative_available_by_utc": "2025-11-30T06:00:00Z",
+      "cutoff_utc": "2025-11-30T11:00:00Z",
+      "sha256": "f9149bfd0e2b61d489ffa5660f9ea8e4fd372b31cf1af84c2e0227e36387bd6d"
+    },
+    {
+      "delivery_date": "2025-12-02",
+      "filename": "nwp_2025-12-02.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-01T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-01T06:00:00Z",
+      "cutoff_utc": "2025-12-01T11:00:00Z",
+      "sha256": "d0d4753807a55265686860132584573db3b38c54f561a3a66a80c7974a8beac7"
+    },
+    {
+      "delivery_date": "2025-12-03",
+      "filename": "nwp_2025-12-03.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-02T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-02T06:00:00Z",
+      "cutoff_utc": "2025-12-02T11:00:00Z",
+      "sha256": "47af60ae09865151931e19b6e4b69afd31a834c1e08389600b23b6f5d73bfaa5"
+    },
+    {
+      "delivery_date": "2025-12-04",
+      "filename": "nwp_2025-12-04.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-03T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-03T06:00:00Z",
+      "cutoff_utc": "2025-12-03T11:00:00Z",
+      "sha256": "7d423110952c7746d14dbb8a08ceec4382766475156195f95d357eb23e983c9e"
+    },
+    {
+      "delivery_date": "2025-12-05",
+      "filename": "nwp_2025-12-05.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-04T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-04T06:00:00Z",
+      "cutoff_utc": "2025-12-04T11:00:00Z",
+      "sha256": "00ac42144223cfebedc22cfe6d1ab6f507863efdf39d6452b1d58f3a4ffc17ac"
+    },
+    {
+      "delivery_date": "2025-12-06",
+      "filename": "nwp_2025-12-06.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-05T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-05T06:00:00Z",
+      "cutoff_utc": "2025-12-05T11:00:00Z",
+      "sha256": "48640b522cec141e7f4d2c966ccb6ac67623065c44bd28e54737326044fea994"
+    },
+    {
+      "delivery_date": "2025-12-07",
+      "filename": "nwp_2025-12-07.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-06T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-06T06:00:00Z",
+      "cutoff_utc": "2025-12-06T11:00:00Z",
+      "sha256": "729d33e36bf576611f06475f2405190163147b774a03b3dd0e4e63d1ac8c34d5"
+    },
+    {
+      "delivery_date": "2025-12-08",
+      "filename": "nwp_2025-12-08.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-07T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-07T06:00:00Z",
+      "cutoff_utc": "2025-12-07T11:00:00Z",
+      "sha256": "3bd860638886415ab98303f7b7ff1d97f9c48d4c42b629d1e84754c3aad3af01"
+    },
+    {
+      "delivery_date": "2025-12-09",
+      "filename": "nwp_2025-12-09.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-08T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-08T06:00:00Z",
+      "cutoff_utc": "2025-12-08T11:00:00Z",
+      "sha256": "ecfa446d717a7443c9dfedb75ecc2e6241c17e3620508a1d92934b9f2ef7a369"
+    },
+    {
+      "delivery_date": "2025-12-10",
+      "filename": "nwp_2025-12-10.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-09T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-09T06:00:00Z",
+      "cutoff_utc": "2025-12-09T11:00:00Z",
+      "sha256": "40694ff1a6f91440062e9835535479be39fcc7062122aa129f5fb9c5fe5c4368"
+    },
+    {
+      "delivery_date": "2025-12-11",
+      "filename": "nwp_2025-12-11.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-10T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-10T06:00:00Z",
+      "cutoff_utc": "2025-12-10T11:00:00Z",
+      "sha256": "d09fcc981e6d12aba8ee762a95fbc972dc5a6d68f3b8d8b4ee939d65f1d14891"
+    },
+    {
+      "delivery_date": "2025-12-12",
+      "filename": "nwp_2025-12-12.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-11T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-11T06:00:00Z",
+      "cutoff_utc": "2025-12-11T11:00:00Z",
+      "sha256": "68e9ed24c7cdddaf06293f8cfa1be74dec8ab8be1d192966fe27d0e780c7ba77"
+    },
+    {
+      "delivery_date": "2025-12-13",
+      "filename": "nwp_2025-12-13.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-12T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-12T06:00:00Z",
+      "cutoff_utc": "2025-12-12T11:00:00Z",
+      "sha256": "6af2294c3189307fb52c2422d0bc9fc7c36405babb9885f7ee846df6129e1b5e"
+    },
+    {
+      "delivery_date": "2025-12-14",
+      "filename": "nwp_2025-12-14.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-13T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-13T06:00:00Z",
+      "cutoff_utc": "2025-12-13T11:00:00Z",
+      "sha256": "1482c20d341b754a269304487da4f2343e59b99a3c08145c6afe838744d15e89"
+    },
+    {
+      "delivery_date": "2025-12-15",
+      "filename": "nwp_2025-12-15.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-14T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-14T06:00:00Z",
+      "cutoff_utc": "2025-12-14T11:00:00Z",
+      "sha256": "2822e23bbb2c389f4eb6e92db10450a00dbcde2b34f871cdf5f261e7f2f372be"
+    },
+    {
+      "delivery_date": "2025-12-16",
+      "filename": "nwp_2025-12-16.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-15T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-15T06:00:00Z",
+      "cutoff_utc": "2025-12-15T11:00:00Z",
+      "sha256": "2f9403d141f4997f5236b9ebdee8924c678808c16edee213f6edf3fb77ea5ecf"
+    },
+    {
+      "delivery_date": "2025-12-17",
+      "filename": "nwp_2025-12-17.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-16T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-16T06:00:00Z",
+      "cutoff_utc": "2025-12-16T11:00:00Z",
+      "sha256": "216c0623833776dedfef9bf904d8d526dfd804fce905ca27be7e258b181deea6"
+    },
+    {
+      "delivery_date": "2025-12-18",
+      "filename": "nwp_2025-12-18.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-17T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-17T06:00:00Z",
+      "cutoff_utc": "2025-12-17T11:00:00Z",
+      "sha256": "326da74917b4b03b0a97110491a6751519cf95b71f6e80d5f81a81417ddf43d1"
+    },
+    {
+      "delivery_date": "2025-12-19",
+      "filename": "nwp_2025-12-19.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-18T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-18T06:00:00Z",
+      "cutoff_utc": "2025-12-18T11:00:00Z",
+      "sha256": "863f4a2efb4917a6fe05dbe4e4a5a060a973d833639d4f624bc7f0912656644b"
+    },
+    {
+      "delivery_date": "2025-12-20",
+      "filename": "nwp_2025-12-20.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-19T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-19T06:00:00Z",
+      "cutoff_utc": "2025-12-19T11:00:00Z",
+      "sha256": "372b06f637f76b089d04c485c52bd92c426f28767e3990851881b4316a2b07f3"
+    },
+    {
+      "delivery_date": "2025-12-21",
+      "filename": "nwp_2025-12-21.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-20T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-20T06:00:00Z",
+      "cutoff_utc": "2025-12-20T11:00:00Z",
+      "sha256": "5429d0023b8cf01c92121432771c8eb6aab3a3e4ebc5057c9b8fcd3e50a50de0"
+    },
+    {
+      "delivery_date": "2025-12-22",
+      "filename": "nwp_2025-12-22.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-21T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-21T06:00:00Z",
+      "cutoff_utc": "2025-12-21T11:00:00Z",
+      "sha256": "b0a5a5632849dc367f731914b6232836c416b366096f248bfae9476a8e169c06"
+    },
+    {
+      "delivery_date": "2025-12-23",
+      "filename": "nwp_2025-12-23.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-22T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-22T06:00:00Z",
+      "cutoff_utc": "2025-12-22T11:00:00Z",
+      "sha256": "9c5f5dc485c991a760ad1d31d293574f6ba2844c7d20aad408560b1f8d31627f"
+    },
+    {
+      "delivery_date": "2025-12-24",
+      "filename": "nwp_2025-12-24.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-23T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-23T06:00:00Z",
+      "cutoff_utc": "2025-12-23T11:00:00Z",
+      "sha256": "eca68432cf392a40e4d357d58cb4156b5a264cca74e2173d48b7b47dda728f50"
+    },
+    {
+      "delivery_date": "2025-12-25",
+      "filename": "nwp_2025-12-25.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-24T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-24T06:00:00Z",
+      "cutoff_utc": "2025-12-24T11:00:00Z",
+      "sha256": "b3dfb53174a89c859e16a25da0860670703e7003c79f3163ec12342cc4cb1213"
+    },
+    {
+      "delivery_date": "2025-12-26",
+      "filename": "nwp_2025-12-26.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-25T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-25T06:00:00Z",
+      "cutoff_utc": "2025-12-25T11:00:00Z",
+      "sha256": "e78fc6d3b6cd652806744d5957568dfe86d8cfa9e57e2242368a4f02e388062a"
+    },
+    {
+      "delivery_date": "2025-12-27",
+      "filename": "nwp_2025-12-27.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-26T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-26T06:00:00Z",
+      "cutoff_utc": "2025-12-26T11:00:00Z",
+      "sha256": "f166ee2b4b04e2416c2f6653f5b82c2418e25e17edbb38897751460044c0c147"
+    },
+    {
+      "delivery_date": "2025-12-28",
+      "filename": "nwp_2025-12-28.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-27T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-27T06:00:00Z",
+      "cutoff_utc": "2025-12-27T11:00:00Z",
+      "sha256": "4d138e3d5f3d4169f5f3732a0103edc7339a24e58aee8944f3971bc09506a96d"
+    },
+    {
+      "delivery_date": "2025-12-29",
+      "filename": "nwp_2025-12-29.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-28T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-28T06:00:00Z",
+      "cutoff_utc": "2025-12-28T11:00:00Z",
+      "sha256": "0988e1c4daa32b4807de6a294a46465db84e582347e0fd8d0b7a863f575fbc99"
+    },
+    {
+      "delivery_date": "2025-12-30",
+      "filename": "nwp_2025-12-30.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-29T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-29T06:00:00Z",
+      "cutoff_utc": "2025-12-29T11:00:00Z",
+      "sha256": "5388d66497cd36218a400a5d03944a681526895ab36a842df9571415778d09a9"
+    },
+    {
+      "delivery_date": "2025-12-31",
+      "filename": "nwp_2025-12-31.json",
+      "rows": 120,
+      "run_init_utc": "2025-12-30T00:00:00Z",
+      "conservative_available_by_utc": "2025-12-30T06:00:00Z",
+      "cutoff_utc": "2025-12-30T11:00:00Z",
+      "sha256": "daf6c0edfef244bbeba74625d4ba575650acd366030a0b1319f340bd39ad0713"
+    }
+  ]
+}
