@@ -73,3 +73,57 @@ class DataQualityReport(BaseModel):
     missingEligibleForecasts: int
     duplicateActualsRemoved: int
     duplicateForecastsRemoved: int
+
+
+class BenchmarkEstimate(BaseModel):
+    """Point estimate and day-cluster bootstrap 95% confidence interval."""
+    value: float
+    lower95: float
+    upper95: float
+
+
+class BenchmarkModelResult(BaseModel):
+    """Out-of-fold metrics for one benchmark model."""
+    modelName: str
+    maeMW: BenchmarkEstimate
+    rmseMW: BenchmarkEstimate
+    meanErrorMW: BenchmarkEstimate
+    skillScoreMAE: Optional[BenchmarkEstimate] = Field(
+        None, description="MAE skill score: 1 - model MAE / Elexon WINDFOR MAE"
+    )
+    skillScoreRMSE: Optional[BenchmarkEstimate] = Field(
+        None, description="RMSE skill score: 1 - model RMSE / Elexon WINDFOR RMSE"
+    )
+
+
+class BenchmarkFold(BaseModel):
+    """One expanding-window, day-based validation fold."""
+    trainStartDate: str
+    trainEndDate: str
+    testStartDate: str
+    testEndDate: str
+    trainDays: int
+    testDays: int
+
+
+class EvaluationBenchmarkResponse(BaseModel):
+    """Rolling-origin model comparison against the eligible Elexon forecast."""
+    analysisStartDate: str
+    analysisEndDate: str
+    outOfFoldStartDate: str
+    outOfFoldEndDate: str
+    trainingScheme: str
+    featureSet: str
+    cutoffRule: str
+    nwpAvailabilityNote: str
+    randomSeed: int
+    bootstrapSamples: int
+    minimumTrainingDays: int
+    trainingWarmupHours: int
+    testBlockDays: int
+    foldCount: int
+    evaluatedHours: int
+    evaluatedDays: int
+    excludedHours: int
+    folds: List[BenchmarkFold]
+    models: List[BenchmarkModelResult]

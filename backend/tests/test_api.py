@@ -95,6 +95,41 @@ def test_get_hourly_metrics():
         assert "maeMW" in metric
 
 
+def test_evaluation_benchmark_endpoint_returns_service_result(monkeypatch):
+    from app import main
+
+    expected = {
+        "analysisStartDate": "2025-01-01",
+        "analysisEndDate": "2025-12-31",
+        "outOfFoldStartDate": "2025-03-02",
+        "outOfFoldEndDate": "2025-12-31",
+        "trainingScheme": "Expanding-window rolling origin, split by delivery day",
+        "featureSet": "Five unweighted regional NWP samples",
+        "cutoffRule": "D-1 11:00 UTC; selected WINDFOR publish time must be at or before cutoff",
+        "nwpAvailabilityNote": "Conservative NWP availability estimate",
+        "randomSeed": 42,
+        "bootstrapSamples": 1000,
+        "minimumTrainingDays": 60,
+        "trainingWarmupHours": 1440,
+        "testBlockDays": 14,
+        "foldCount": 1,
+        "evaluatedHours": 24,
+        "evaluatedDays": 1,
+        "excludedHours": 0,
+        "folds": [],
+        "models": [],
+    }
+
+    class StubEvaluationService:
+        def benchmark(self):
+            return expected
+
+    monkeypatch.setattr(main, "evaluation_service", StubEvaluationService())
+    response = client.get("/api/evaluation/benchmark")
+    assert response.status_code == 200
+    assert response.json() == expected
+
+
 def test_get_data_quality():
     """Verify /api/data-quality returns valid pipeline quality statistics."""
     response = client.get("/api/data-quality")
